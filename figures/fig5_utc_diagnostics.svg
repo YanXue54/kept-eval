@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 244" width="100%">
+  <defs>
+    <marker id="arrJump" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2A7B6F"/>
+    </marker>
+    <style>
+      .t-h { font: 700 10.8px "Segoe UI", Arial, sans-serif; fill: #1B2625; }
+      .t-b { font: 500 9.4px "Segoe UI", Arial, sans-serif; fill: #4B5755; }
+      .t-m { font: 600 8.6px "Consolas", monospace; fill: #7D7970; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="860" height="244" fill="#FFFFFF"/>
+
+  <!-- Left Panel (a): 24h UTC+8 Midnight Wrap-Around Mechanism + Audit Bars -->
+  <text x="18" y="21" class="t-h">(a) UTC+8 Midnight Wrap-Around &amp; 210-Store Audit</text>
+
+  <!-- 24-hour clock strip (00:00..16:00 safe vs 16:00..24:00 +1d shift!) -->
+  <text x="18" y="42" class="t-b">Host UTC+8 local <tspan font-family="Consolas, monospace">getDate()</tspan> across 24h UTC session clock:</text>
+  <rect x="18" y="50" width="236" height="22" rx="2" fill="#EBF4F1" stroke="#9AC6BC"/>
+  <rect x="254" y="50" width="118" height="22" rx="2" fill="#FBF0F1" stroke="#B83B44"/>
+  <text x="136" y="64.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" font-weight="600" fill="#1C574E">00:00–15:59 UTC (Same Day)</text>
+  <text x="313" y="64.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" font-weight="700" fill="#8F2931">16:00–23:59 (+1 Day!)</text>
+  <text x="18" y="84" class="t-m">00:00</text>
+  <text x="254" y="84" text-anchor="middle" class="t-m" fill="#8F2931">16:00 UTC (00:00 +08)</text>
+  <text x="372" y="84" text-anchor="end" class="t-m">24:00</text>
+
+  <!-- Two crisp audit bars -->
+  <text x="18" y="106" class="t-b" font-weight="700" fill="#1B2625">Consolidated Sessions <tspan font-weight="400" fill="#7D7970">(n = 3,027)</tspan></text>
+  <text x="372" y="106" text-anchor="end" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#8F2931">1,066 shifted (35.2%)</text>
+  <rect x="18" y="113" width="229.4" height="15" rx="2" fill="#E3E1DA"/>
+  <rect x="247.4" y="113" width="124.6" height="15" rx="2" fill="#B83B44"/>
+
+  <text x="18" y="152" class="t-b" font-weight="700" fill="#1B2625">Stored Atomic Facts <tspan font-weight="400" fill="#7D7970">(n = 16,826)</tspan></text>
+  <text x="372" y="152" text-anchor="end" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#8F2931">5,956 shifted (35.4%)</text>
+  <rect x="18" y="159" width="228.7" height="15" rx="2" fill="#E3E1DA"/>
+  <rect x="246.7" y="159" width="125.3" height="15" rx="2" fill="#B83B44"/>
+
+  <!-- Local repair summary note -->
+  <rect x="18" y="190" width="354" height="38" rx="3" fill="#FAF9F6" stroke="#D8D4CA"/>
+  <text x="28" y="206" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1B2625">Zero-Cost Local Repair (Kept 4.0):</text>
+  <text x="28" y="220" font-family="Segoe UI, Arial" font-size="9" fill="#4B5755">3,317 event_date tags realigned via UTC epoch in &lt;1 s (0 API calls).</text>
+
+  <!-- Vertical divider -->
+  <line x1="398" y1="12" x2="398" y2="232" stroke="#D8D4CA" stroke-width="1"/>
+
+  <!-- Right Panel (b): Editorial Horizontal Dumbbell Jump Plot (Kept 3.5 -> Kept 4.0) -->
+  <text x="418" y="21" class="t-h">(b) Targeted Accuracy Lift: Kept 3.5 &rarr; Kept 4.0 (DeepSeek-Flash)</text>
+  <!-- Compact inline legend -->
+  <circle cx="424" cy="37" r="4.2" fill="#FFFFFF" stroke="#7D7970" stroke-width="1.8"/>
+  <text x="433" y="40.5" class="t-b">Kept 3.5</text>
+  <circle cx="502" cy="37" r="4.5" fill="#2A7B6F" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="511" y="40.5" class="t-b" font-weight="700" fill="#1C574E">Kept 4.0</text>
+
+  <!-- Dumbbell scale: 40% .. 100% --><line x1="532.0" y1="50" x2="532.0" y2="208" stroke="#ECEAE3" stroke-width="1"/><text x="532.0" y="224" text-anchor="middle" class="t-m">40%</text><line x1="615.3" y1="50" x2="615.3" y2="208" stroke="#ECEAE3" stroke-width="1"/><text x="615.3" y="224" text-anchor="middle" class="t-m">60%</text><line x1="698.7" y1="50" x2="698.7" y2="208" stroke="#ECEAE3" stroke-width="1"/><text x="698.7" y="224" text-anchor="middle" class="t-m">80%</text><line x1="782.0" y1="50" x2="782.0" y2="208" stroke="#ECEAE3" stroke-width="1"/><text x="782.0" y="224" text-anchor="middle" class="t-m">100%</text><line x1="532" y1="70" x2="782" y2="70" stroke="#F0EEE8" stroke-width="4" stroke-linecap="round"/><text x="522" y="73.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9.6" font-weight="600" fill="#1B2625">LME Preference</text><line x1="578.7" y1="70" x2="691.7" y2="70" stroke="#2A7B6F" stroke-width="2.2" marker-end="url(#arrJump)"/><circle cx="573.7" cy="70" r="4.8" fill="#FFFFFF" stroke="#7D7970" stroke-width="1.9"/><text x="573.7" y="61" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#7D7970">50.0%</text><circle cx="698.7" cy="70" r="5.4" fill="#2A7B6F" stroke="#FFFFFF" stroke-width="1.5"/><text x="698.7" y="61" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1C574E">80.0%</text><rect x="792" y="60.5" width="54" height="19" rx="9.5" fill="#EBF4F1" stroke="#9AC6BC" stroke-width="0.9"/><text x="819" y="73.2" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" font-weight="700" fill="#1C574E">+30.0 pts</text><line x1="532" y1="110" x2="782" y2="110" stroke="#F0EEE8" stroke-width="4" stroke-linecap="round"/><text x="522" y="113.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9.6" font-weight="600" fill="#1B2625">LoCoMo Cat5 Adv.</text><line x1="620.3" y1="110" x2="719.0" y2="110" stroke="#2A7B6F" stroke-width="2.2" marker-end="url(#arrJump)"/><circle cx="615.3" cy="110" r="4.8" fill="#FFFFFF" stroke="#7D7970" stroke-width="1.9"/><text x="615.3" y="101" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#7D7970">60.0%</text><circle cx="726.0" cy="110" r="5.4" fill="#2A7B6F" stroke="#FFFFFF" stroke-width="1.5"/><text x="726.0" y="101" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1C574E">86.5%</text><rect x="792" y="100.5" width="54" height="19" rx="9.5" fill="#EBF4F1" stroke="#9AC6BC" stroke-width="0.9"/><text x="819" y="113.2" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" font-weight="700" fill="#1C574E">+26.5 pts</text><line x1="532" y1="150" x2="782" y2="150" stroke="#F0EEE8" stroke-width="4" stroke-linecap="round"/><text x="522" y="153.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9.6" font-weight="600" fill="#1B2625">LME Temporal</text><line x1="658.7" y1="150" x2="693.5" y2="150" stroke="#2A7B6F" stroke-width="2.2" marker-end="url(#arrJump)"/><circle cx="653.7" cy="150" r="4.8" fill="#FFFFFF" stroke="#7D7970" stroke-width="1.9"/><text x="653.7" y="141" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#7D7970">69.2%</text><circle cx="700.5" cy="150" r="5.4" fill="#2A7B6F" stroke="#FFFFFF" stroke-width="1.5"/><text x="700.5" y="141" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1C574E">80.5%</text><rect x="792" y="140.5" width="54" height="19" rx="9.5" fill="#EBF4F1" stroke="#9AC6BC" stroke-width="0.9"/><text x="819" y="153.2" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" font-weight="700" fill="#1C574E">+11.3 pts</text><line x1="532" y1="190" x2="782" y2="190" stroke="#F0EEE8" stroke-width="4" stroke-linecap="round"/><text x="522" y="193.5" text-anchor="end" font-family="Segoe UI, Arial" font-size="9.6" font-weight="600" fill="#1B2625">LoCoMo-100 Temp.</text><line x1="713.7" y1="190" x2="750.5" y2="190" stroke="#2A7B6F" stroke-width="2.2" marker-end="url(#arrJump)"/><circle cx="708.7" cy="190" r="4.8" fill="#FFFFFF" stroke="#7D7970" stroke-width="1.9"/><text x="708.7" y="181" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#7D7970">82.4%</text><circle cx="757.5" cy="190" r="5.4" fill="#2A7B6F" stroke="#FFFFFF" stroke-width="1.5"/><text x="757.5" y="181" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1C574E">94.1%</text><rect x="792" y="180.5" width="54" height="19" rx="9.5" fill="#EBF4F1" stroke="#9AC6BC" stroke-width="0.9"/><text x="819" y="193.2" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" font-weight="700" fill="#1C574E">+11.7 pts</text></svg>

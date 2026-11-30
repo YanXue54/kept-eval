@@ -1,0 +1,207 @@
+{
+  "created_at": "2026-11-30T20:15:47.008Z",
+  "system": "Kept 4.0",
+  "backbone": "deepseek-flash (reasoning_effort=max)",
+  "consolidation_and_agent": "deepseek-flash (reasoning_effort=none)",
+  "embedding": "Qwen/Qwen3-Embedding-8B",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "judge": "Qwen/Qwen2.5-72B-Instruct",
+  "full_official_splits": {
+    "longmemeval_s_500": {
+      "n": 500,
+      "overall_acc": 0.856,
+      "overall_ok": 428,
+      "answerable_n": 470,
+      "answerable_ok": 401,
+      "answerable_acc": 0.8532,
+      "unanswerable_n": 30,
+      "unanswerable_ok": 27,
+      "unanswerable_acc": 0.9,
+      "avg_token_f1_answerable": 0.2318,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9231,
+          "ok": 72,
+          "n": 78,
+          "avg_f1": 0.2637
+        },
+        "multi-session": {
+          "acc": 0.7744,
+          "ok": 103,
+          "n": 133,
+          "avg_f1": 0.1954
+        },
+        "single-session-assistant": {
+          "acc": 0.9464,
+          "ok": 53,
+          "n": 56,
+          "avg_f1": 0.401
+        },
+        "single-session-preference": {
+          "acc": 0.8,
+          "ok": 24,
+          "n": 30,
+          "avg_f1": 0.1368
+        },
+        "single-session-user": {
+          "acc": 0.9857,
+          "ok": 69,
+          "n": 70,
+          "avg_f1": 0.3886
+        },
+        "temporal-reasoning": {
+          "acc": 0.8045,
+          "ok": 107,
+          "n": 133,
+          "avg_f1": 0.2679
+        }
+      }
+    },
+    "locomo_1986_all5": {
+      "n": 1986,
+      "overall_acc": 0.8328,
+      "overall_ok": 1654,
+      "answerable_n": 1540,
+      "answerable_ok": 1268,
+      "answerable_acc": 0.8234,
+      "unanswerable_n": 446,
+      "unanswerable_ok": 386,
+      "unanswerable_acc": 0.8655,
+      "avg_token_f1_answerable": 0.2649,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.7021,
+          "ok": 198,
+          "n": 282,
+          "avg_f1": 0.2572
+        },
+        "2_temporal": {
+          "acc": 0.7882,
+          "ok": 253,
+          "n": 321,
+          "avg_f1": 0.2139
+        },
+        "3_open-domain": {
+          "acc": 0.6146,
+          "ok": 59,
+          "n": 96,
+          "avg_f1": 0.1366
+        },
+        "4_single-hop": {
+          "acc": 0.9013,
+          "ok": 758,
+          "n": 841,
+          "avg_f1": 0.3015
+        },
+        "5_adversarial": {
+          "acc": 0.8655,
+          "ok": 386,
+          "n": 446,
+          "avg_f1": 0.8655
+        }
+      }
+    },
+    "locomo_1540_cat1to4_only": {
+      "n": 1540,
+      "ok": 1268,
+      "acc": 0.8234,
+      "avg_token_f1": 0.2649
+    }
+  },
+  "stratified_200_comparison": {
+    "lme_100": {
+      "n": 100,
+      "overall_acc": 0.83,
+      "overall_ok": 83,
+      "answerable_n": 86,
+      "answerable_ok": 70,
+      "answerable_acc": 0.814,
+      "unanswerable_n": 14,
+      "unanswerable_ok": 13,
+      "unanswerable_acc": 0.9286,
+      "avg_token_f1_answerable": 0.2122,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16,
+          "avg_f1": 0.2895
+        },
+        "multi-session": {
+          "acc": 0.8214,
+          "ok": 23,
+          "n": 28,
+          "avg_f1": 0.3337
+        },
+        "single-session-assistant": {
+          "acc": 0.9,
+          "ok": 9,
+          "n": 10,
+          "avg_f1": 0.4171
+        },
+        "single-session-preference": {
+          "acc": 0.6667,
+          "ok": 4,
+          "n": 6,
+          "avg_f1": 0.1217
+        },
+        "single-session-user": {
+          "acc": 0.9286,
+          "ok": 13,
+          "n": 14,
+          "avg_f1": 0.3737
+        },
+        "temporal-reasoning": {
+          "acc": 0.7308,
+          "ok": 19,
+          "n": 26,
+          "avg_f1": 0.2746
+        }
+      }
+    },
+    "locomo_100": {
+      "n": 100,
+      "overall_acc": 0.84,
+      "overall_ok": 84,
+      "answerable_n": 80,
+      "answerable_ok": 69,
+      "answerable_acc": 0.8625,
+      "unanswerable_n": 20,
+      "unanswerable_ok": 15,
+      "unanswerable_acc": 0.75,
+      "avg_token_f1_answerable": 0.2953,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.7647,
+          "ok": 13,
+          "n": 17,
+          "avg_f1": 0.2123
+        },
+        "2_temporal": {
+          "acc": 0.9412,
+          "ok": 16,
+          "n": 17,
+          "avg_f1": 0.246
+        },
+        "3_open-domain": {
+          "acc": 0.6667,
+          "ok": 4,
+          "n": 6,
+          "avg_f1": 0.1678
+        },
+        "4_single-hop": {
+          "acc": 0.9,
+          "ok": 36,
+          "n": 40,
+          "avg_f1": 0.3706
+        },
+        "5_adversarial": {
+          "acc": 0.75,
+          "ok": 15,
+          "n": 20,
+          "avg_f1": 0.75
+        }
+      }
+    }
+  }
+}

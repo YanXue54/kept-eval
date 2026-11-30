@@ -1,0 +1,76 @@
+# Kept 2.5 & 4.0 — Public Benchmark Verification Logs
+
+**Author:** YanXue (`yxue96753@gmail.com`) · **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
+
+**Kept** is a closed-source, local-first pyramid memory engine written in **258.2 KB** of plain JavaScript (5,763 lines including comments) with **zero npm dependencies** and **zero external database processes** (no Neo4j, Postgres, Qdrant, Docker, or GPU cluster).
+
+This repository releases the complete raw prediction logs (**4,972 outputs total**) and summary metrics for **two operating points** on the exact same 258.2 KB storage pyramid across the full official splits of **LongMemEval_S** (`n = 500`) and **LoCoMo** (`n = 1,986`):
+- **Kept 2.5 (Commercial Tier):** mean **880.5 context tokens**, **0 agent steps**, **10 ms** local assembly (`169 ms` / `687.5 ms` incl. free rerank), **$0.61 (RMB 4.42)** total answering cost across all 2,486 questions.
+- **Kept 4.0 (Deep Recall Tier):** mean **5.1k–5.5k context tokens**, **2.7 tool steps**, **$2.00 (RMB 14.47)** total answering cost across all 2,486 questions.
+
+---
+
+## Official Full-Split Results (2,486 Questions × 2 Operating Points)
+
+![Pareto Frontier: Accuracy vs Infrastructure Footprint](./figures/fig2_pareto_frontier.svg)
+
+![Controlled 200-QA Evolution Curves](./figures/fig3_ablation_curves.svg)
+
+![Full-Split Per-Category Performance](./figures/fig4_category_breakdown.svg)
+
+- **Reader Backbone:** `DeepSeek-Flash` (`reasoning_effort=max`)
+- **Consolidation & Optional Tool Controller:** `DeepSeek-Flash` (`reasoning_effort=none`; 0 calls at runtime for Kept 2.5)
+- **Embeddings / Reranker:** `Qwen/Qwen3-Embedding-8B` + `BAAI/bge-reranker-v2-m3`
+- **Cross-Family Judge:** `Qwen/Qwen2.5-72B-Instruct` under official per-question-type LongMemEval rubrics
+
+### 1. LongMemEval_S (`500 / 500`) — **Kept 2.5: 76.20%** (`381/500`) | **Kept 4.0: 85.60%** (`428/500`)
+
+| Category | n | Kept 2.5 (`880 tok, 0-step`) | Kept 4.0 (`5.1k tok, 2.7 steps`) |
+| --- | ---: | ---: | ---: |
+| `single-session-user` | 70 | 97.14% (68/70) | **98.57%** (69/70) |
+| `single-session-assistant` | 56 | 57.14% (32/56) | **94.64%** (53/56) |
+| `knowledge-update` | 78 | 85.90% (67/78) | **92.31%** (72/78) |
+| `temporal-reasoning` | 133 | 77.44% (103/133) | **80.45%** (107/133) |
+| `single-session-preference` | 30 | 63.33% (19/30) | **80.00%** (24/30) |
+| `multi-session` | 133 | 69.17% (92/133) | **77.44%** (103/133) |
+| **Overall (500/500)** | **500** | **76.20%** (381/500) | **85.60%** (428/500) |
+| *Answerable / Abstention (`_abs`)* | *470 / 30* | *74.89% / **96.67%*** | ***85.32%** / 90.00%* |
+
+### 2. LoCoMo (`1,986 / 1,986`, All 10 Conversations) — **Kept 2.5: 78.60%** | **Kept 4.0: 83.28%**
+
+| Category | n | Kept 2.5 (`880 tok, 0-step`) | Kept 4.0 (`5.5k tok, 2.7 steps`) | Kept 4.0 Token F1 |
+| --- | ---: | ---: | ---: | ---: |
+| `4_single-hop` | 841 | 84.07% (707/841) | **90.13%** (758/841) | 30.15% |
+| `5_adversarial` | 446 | **90.36%** (403/446) | 86.55% (386/446) | 86.55% |
+| `2_temporal` | 321 | 76.32% (245/321) | **78.82%** (253/321) | 21.39% |
+| `1_multi-hop` | 282 | 56.03% (158/282) | **70.21%** (198/282) | 25.72% |
+| `3_open-domain` | 96 | 50.00% (48/96) | **61.46%** (59/96) | 13.66% |
+| **All-5 Overall** | **1,986** | **78.60%** (1,561/1,986) | **83.28%** (1,654/1,986) | — |
+| **Categories 1–4 Only** | **1,540** | **75.19%** (F1 25.03%) | **82.34%** (1,268/1,540) | **26.49%** |
+
+---
+
+## Repository Contents (Zero Proprietary Code)
+
+```text
+kept-eval/
+├── Kept_4.0_Technical_Paper.pdf                           # 8-page technical paper with 5 vector figures
+├── README.md
+├── VERIFY.md
+├── figures/                                               # standalone vector SVG charts
+│   ├── fig1_architecture.svg
+│   ├── fig2_pareto_frontier.svg
+│   ├── fig3_ablation_curves.svg
+│   ├── fig4_category_breakdown.svg
+│   └── fig5_utc_diagnostics.svg
+├── predictions/
+│   ├── official_predictions_longmemeval_s_500.jsonl       # Kept 4.0 (500 LME_S, evaluate_qa.py schema)
+│   ├── official_predictions_locomo_1986.jsonl             # Kept 4.0 (1,986 LoCoMo, Cat 1–5)
+│   ├── official_predictions_kept25_longmemeval_s_500.jsonl # Kept 2.5 (500 LME_S, 880 tok, 0-step)
+│   └── official_predictions_kept25_locomo_1986.jsonl      # Kept 2.5 (1,986 LoCoMo, 880 tok, 0-step)
+└── results/
+    ├── kept40_full_2486_scoreboard.json                   # Kept 4.0 full machine-readable scoreboard
+    └── kept25_full_2486_scoreboard.json                   # Kept 2.5 full machine-readable scoreboard
+```
+
+See [VERIFY.md](./VERIFY.md) for commands to re-score both LongMemEval_S files directly with the official `xiaowu0162/LongMemEval` `GPT-4o` harness.
