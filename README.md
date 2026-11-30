@@ -1,10 +1,10 @@
 # Kept 2.5 & 4.0 — Public Benchmark Verification Logs
 
-**Author:** YanXue (`yxue96753@gmail.com`) · **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
+**Author:** YanXue `yxue96753@gmail.com` · **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
 
 **Kept** is a closed-source, local-first pyramid memory engine written in **258.2 KB** of plain JavaScript (5,763 lines including comments) with **zero npm dependencies** and **zero external database processes** (no Neo4j, Postgres, Qdrant, Docker, or GPU cluster).
 
-This repository releases the complete raw prediction logs (**4,972 outputs total**) and summary metrics for **two operating points** on the exact same 258.2 KB storage pyramid across the full official splits of **LongMemEval_S** (`n = 500`) and **LoCoMo** (`n = 1,986`):
+This repository releases the complete raw prediction logs (**4,972 outputs total**) and summary metrics for **two operating points** on the exact same 258.2 KB storage pyramid across the full official splits of **LongMemEval_S** `n = 500` and **LoCoMo** `n = 1,986`:
 - **Kept 2.5 (Commercial Tier):** mean **880.5 context tokens**, **0 agent steps**, **10 ms** local assembly (`169 ms` / `687.5 ms` incl. free rerank), **$0.61 (RMB 4.42)** total answering cost across all 2,486 questions.
 - **Kept 4.0 (Deep Recall Tier):** mean **5.1k–5.5k context tokens**, **2.7 tool steps**, **$2.00 (RMB 14.47)** total answering cost across all 2,486 questions.
 
@@ -23,7 +23,7 @@ This repository releases the complete raw prediction logs (**4,972 outputs total
 - **Embeddings / Reranker:** `Qwen/Qwen3-Embedding-8B` + `BAAI/bge-reranker-v2-m3`
 - **Cross-Family Judge:** `Qwen/Qwen2.5-72B-Instruct` under official per-question-type LongMemEval rubrics
 
-### 1. LongMemEval_S (`500 / 500`) — **Kept 2.5: 76.20%** (`381/500`) | **Kept 4.0: 85.60%** (`428/500`)
+### 1. LongMemEval_S `500 / 500` — **Kept 2.5: 76.20%** `381/500` | **Kept 4.0: 85.60%** (`428/500`)
 
 | Category | n | Kept 2.5 (`880 tok, 0-step`) | Kept 4.0 (`5.1k tok, 2.7 steps`) |
 | --- | ---: | ---: | ---: |
