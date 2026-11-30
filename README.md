@@ -1,6 +1,6 @@
 # Kept 2.5 & 4.0 — Public Benchmark Verification Logs
 
-**Author:** YanXue `yxue96753@gmail.com` · **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
+**Author:** Guangjin Zhang `yxue96753@gmail.com` · **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
 
 **Kept** is a closed-source, local-first pyramid memory engine written in **258.2 KB** of plain JavaScript (5,763 lines including comments) with **zero npm dependencies** and **zero external database processes** (no Neo4j, Postgres, Qdrant, Docker, or GPU cluster).
 
