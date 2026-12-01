@@ -54,8 +54,8 @@ This repository releases the complete raw prediction logs (**4,972 outputs total
 
 Every worked example and residual failure case discussed in the paper can be inspected directly in `predictions/`:
 - **Worked example (`Section 3.4`):** `830ce83f` (`LongMemEval_S`, `knowledge-update`) in `official_predictions_longmemeval_s_500.jsonl` and `official_predictions_kept25_longmemeval_s_500.jsonl`.
-- **Multi-session implicit count miss (`Section 6.3`):** `3a704032` (`LongMemEval_S`, `multi-session`) in `official_predictions_longmemeval_s_500.jsonl`.
-- **Over-grounding abstention on counterfactual inference (`Section 6.3`):** `conv-26::q14` (`LoCoMo`, `3_open-domain`) in `official_predictions_locomo_1986.jsonl` vs. `official_predictions_kept25_locomo_1986.jsonl`.
+- **Multi-session implicit count miss (`Section 6.1`):** `3a704032` (`LongMemEval_S`, `multi-session`) in `official_predictions_longmemeval_s_500.jsonl`.
+- **Over-grounding abstention on counterfactual inference (`Section 6.1`):** `conv-26::q14` (`LoCoMo`, `3_open-domain`) in `official_predictions_locomo_1986.jsonl` vs. `official_predictions_kept25_locomo_1986.jsonl`.
 
 ---
 
@@ -63,7 +63,7 @@ Every worked example and residual failure case discussed in the paper can be ins
 
 ```text
 kept-eval/
-├── Kept_4.0_Technical_Paper.pdf                           # 10-page technical paper with 5 vector figures
+├── Kept_4.0_Technical_Paper.pdf                           # 11-page technical paper (5 tables, 5 vector figures)
 ├── README.md
 ├── VERIFY.md
 ├── figures/                                               # standalone vector SVG charts
