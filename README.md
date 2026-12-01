@@ -1,12 +1,12 @@
-# Kept 2.5 & 4.0 — Public Benchmark Verification Logs
+# Kept 2.5 & 4.0: Public Benchmark Verification Logs
 
-**Author:** Guangjin Zhang `yxue96753@gmail.com` · **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
+**Author:** Guangjin Zhang (`yxue96753@gmail.com`) | **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
 
-**Kept** is a closed-source, local-first pyramid memory engine written in **258.2 KB** of plain JavaScript (5,763 lines including comments) with **zero npm dependencies** and **zero external database processes** (no Neo4j, Postgres, Qdrant, Docker, or GPU cluster).
+**Kept** is a closed-source, local-first pyramid memory engine written in **258.2 KB** of plain JavaScript (5,763 lines including inline documentation and stop-word tables) with no third-party npm runtime packages and no external database processes (no Neo4j, Postgres, Qdrant, Docker, or GPU cluster).
 
-This repository releases the complete raw prediction logs (**4,972 outputs total**) and summary metrics for **two operating points** on the exact same 258.2 KB storage pyramid across the full official splits of **LongMemEval_S** `n = 500` and **LoCoMo** `n = 1,986`:
-- **Kept 2.5 (Commercial Tier):** mean **880.5 context tokens**, **0 agent steps**, **10 ms** local assembly (`169 ms` / `687.5 ms` incl. free rerank), **$0.61 (RMB 4.42)** total answering cost across all 2,486 questions.
-- **Kept 4.0 (Deep Recall Tier):** mean **5.1k–5.5k context tokens**, **2.7 tool steps**, **$2.00 (RMB 14.47)** total answering cost across all 2,486 questions.
+This repository releases the complete raw prediction logs (**4,972 outputs total**) and summary scoreboards for **two operating points** on the same local storage pyramid across the full official splits of **LongMemEval_S** (`n = 500`) and **LoCoMo** (`n = 1,986`):
+- **Kept 2.5 (Commercial Tier):** mean **880.5 context tokens**, **0 agent steps**, **10 ms** pure-local assembly (`169 ms` with free reranking; `687.5 ms` on cold-loaded LongMemEval_S stores), **$0.61 (RMB 4.42)** total answering cost across all 2,486 questions (`$0.00025`/query).
+- **Kept 4.0 (Deep Recall Tier):** mean **5.1k to 5.5k context tokens**, **2.7 tool steps**, **$2.00 (RMB 14.47)** total answering cost across all 2,486 questions (`<$0.0008`/query).
 
 ---
 
@@ -45,8 +45,17 @@ This repository releases the complete raw prediction logs (**4,972 outputs total
 | `2_temporal` | 321 | 76.32% (245/321) | **78.82%** (253/321) | 21.39% |
 | `1_multi-hop` | 282 | 56.03% (158/282) | **70.21%** (198/282) | 25.72% |
 | `3_open-domain` | 96 | 50.00% (48/96) | **61.46%** (59/96) | 13.66% |
-| **All-5 Overall** | **1,986** | **78.60%** (1,561/1,986) | **83.28%** (1,654/1,986) | — |
-| **Categories 1–4 Only** | **1,540** | **75.19%** (F1 25.03%) | **82.34%** (1,268/1,540) | **26.49%** |
+| **All-5 Overall** | **1,986** | **78.60%** (1,561/1,986) | **83.28%** (1,654/1,986) | -- |
+| **Categories 1 to 4 Only** | **1,540** | **75.19%** (F1 25.03%) | **82.34%** (1,268/1,540) | **26.49%** |
+
+*Note:* For LoCoMo `5_adversarial`, official scoring defines F1 as binary abstention accuracy (`1.0` on refusal, `0.0` otherwise), so F1 equals rejection accuracy (`86.55%`).
+
+### 3. Verifiable Case Studies Cited in the Paper
+
+Every worked example and residual failure case discussed in the paper can be inspected directly in `predictions/`:
+- **Worked example (`Section 3.4`):** `830ce83f` (`LongMemEval_S`, `knowledge-update`) in `official_predictions_longmemeval_s_500.jsonl` and `official_predictions_kept25_longmemeval_s_500.jsonl`.
+- **Multi-session implicit count miss (`Section 6.3`):** `3a704032` (`LongMemEval_S`, `multi-session`) in `official_predictions_longmemeval_s_500.jsonl`.
+- **Over-grounding abstention on counterfactual inference (`Section 6.3`):** `conv-26::q14` (`LoCoMo`, `3_open-domain`) in `official_predictions_locomo_1986.jsonl` vs. `official_predictions_kept25_locomo_1986.jsonl`.
 
 ---
 
@@ -54,7 +63,7 @@ This repository releases the complete raw prediction logs (**4,972 outputs total
 
 ```text
 kept-eval/
-├── Kept_4.0_Technical_Paper.pdf                           # 8-page technical paper with 5 vector figures
+├── Kept_4.0_Technical_Paper.pdf                           # 10-page technical paper with 5 vector figures
 ├── README.md
 ├── VERIFY.md
 ├── figures/                                               # standalone vector SVG charts
@@ -65,7 +74,7 @@ kept-eval/
 │   └── fig5_utc_diagnostics.svg
 ├── predictions/
 │   ├── official_predictions_longmemeval_s_500.jsonl       # Kept 4.0 (500 LME_S, evaluate_qa.py schema)
-│   ├── official_predictions_locomo_1986.jsonl             # Kept 4.0 (1,986 LoCoMo, Cat 1–5)
+│   ├── official_predictions_locomo_1986.jsonl             # Kept 4.0 (1,986 LoCoMo, Cat 1-5)
 │   ├── official_predictions_kept25_longmemeval_s_500.jsonl # Kept 2.5 (500 LME_S, 880 tok, 0-step)
 │   └── official_predictions_kept25_locomo_1986.jsonl      # Kept 2.5 (1,986 LoCoMo, 880 tok, 0-step)
 └── results/

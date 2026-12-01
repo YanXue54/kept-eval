@@ -120,7 +120,7 @@
   <text x="858" y="134" text-anchor="end" class="mono" fill="#8F2931">5.4k tok avg</text>
   <rect x="666" y="139" width="192" height="8" rx="2" fill="#ECEAE3"/>
   <rect x="666" y="139" width="172" height="8" rx="2" fill="#B83B44"/>
-  <text x="666" y="164" class="sub" font-size="8.5">Caps: &le;900 tok (10 ms) vs. &le;6,000 tok (3.7–4.1 s)</text>
+  <text x="666" y="164" class="sub" font-size="8.5">Caps: &le;900 tok (10 ms) vs. &le;6,000 tok (3.7-4.1 s)</text>
 
   <!-- Reader LLM -->
   <rect x="652" y="212" width="220" height="128" rx="4" fill="#FAF9F6" stroke="#1B2625" stroke-width="1.5"/>
