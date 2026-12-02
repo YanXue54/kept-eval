@@ -1,0 +1,1803 @@
+{
+  "generated_at": "2026-12-02T18:21:12.961Z",
+  "p1_4_locomo_clusters": {
+    "all": {
+      "k_clusters": 10,
+      "macro_r1": 83.23,
+      "macro_r1p": 86,
+      "macro_diff_r1p_minus_r1": 2.78,
+      "macro_sd": 1.88,
+      "r1p_wins": 9,
+      "r1_wins": 0,
+      "ties": 1,
+      "exact_sign_p": 0.003906,
+      "exact_perm_p": 0.0039,
+      "boot_micro_ci95": [
+        1.88,
+        3.96
+      ],
+      "boot_macro_ci95": [
+        1.67,
+        3.86
+      ],
+      "per_conv": [
+        {
+          "conv": "conv-26",
+          "n": 191,
+          "ok1": 162,
+          "ok2": 169,
+          "r1": 84.82,
+          "r1p": 88.48,
+          "delta_r1p_minus_r1": 3.66
+        },
+        {
+          "conv": "conv-30",
+          "n": 101,
+          "ok1": 86,
+          "ok2": 86,
+          "r1": 85.15,
+          "r1p": 85.15,
+          "delta_r1p_minus_r1": 0
+        },
+        {
+          "conv": "conv-41",
+          "n": 182,
+          "ok1": 161,
+          "ok2": 165,
+          "r1": 88.46,
+          "r1p": 90.66,
+          "delta_r1p_minus_r1": 2.2
+        },
+        {
+          "conv": "conv-42",
+          "n": 248,
+          "ok1": 195,
+          "ok2": 204,
+          "r1": 78.63,
+          "r1p": 82.26,
+          "delta_r1p_minus_r1": 3.63
+        },
+        {
+          "conv": "conv-43",
+          "n": 228,
+          "ok1": 179,
+          "ok2": 189,
+          "r1": 78.51,
+          "r1p": 82.89,
+          "delta_r1p_minus_r1": 4.39
+        },
+        {
+          "conv": "conv-44",
+          "n": 152,
+          "ok1": 128,
+          "ok2": 129,
+          "r1": 84.21,
+          "r1p": 84.87,
+          "delta_r1p_minus_r1": 0.66
+        },
+        {
+          "conv": "conv-47",
+          "n": 181,
+          "ok1": 153,
+          "ok2": 160,
+          "r1": 84.53,
+          "r1p": 88.4,
+          "delta_r1p_minus_r1": 3.87
+        },
+        {
+          "conv": "conv-48",
+          "n": 224,
+          "ok1": 190,
+          "ok2": 191,
+          "r1": 84.82,
+          "r1p": 85.27,
+          "delta_r1p_minus_r1": 0.45
+        },
+        {
+          "conv": "conv-49",
+          "n": 185,
+          "ok1": 154,
+          "ok2": 160,
+          "r1": 83.24,
+          "r1p": 86.49,
+          "delta_r1p_minus_r1": 3.24
+        },
+        {
+          "conv": "conv-50",
+          "n": 194,
+          "ok1": 155,
+          "ok2": 166,
+          "r1": 79.9,
+          "r1p": 85.57,
+          "delta_r1p_minus_r1": 5.67
+        }
+      ]
+    },
+    "cat14": {
+      "k_clusters": 10,
+      "macro_r1": 80.73,
+      "macro_r1p": 85.55,
+      "macro_diff_r1p_minus_r1": 4.82,
+      "macro_sd": 2.41,
+      "r1p_wins": 10,
+      "r1_wins": 0,
+      "ties": 0,
+      "exact_sign_p": 0.001953,
+      "exact_perm_p": 0.002,
+      "boot_micro_ci95": [
+        3.43,
+        6.32
+      ],
+      "boot_macro_ci95": [
+        3.43,
+        6.23
+      ],
+      "per_conv": [
+        {
+          "conv": "conv-26",
+          "n": 146,
+          "ok1": 121,
+          "ok2": 132,
+          "r1": 82.88,
+          "r1p": 90.41,
+          "delta_r1p_minus_r1": 7.53
+        },
+        {
+          "conv": "conv-30",
+          "n": 77,
+          "ok1": 65,
+          "ok2": 67,
+          "r1": 84.42,
+          "r1p": 87.01,
+          "delta_r1p_minus_r1": 2.6
+        },
+        {
+          "conv": "conv-41",
+          "n": 143,
+          "ok1": 124,
+          "ok2": 129,
+          "r1": 86.71,
+          "r1p": 90.21,
+          "delta_r1p_minus_r1": 3.5
+        },
+        {
+          "conv": "conv-42",
+          "n": 191,
+          "ok1": 144,
+          "ok2": 153,
+          "r1": 75.39,
+          "r1p": 80.1,
+          "delta_r1p_minus_r1": 4.71
+        },
+        {
+          "conv": "conv-43",
+          "n": 167,
+          "ok1": 126,
+          "ok2": 137,
+          "r1": 75.45,
+          "r1p": 82.04,
+          "delta_r1p_minus_r1": 6.59
+        },
+        {
+          "conv": "conv-44",
+          "n": 118,
+          "ok1": 94,
+          "ok2": 97,
+          "r1": 79.66,
+          "r1p": 82.2,
+          "delta_r1p_minus_r1": 2.54
+        },
+        {
+          "conv": "conv-47",
+          "n": 142,
+          "ok1": 121,
+          "ok2": 128,
+          "r1": 85.21,
+          "r1p": 90.14,
+          "delta_r1p_minus_r1": 4.93
+        },
+        {
+          "conv": "conv-48",
+          "n": 180,
+          "ok1": 147,
+          "ok2": 149,
+          "r1": 81.67,
+          "r1p": 82.78,
+          "delta_r1p_minus_r1": 1.11
+        },
+        {
+          "conv": "conv-49",
+          "n": 148,
+          "ok1": 118,
+          "ok2": 127,
+          "r1": 79.73,
+          "r1p": 85.81,
+          "delta_r1p_minus_r1": 6.08
+        },
+        {
+          "conv": "conv-50",
+          "n": 151,
+          "ok1": 115,
+          "ok2": 128,
+          "r1": 76.16,
+          "r1p": 84.77,
+          "delta_r1p_minus_r1": 8.61
+        }
+      ]
+    },
+    "cat5": {
+      "k_clusters": 10,
+      "macro_r1": 91.99,
+      "macro_r1p": 87.76,
+      "macro_diff_r1p_minus_r1": -4.23,
+      "macro_sd": 3.43,
+      "r1p_wins": 0,
+      "r1_wins": 8,
+      "ties": 2,
+      "exact_sign_p": 0.007813,
+      "exact_perm_p": 0.0078,
+      "boot_micro_ci95": [
+        -5.96,
+        -1.95
+      ],
+      "boot_macro_ci95": [
+        -6.22,
+        -2.24
+      ],
+      "per_conv": [
+        {
+          "conv": "conv-26",
+          "n": 45,
+          "ok1": 41,
+          "ok2": 37,
+          "r1": 91.11,
+          "r1p": 82.22,
+          "delta_r1p_minus_r1": -8.89
+        },
+        {
+          "conv": "conv-30",
+          "n": 24,
+          "ok1": 21,
+          "ok2": 19,
+          "r1": 87.5,
+          "r1p": 79.17,
+          "delta_r1p_minus_r1": -8.33
+        },
+        {
+          "conv": "conv-41",
+          "n": 39,
+          "ok1": 37,
+          "ok2": 36,
+          "r1": 94.87,
+          "r1p": 92.31,
+          "delta_r1p_minus_r1": -2.56
+        },
+        {
+          "conv": "conv-42",
+          "n": 57,
+          "ok1": 51,
+          "ok2": 51,
+          "r1": 89.47,
+          "r1p": 89.47,
+          "delta_r1p_minus_r1": 0
+        },
+        {
+          "conv": "conv-43",
+          "n": 61,
+          "ok1": 53,
+          "ok2": 52,
+          "r1": 86.89,
+          "r1p": 85.25,
+          "delta_r1p_minus_r1": -1.64
+        },
+        {
+          "conv": "conv-44",
+          "n": 34,
+          "ok1": 34,
+          "ok2": 32,
+          "r1": 100,
+          "r1p": 94.12,
+          "delta_r1p_minus_r1": -5.88
+        },
+        {
+          "conv": "conv-47",
+          "n": 39,
+          "ok1": 32,
+          "ok2": 32,
+          "r1": 82.05,
+          "r1p": 82.05,
+          "delta_r1p_minus_r1": 0
+        },
+        {
+          "conv": "conv-48",
+          "n": 44,
+          "ok1": 43,
+          "ok2": 42,
+          "r1": 97.73,
+          "r1p": 95.45,
+          "delta_r1p_minus_r1": -2.27
+        },
+        {
+          "conv": "conv-49",
+          "n": 37,
+          "ok1": 36,
+          "ok2": 33,
+          "r1": 97.3,
+          "r1p": 89.19,
+          "delta_r1p_minus_r1": -8.11
+        },
+        {
+          "conv": "conv-50",
+          "n": 43,
+          "ok1": 40,
+          "ok2": 38,
+          "r1": 93.02,
+          "r1p": 88.37,
+          "delta_r1p_minus_r1": -4.65
+        }
+      ]
+    }
+  },
+  "p0_3_p1_7_budget_latency_evidence": {
+    "cosine_stats": {
+      "total_top10_sessions": 4000,
+      "min_cosine": 0.2546,
+      "neg_cosine_count": 0
+    },
+    "budget_contract_diff_400": {
+      "prompts_changed_arvb_only": 102,
+      "prompts_changed_full_layer_a": 118,
+      "item0_over_budget_count": 0,
+      "legacy_est_over_3600_arvb": 0,
+      "strict_est_over_3600_arvb": 0,
+      "strict_est_over_3600_pres": 0,
+      "max_est_tok_strict_arvb": 3575,
+      "max_est_tok_strict_pres": 3587
+    },
+    "latency_separate": {
+      "arvb_only": {
+        "cold_first_call_ms": 1.19,
+        "n_calls": 1200,
+        "wall_mean_ms": 2.53,
+        "wall_p50_ms": 2.53,
+        "wall_p90_ms": 3.93,
+        "wall_p95_ms": 4.5,
+        "wall_p99_ms": 5.82,
+        "cpu_mean_ms": 2.53
+      },
+      "full_layer_a": {
+        "cold_first_call_ms": 1.5,
+        "n_calls": 1200,
+        "wall_mean_ms": 4.73,
+        "wall_p50_ms": 4.53,
+        "wall_p90_ms": 8.25,
+        "wall_p95_ms": 9.48,
+        "wall_p99_ms": 12.75,
+        "cpu_mean_ms": 4.76
+      }
+    },
+    "evidence_decomposition": [
+      {
+        "label": "dense_raw (break)",
+        "n_total": 400,
+        "n_answerable": 376,
+        "n_unanswerable_abs": 24,
+        "n_q_with_gold_in_top10": 375,
+        "total_gold_turns_all_sess": 724,
+        "total_gold_turns_in_top10": 697,
+        "mean_packed_turns": 16.4,
+        "mean_distinct_sess": 2.07,
+        "user_turn_share_pct": 52.6,
+        "micro_gold_turn_id_survival_pct": 71.74,
+        "micro_gold_turn_unclipped_pct": 69.3,
+        "macro_gold_turn_survival_pct": 77.72,
+        "all_top10_gold_turns_preserved_q_pct": 63.2
+      },
+      {
+        "label": "dense_raw (skip-to-fit)",
+        "n_total": 400,
+        "n_answerable": 376,
+        "n_unanswerable_abs": 24,
+        "n_q_with_gold_in_top10": 375,
+        "total_gold_turns_all_sess": 724,
+        "total_gold_turns_in_top10": 697,
+        "mean_packed_turns": 19.5,
+        "mean_distinct_sess": 3.05,
+        "user_turn_share_pct": 59.6,
+        "micro_gold_turn_id_survival_pct": 77.04,
+        "micro_gold_turn_unclipped_pct": 74.61,
+        "macro_gold_turn_survival_pct": 82.34,
+        "all_top10_gold_turns_preserved_q_pct": 70.67
+      },
+      {
+        "label": "equal_sess_quota (round-robin)",
+        "n_total": 400,
+        "n_answerable": 376,
+        "n_unanswerable_abs": 24,
+        "n_q_with_gold_in_top10": 375,
+        "total_gold_turns_all_sess": 724,
+        "total_gold_turns_in_top10": 697,
+        "mean_packed_turns": 17.6,
+        "mean_distinct_sess": 10,
+        "user_turn_share_pct": 56.9,
+        "micro_gold_turn_id_survival_pct": 57.39,
+        "micro_gold_turn_unclipped_pct": 55.81,
+        "macro_gold_turn_survival_pct": 51.67,
+        "all_top10_gold_turns_preserved_q_pct": 37.6
+      },
+      {
+        "label": "sym_qwindow (L=460)",
+        "n_total": 400,
+        "n_answerable": 376,
+        "n_unanswerable_abs": 24,
+        "n_q_with_gold_in_top10": 375,
+        "total_gold_turns_all_sess": 724,
+        "total_gold_turns_in_top10": 697,
+        "mean_packed_turns": 36.1,
+        "mean_distinct_sess": 3.67,
+        "user_turn_share_pct": 50.7,
+        "micro_gold_turn_id_survival_pct": 88.81,
+        "micro_gold_turn_unclipped_pct": 78.62,
+        "macro_gold_turn_survival_pct": 91.32,
+        "all_top10_gold_turns_preserved_q_pct": 85.07
+      },
+      {
+        "label": "arvb_no_lex_bonus (strict)",
+        "n_total": 400,
+        "n_answerable": 376,
+        "n_unanswerable_abs": 24,
+        "n_q_with_gold_in_top10": 375,
+        "total_gold_turns_all_sess": 724,
+        "total_gold_turns_in_top10": 697,
+        "mean_packed_turns": 38.1,
+        "mean_distinct_sess": 5.28,
+        "user_turn_share_pct": 74.5,
+        "micro_gold_turn_id_survival_pct": 95.27,
+        "micro_gold_turn_unclipped_pct": 91.82,
+        "macro_gold_turn_survival_pct": 96.44,
+        "all_top10_gold_turns_preserved_q_pct": 93.87
+      },
+      {
+        "label": "full_arvb (strict, break)",
+        "n_total": 400,
+        "n_answerable": 376,
+        "n_unanswerable_abs": 24,
+        "n_q_with_gold_in_top10": 375,
+        "total_gold_turns_all_sess": 724,
+        "total_gold_turns_in_top10": 697,
+        "mean_packed_turns": 35.5,
+        "mean_distinct_sess": 5.2,
+        "user_turn_share_pct": 67.5,
+        "micro_gold_turn_id_survival_pct": 97.13,
+        "micro_gold_turn_unclipped_pct": 93.54,
+        "macro_gold_turn_survival_pct": 98.1,
+        "all_top10_gold_turns_preserved_q_pct": 96.27
+      },
+      {
+        "label": "full_arvb (strict, skip-to-fit)",
+        "n_total": 400,
+        "n_answerable": 376,
+        "n_unanswerable_abs": 24,
+        "n_q_with_gold_in_top10": 375,
+        "total_gold_turns_all_sess": 724,
+        "total_gold_turns_in_top10": 697,
+        "mean_packed_turns": 37.6,
+        "mean_distinct_sess": 6.07,
+        "user_turn_share_pct": 68.8,
+        "micro_gold_turn_id_survival_pct": 97.42,
+        "micro_gold_turn_unclipped_pct": 93.83,
+        "macro_gold_turn_survival_pct": 98.44,
+        "all_top10_gold_turns_preserved_q_pct": 96.8
+      }
+    ]
+  },
+  "p1_3_table7_audit": {
+    "table6_ablations_keys": [
+      "generated_at",
+      "protocol",
+      "lme_ref_tag",
+      "locomo_ref_tag",
+      "lme_ablations",
+      "locomo_ablations",
+      "diagnostic_truncated_store_arvb"
+    ],
+    "sample_row": {
+      "generated_at": "2026-12-02T15:54:36.108Z",
+      "protocol": "100% same-SHA (83b8d9be), 100% post-fix lossless stores (eval/results_r1/stores_lossless_postfix), D_dev n=100 per benchmark",
+      "lme_ref_tag": "dev_v2_postfix_lme",
+      "locomo_ref_tag": "abl_pf_full_loco",
+      "lme_ablations": [
+        {
+          "tag": "dev_v2_postfix_lme",
+          "label": "Full Kept R1+ (Pinned Reference)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 94,
+          "n": 100,
+          "acc_pct": 94,
+          "ci95_pct": [
+            87.52,
+            97.22
+          ],
+          "delta_items_vs_ref": 0,
+          "mcnemar_vs_ref": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "both_ok": 94,
+            "both_fail": 6,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 13701,
+          "cached_pct": 36.6,
+          "out_tok_per_q": 326,
+          "calls_per_q": 3.73,
+          "rmb": 1.0087,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8889,
+              "ok": 24,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 1,
+              "ok": 6,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.9231,
+              "ok": 24,
+              "n": 26
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_arvb_lme",
+          "label": "w/o ARVB (--no-arvb)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 94,
+          "n": 100,
+          "acc_pct": 94,
+          "ci95_pct": [
+            87.52,
+            97.22
+          ],
+          "delta_items_vs_ref": 0,
+          "mcnemar_vs_ref": {
+            "gained": 2,
+            "lost": 2,
+            "net": 0,
+            "both_ok": 92,
+            "both_fail": 4,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 13762,
+          "cached_pct": 60.8,
+          "out_tok_per_q": 382,
+          "calls_per_q": 3.75,
+          "rmb": 0.7091,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8889,
+              "ok": 24,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 1,
+              "ok": 6,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.9231,
+              "ok": 24,
+              "n": 26
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_pres_lme",
+          "label": "w/o presentation.js (--no-presentation)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 91,
+          "n": 100,
+          "acc_pct": 91,
+          "ci95_pct": [
+            83.77,
+            95.19
+          ],
+          "delta_items_vs_ref": -3,
+          "mcnemar_vs_ref": {
+            "gained": 0,
+            "lost": 3,
+            "net": -3,
+            "both_ok": 91,
+            "both_fail": 6,
+            "chi2_cc": 1.3333,
+            "p_approx": 0.248213
+          },
+          "in_tok_per_q": 13604,
+          "cached_pct": 52.2,
+          "out_tok_per_q": 308,
+          "calls_per_q": 3.72,
+          "rmb": 0.7874,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8519,
+              "ok": 23,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 0.6667,
+              "ok": 4,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.9231,
+              "ok": 24,
+              "n": 26
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_p1_lme",
+          "label": "w/o P1 evolution gate (--no-p1)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 93,
+          "n": 100,
+          "acc_pct": 93,
+          "ci95_pct": [
+            86.25,
+            96.57
+          ],
+          "delta_items_vs_ref": -1,
+          "mcnemar_vs_ref": {
+            "gained": 0,
+            "lost": 1,
+            "net": -1,
+            "both_ok": 93,
+            "both_fail": 6,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 13727,
+          "cached_pct": 64.2,
+          "out_tok_per_q": 346,
+          "calls_per_q": 3.71,
+          "rmb": 0.6471,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8889,
+              "ok": 24,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 1,
+              "ok": 6,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.8846,
+              "ok": 23,
+              "n": 26
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_p2_lme",
+          "label": "w/o P2 calendar math (--no-p2)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 95,
+          "n": 100,
+          "acc_pct": 95,
+          "ci95_pct": [
+            88.82,
+            97.85
+          ],
+          "delta_items_vs_ref": 1,
+          "mcnemar_vs_ref": {
+            "gained": 2,
+            "lost": 1,
+            "net": 1,
+            "both_ok": 93,
+            "both_fail": 4,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 13622,
+          "cached_pct": 72.5,
+          "out_tok_per_q": 418,
+          "calls_per_q": 3.72,
+          "rmb": 0.5609,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8889,
+              "ok": 24,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 1,
+              "ok": 6,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.9615,
+              "ok": 25,
+              "n": 26
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_p3_lme",
+          "label": "w/o P3 counting ledger (--no-p3)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 94,
+          "n": 100,
+          "acc_pct": 94,
+          "ci95_pct": [
+            87.52,
+            97.22
+          ],
+          "delta_items_vs_ref": 0,
+          "mcnemar_vs_ref": {
+            "gained": 2,
+            "lost": 2,
+            "net": 0,
+            "both_ok": 92,
+            "both_fail": 4,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 13591,
+          "cached_pct": 73.6,
+          "out_tok_per_q": 338,
+          "calls_per_q": 3.71,
+          "rmb": 0.5132,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8519,
+              "ok": 23,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 1,
+              "ok": 6,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.9615,
+              "ok": 25,
+              "n": 26
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_p4_lme",
+          "label": "w/o P4 attribution guard (--no-p4)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 91,
+          "n": 100,
+          "acc_pct": 91,
+          "ci95_pct": [
+            83.77,
+            95.19
+          ],
+          "delta_items_vs_ref": -3,
+          "mcnemar_vs_ref": {
+            "gained": 1,
+            "lost": 4,
+            "net": -3,
+            "both_ok": 90,
+            "both_fail": 5,
+            "chi2_cc": 0.8,
+            "p_approx": 0.371093
+          },
+          "in_tok_per_q": 13657,
+          "cached_pct": 80.4,
+          "out_tok_per_q": 358,
+          "calls_per_q": 3.71,
+          "rmb": 0.4328,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8519,
+              "ok": 23,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 0.5,
+              "ok": 3,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.9615,
+              "ok": 25,
+              "n": 26
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_p5_lme",
+          "label": "w/o P5 recency/U-shape (--no-p5)",
+          "dataset": "lme",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 95,
+          "n": 100,
+          "acc_pct": 95,
+          "ci95_pct": [
+            88.82,
+            97.85
+          ],
+          "delta_items_vs_ref": 1,
+          "mcnemar_vs_ref": {
+            "gained": 1,
+            "lost": 0,
+            "net": 1,
+            "both_ok": 94,
+            "both_fail": 5,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 13863,
+          "cached_pct": 59.4,
+          "out_tok_per_q": 386,
+          "calls_per_q": 3.75,
+          "rmb": 0.734,
+          "by_category": {
+            "knowledge-update": {
+              "acc": 0.9375,
+              "ok": 15,
+              "n": 16
+            },
+            "multi-session": {
+              "acc": 0.8889,
+              "ok": 24,
+              "n": 27
+            },
+            "single-session-assistant": {
+              "acc": 1,
+              "ok": 11,
+              "n": 11
+            },
+            "single-session-preference": {
+              "acc": 1,
+              "ok": 6,
+              "n": 6
+            },
+            "single-session-user": {
+              "acc": 1,
+              "ok": 14,
+              "n": 14
+            },
+            "temporal-reasoning": {
+              "acc": 0.9615,
+              "ok": 25,
+              "n": 26
+            }
+          }
+        }
+      ],
+      "locomo_ablations": [
+        {
+          "tag": "abl_pf_full_loco",
+          "label": "Full Kept R1+ (Pinned Reference)",
+          "dataset": "locomo",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 84,
+          "n": 100,
+          "acc_pct": 84,
+          "ci95_pct": [
+            75.58,
+            89.9
+          ],
+          "delta_items_vs_ref": 0,
+          "mcnemar_vs_ref": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "both_ok": 84,
+            "both_fail": 16,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 14259,
+          "cached_pct": 84.8,
+          "out_tok_per_q": 375,
+          "calls_per_q": 3.73,
+          "rmb": 0.3917,
+          "by_category": {
+            "1_multi-hop": {
+              "acc": 0.4286,
+              "ok": 6,
+              "n": 14
+            },
+            "2_temporal": {
+              "acc": 0.875,
+              "ok": 14,
+              "n": 16
+            },
+            "3_open-domain": {
+              "acc": 0.8,
+              "ok": 4,
+              "n": 5
+            },
+            "4_single-hop": {
+              "acc": 0.9286,
+              "ok": 39,
+              "n": 42
+            },
+            "5_adversarial": {
+              "acc": 0.913,
+              "ok": 21,
+              "n": 23
+            }
+          }
+        },
+        {
+          "tag": "abl_v2_no_pres_loco",
+          "label": "w/o presentation.js (--no-presentation)",
+          "dataset": "locomo",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 84,
+          "n": 100,
+          "acc_pct": 84,
+          "ci95_pct": [
+            75.58,
+            89.9
+          ],
+          "delta_items_vs_ref": 0,
+          "mcnemar_vs_ref": {
+            "gained": 3,
+            "lost": 3,
+            "net": 0,
+            "both_ok": 81,
+            "both_fail": 13,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 14465,
+          "cached_pct": 61.9,
+          "out_tok_per_q": 294,
+          "calls_per_q": 3.78,
+          "rmb": 0.686,
+          "by_category": {
+            "1_multi-hop": {
+              "acc": 0.5,
+              "ok": 7,
+              "n": 14
+            },
+            "2_temporal": {
+              "acc": 0.875,
+              "ok": 14,
+              "n": 16
+            },
+            "3_open-domain": {
+              "acc": 0.4,
+              "ok": 2,
+              "n": 5
+            },
+            "4_single-hop": {
+              "acc": 0.9286,
+              "ok": 39,
+              "n": 42
+            },
+            "5_adversarial": {
+              "acc": 0.9565,
+              "ok": 22,
+              "n": 23
+            }
+          }
+        },
+        {
+          "tag": "abl_v2_no_p1_loco",
+          "label": "w/o P1 evolution gate (--no-p1)",
+          "dataset": "locomo",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 83,
+          "n": 100,
+          "acc_pct": 83,
+          "ci95_pct": [
+            74.45,
+            89.11
+          ],
+          "delta_items_vs_ref": -1,
+          "mcnemar_vs_ref": {
+            "gained": 3,
+            "lost": 4,
+            "net": -1,
+            "both_ok": 80,
+            "both_fail": 13,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 14431,
+          "cached_pct": 69.7,
+          "out_tok_per_q": 353,
+          "calls_per_q": 3.76,
+          "rmb": 0.5994,
+          "by_category": {
+            "1_multi-hop": {
+              "acc": 0.5,
+              "ok": 7,
+              "n": 14
+            },
+            "2_temporal": {
+              "acc": 0.8125,
+              "ok": 13,
+              "n": 16
+            },
+            "3_open-domain": {
+              "acc": 0.8,
+              "ok": 4,
+              "n": 5
+            },
+            "4_single-hop": {
+              "acc": 0.9286,
+              "ok": 39,
+              "n": 42
+            },
+            "5_adversarial": {
+              "acc": 0.8696,
+              "ok": 20,
+              "n": 23
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_p2_loco",
+          "label": "w/o P2 calendar math (--no-p2)",
+          "dataset": "locomo",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 87,
+          "n": 100,
+          "acc_pct": 87,
+          "ci95_pct": [
+            79.02,
+            92.24
+          ],
+          "delta_items_vs_ref": 3,
+          "mcnemar_vs_ref": {
+            "gained": 4,
+            "lost": 1,
+            "net": 3,
+            "both_ok": 83,
+            "both_fail": 12,
+            "chi2_cc": 0.8,
+            "p_approx": 0.371093
+          },
+          "in_tok_per_q": 14320,
+          "cached_pct": 85.5,
+          "out_tok_per_q": 319,
+          "calls_per_q": 3.77,
+          "rmb": 0.3593,
+          "by_category": {
+            "1_multi-hop": {
+              "acc": 0.5714,
+              "ok": 8,
+              "n": 14
+            },
+            "2_temporal": {
+              "acc": 0.875,
+              "ok": 14,
+              "n": 16
+            },
+            "3_open-domain": {
+              "acc": 0.8,
+              "ok": 4,
+              "n": 5
+            },
+            "4_single-hop": {
+              "acc": 0.9286,
+              "ok": 39,
+              "n": 42
+            },
+            "5_adversarial": {
+              "acc": 0.9565,
+              "ok": 22,
+              "n": 23
+            }
+          }
+        },
+        {
+          "tag": "abl_pf_no_p3_loco",
+          "label": "w/o P3 counting ledger (--no-p3)",
+          "dataset": "locomo",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 84,
+          "n": 100,
+          "acc_pct": 84,
+          "ci95_pct": [
+            75.58,
+            89.9
+          ],
+          "delta_items_vs_ref": 0,
+          "mcnemar_vs_ref": {
+            "gained": 2,
+            "lost": 2,
+            "net": 0,
+            "both_ok": 82,
+            "both_fail": 14,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 14266,
+          "cached_pct": 85,
+          "out_tok_per_q": 310,
+          "calls_per_q": 3.75,
+          "rmb": 0.3618,
+          "by_category": {
+            "1_multi-hop": {
+              "acc": 0.5714,
+              "ok": 8,
+              "n": 14
+            },
+            "2_temporal": {
+              "acc": 0.875,
+              "ok": 14,
+              "n": 16
+            },
+            "3_open-domain": {
+              "acc": 0.6,
+              "ok": 3,
+              "n": 5
+            },
+            "4_single-hop": {
+              "acc": 0.9286,
+              "ok": 39,
+              "n": 42
+            },
+            "5_adversarial": {
+              "acc": 0.8696,
+              "ok": 20,
+              "n": 23
+            }
+          }
+        },
+        {
+          "tag": "abl_v2_no_p4_loco",
+          "label": "w/o P4 attribution guard (--no-p4)",
+          "dataset": "locomo",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 85,
+          "n": 100,
+          "acc_pct": 85,
+          "ci95_pct": [
+            76.72,
+            90.69
+          ],
+          "delta_items_vs_ref": 1,
+          "mcnemar_vs_ref": {
+            "gained": 3,
+            "lost": 2,
+            "net": 1,
+            "both_ok": 82,
+            "both_fail": 13,
+            "chi2_cc": 0,
+            "p_approx": 1
+          },
+          "in_tok_per_q": 14198,
+          "cached_pct": 77.1,
+          "out_tok_per_q": 375,
+          "calls_per_q": 3.74,
+          "rmb": 0.4977,
+          "by_category": {
+            "1_multi-hop": {
+              "acc": 0.5714,
+              "ok": 8,
+              "n": 14
+            },
+            "2_temporal": {
+              "acc": 0.875,
+              "ok": 14,
+              "n": 16
+            },
+            "3_open-domain": {
+              "acc": 0.8,
+              "ok": 4,
+              "n": 5
+            },
+            "4_single-hop": {
+              "acc": 0.9286,
+              "ok": 39,
+              "n": 42
+            },
+            "5_adversarial": {
+              "acc": 0.8696,
+              "ok": 20,
+              "n": 23
+            }
+          }
+        },
+        {
+          "tag": "abl_v2_no_p5_loco",
+          "label": "w/o P5 recency/U-shape (--no-p5)",
+          "dataset": "locomo",
+          "sha8": "83b8d9be",
+          "store_dir": "eval/results_r1/stores_lossless_postfix",
+          "store_provenance": "postfix_lossless",
+          "ok": 86,
+          "n": 100,
+          "acc_pct": 86,
+          "ci95_pct": [
+            77.86,
+            91.47
+          ],
+          "delta_items_vs_ref": 2,
+          "mcnemar_vs_ref": {
+            "gained": 5,
+            "lost": 3,
+            "net": 2,
+            "both_ok": 81,
+            "both_fail": 11,
+            "chi2_cc": 0.125,
+            "p_approx": 0.723674
+          },
+          "in_tok_per_q": 14359,
+          "cached_pct": 74.2,
+          "out_tok_per_q": 363,
+          "calls_per_q": 3.76,
+          "rmb": 0.5368,
+          "by_category": {
+            "1_multi-hop": {
+              "acc": 0.5714,
+              "ok": 8,
+              "n": 14
+            },
+            "2_temporal": {
+              "acc": 0.8125,
+              "ok": 13,
+              "n": 16
+            },
+            "3_open-domain": {
+              "acc": 0.8,
+              "ok": 4,
+              "n": 5
+            },
+            "4_single-hop": {
+              "acc": 0.9286,
+              "ok": 39,
+              "n": 42
+            },
+            "5_adversarial": {
+              "acc": 0.9565,
+              "ok": 22,
+              "n": 23
+            }
+          }
+        }
+      ],
+      "diagnostic_truncated_store_arvb": {
+        "ref_ok": 90,
+        "no_arvb_ok": 85,
+        "delta": -5,
+        "mcnemar": {
+          "gained": 6,
+          "lost": 11,
+          "net": -5,
+          "both_ok": 79,
+          "both_fail": 4,
+          "chi2_cc": 0.9412,
+          "p_approx": 0.331975
+        }
+      }
+    },
+    "lme_triggers": {
+      "tag": "dev_v2_postfix_lme",
+      "n": 100,
+      "p1_triggers": 0,
+      "p2_triggers": 0,
+      "p3_triggers": 0,
+      "p4_triggers": 0,
+      "p5_triggers": 0
+    },
+    "loco_triggers": {
+      "tag": "abl_pf_full_loco",
+      "n": 100,
+      "p1_triggers": 0,
+      "p2_triggers": 0,
+      "p3_triggers": 0,
+      "p4_triggers": 0,
+      "p5_triggers": 0
+    }
+  },
+  "p0_4_table9_reconciliation": {
+    "rates_rmb_per_1m": {
+      "offpeak": {
+        "hit": 0.02,
+        "miss": 1,
+        "out": 4
+      },
+      "peak": {
+        "hit": 0.04,
+        "miss": 2,
+        "out": 8
+      },
+      "rmb_per_usd": 7.25
+    },
+    "rates_usd_per_1m": {
+      "offpeak": {
+        "hit": 0.0028,
+        "miss": 0.1379,
+        "out": 0.5517
+      },
+      "peak": {
+        "hit": 0.0055,
+        "miss": 0.2759,
+        "out": 1.1034
+      }
+    },
+    "companion_7200": {
+      "chat_offpeak": {
+        "rmb": 6.14,
+        "usd": 0.85
+      },
+      "chat_peak": {
+        "rmb": 12.29,
+        "usd": 1.69
+      },
+      "sim_offpeak_total_usd": 1.02,
+      "sim_peak_total_usd": 2.01,
+      "sim_peak_breakdown_rmb": {
+        "chat_rmb": 12.29,
+        "bg_consol_sleep_rmb": 2.24,
+        "embed_rmb": 0.05,
+        "total_rmb": 14.57,
+        "rmb_per_turn": 0.00202
+      },
+      "sim_offpeak_breakdown_rmb": {
+        "chat_rmb": 6.14,
+        "bg_consol_sleep_rmb": 1.18,
+        "embed_rmb": 0.05,
+        "total_rmb": 7.37,
+        "rmb_per_turn": 0.00102
+      }
+    },
+    "roleplay_7200": {
+      "chat_offpeak": {
+        "rmb": 11.32,
+        "usd": 1.56
+      },
+      "chat_peak": {
+        "rmb": 22.65,
+        "usd": 3.12
+      },
+      "sim_offpeak_total_usd": 1.74,
+      "sim_peak_total_usd": 3.45,
+      "sim_peak_breakdown_rmb": {
+        "chat_rmb": 22.66,
+        "bg_consol_sleep_rmb": 2.24,
+        "embed_rmb": 0.12,
+        "total_rmb": 25.01,
+        "rmb_per_turn": 0.00347
+      },
+      "sim_offpeak_breakdown_rmb": {
+        "chat_rmb": 11.33,
+        "bg_consol_sleep_rmb": 1.18,
+        "embed_rmb": 0.12,
+        "total_rmb": 12.63,
+        "rmb_per_turn": 0.00175
+      }
+    }
+  },
+  "p1_3_table7_enriched": {
+    "lme_ablations": [
+      {
+        "tag": "dev_v2_postfix_lme",
+        "ok": 94,
+        "n": 100,
+        "gained": 0,
+        "lost": 0,
+        "diff_pt": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "exact_p": 1,
+        "in_tok": 13701,
+        "tok_delta_pct": 0
+      },
+      {
+        "tag": "abl_pf_no_arvb_lme",
+        "ok": 94,
+        "n": 100,
+        "gained": 2,
+        "lost": 2,
+        "diff_pt": 0,
+        "ci95": [
+          -3.92,
+          3.92
+        ],
+        "exact_p": 1,
+        "in_tok": 13762,
+        "tok_delta_pct": 0.45
+      },
+      {
+        "tag": "abl_pf_no_pres_lme",
+        "ok": 91,
+        "n": 100,
+        "gained": 0,
+        "lost": 3,
+        "diff_pt": -3,
+        "ci95": [
+          -6.34,
+          0.34
+        ],
+        "exact_p": 0.25,
+        "in_tok": 13604,
+        "tok_delta_pct": -0.71
+      },
+      {
+        "tag": "abl_pf_no_p1_lme",
+        "ok": 93,
+        "n": 100,
+        "gained": 0,
+        "lost": 1,
+        "diff_pt": -1,
+        "ci95": [
+          -2.95,
+          0.95
+        ],
+        "exact_p": 1,
+        "in_tok": 13727,
+        "tok_delta_pct": 0.19
+      },
+      {
+        "tag": "abl_pf_no_p2_lme",
+        "ok": 95,
+        "n": 100,
+        "gained": 2,
+        "lost": 1,
+        "diff_pt": 1,
+        "ci95": [
+          -2.39,
+          4.39
+        ],
+        "exact_p": 1,
+        "in_tok": 13622,
+        "tok_delta_pct": -0.58
+      },
+      {
+        "tag": "abl_pf_no_p3_lme",
+        "ok": 94,
+        "n": 100,
+        "gained": 2,
+        "lost": 2,
+        "diff_pt": 0,
+        "ci95": [
+          -3.92,
+          3.92
+        ],
+        "exact_p": 1,
+        "in_tok": 13591,
+        "tok_delta_pct": -0.8
+      },
+      {
+        "tag": "abl_pf_no_p4_lme",
+        "ok": 91,
+        "n": 100,
+        "gained": 1,
+        "lost": 4,
+        "diff_pt": -3,
+        "ci95": [
+          -7.34,
+          1.34
+        ],
+        "exact_p": 0.375,
+        "in_tok": 13657,
+        "tok_delta_pct": -0.32
+      },
+      {
+        "tag": "abl_pf_no_p5_lme",
+        "ok": 95,
+        "n": 100,
+        "gained": 1,
+        "lost": 0,
+        "diff_pt": 1,
+        "ci95": [
+          -0.95,
+          2.95
+        ],
+        "exact_p": 1,
+        "in_tok": 13863,
+        "tok_delta_pct": 1.18
+      }
+    ],
+    "locomo_ablations": [
+      {
+        "tag": "abl_pf_full_loco",
+        "ok": 84,
+        "n": 100,
+        "gained": 0,
+        "lost": 0,
+        "diff_pt": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "exact_p": 1,
+        "in_tok": 14259,
+        "tok_delta_pct": 0
+      },
+      {
+        "tag": "abl_v2_no_pres_loco",
+        "ok": 84,
+        "n": 100,
+        "gained": 3,
+        "lost": 3,
+        "diff_pt": 0,
+        "ci95": [
+          -4.8,
+          4.8
+        ],
+        "exact_p": 1,
+        "in_tok": 14465,
+        "tok_delta_pct": 1.44
+      },
+      {
+        "tag": "abl_v2_no_p1_loco",
+        "ok": 83,
+        "n": 100,
+        "gained": 3,
+        "lost": 4,
+        "diff_pt": -1,
+        "ci95": [
+          -6.18,
+          4.18
+        ],
+        "exact_p": 1,
+        "in_tok": 14431,
+        "tok_delta_pct": 1.21
+      },
+      {
+        "tag": "abl_pf_no_p2_loco",
+        "ok": 87,
+        "n": 100,
+        "gained": 4,
+        "lost": 1,
+        "diff_pt": 3,
+        "ci95": [
+          -1.34,
+          7.34
+        ],
+        "exact_p": 0.375,
+        "in_tok": 14320,
+        "tok_delta_pct": 0.43
+      },
+      {
+        "tag": "abl_pf_no_p3_loco",
+        "ok": 84,
+        "n": 100,
+        "gained": 2,
+        "lost": 2,
+        "diff_pt": 0,
+        "ci95": [
+          -3.92,
+          3.92
+        ],
+        "exact_p": 1,
+        "in_tok": 14266,
+        "tok_delta_pct": 0.05
+      },
+      {
+        "tag": "abl_v2_no_p4_loco",
+        "ok": 85,
+        "n": 100,
+        "gained": 3,
+        "lost": 2,
+        "diff_pt": 1,
+        "ci95": [
+          -3.38,
+          5.38
+        ],
+        "exact_p": 1,
+        "in_tok": 14198,
+        "tok_delta_pct": -0.43
+      },
+      {
+        "tag": "abl_v2_no_p5_loco",
+        "ok": 86,
+        "n": 100,
+        "gained": 5,
+        "lost": 3,
+        "diff_pt": 2,
+        "ci95": [
+          -3.53,
+          7.53
+        ],
+        "exact_p": 0.726563,
+        "in_tok": 14359,
+        "tok_delta_pct": 0.7
+      }
+    ]
+  },
+  "p1_3_actual_rule_triggers": {
+    "lme": {
+      "arvb": {
+        "ablTag": "abl_pf_no_arvb_lme",
+        "changed_ctx": 92,
+        "total": 100
+      },
+      "pres": {
+        "ablTag": "abl_pf_no_pres_lme",
+        "changed_ctx": 100,
+        "total": 100
+      },
+      "p1": {
+        "ablTag": "abl_pf_no_p1_lme",
+        "changed_ctx": 100,
+        "total": 100
+      },
+      "p2": {
+        "ablTag": "abl_pf_no_p2_lme",
+        "changed_ctx": 76,
+        "total": 100
+      },
+      "p3": {
+        "ablTag": "abl_pf_no_p3_lme",
+        "changed_ctx": 78,
+        "total": 100
+      },
+      "p4": {
+        "ablTag": "abl_pf_no_p4_lme",
+        "changed_ctx": 67,
+        "total": 100
+      },
+      "p5": {
+        "ablTag": "abl_pf_no_p5_lme",
+        "changed_ctx": 92,
+        "total": 100
+      }
+    },
+    "locomo": {
+      "p2": {
+        "ablTag": "abl_pf_no_p2_loco",
+        "changed_ctx": 55,
+        "total": 100
+      },
+      "p3": {
+        "ablTag": "abl_pf_no_p3_loco",
+        "changed_ctx": 56,
+        "total": 100
+      }
+    }
+  }
+}

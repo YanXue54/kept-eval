@@ -1,0 +1,104 @@
+{
+  "tag": "open_dense_bge_m3_uniform_trunc",
+  "finished_at": "2026-12-02T09:53:14.383Z",
+  "description": "P1-12(a) external baseline: uniform 460-char prefix truncation on all turns in pure dense BGE-M3 session order (no ARVB, no focused window, no presentation.js)",
+  "n": 400,
+  "ok": 289,
+  "acc": 0.7225,
+  "ci95": [
+    0.6767,
+    0.7641
+  ],
+  "by_category": {
+    "single-session-user": {
+      "ok": 49,
+      "n": 56,
+      "acc": 0.875
+    },
+    "multi-session": {
+      "ok": 72,
+      "n": 106,
+      "acc": 0.6792
+    },
+    "single-session-preference": {
+      "ok": 14,
+      "n": 24,
+      "acc": 0.5833
+    },
+    "temporal-reasoning": {
+      "ok": 82,
+      "n": 107,
+      "acc": 0.7664
+    },
+    "knowledge-update": {
+      "ok": 48,
+      "n": 62,
+      "acc": 0.7742
+    },
+    "single-session-assistant": {
+      "ok": 24,
+      "n": 45,
+      "acc": 0.5333
+    }
+  },
+  "mcnemar": {
+    "raw_vs_uniform_trunc": {
+      "b_rescued": 66,
+      "c_regressed": 28,
+      "net": 38,
+      "both_ok": 223,
+      "both_fail": 83,
+      "chi2_cc": 14.5638,
+      "p_approx": 0.000135
+    },
+    "uniform_trunc_vs_pure_arvb": {
+      "b_rescued": 51,
+      "c_regressed": 11,
+      "net": 40,
+      "both_ok": 278,
+      "both_fail": 60,
+      "chi2_cc": 24.5323,
+      "p_approx": 0.000001
+    },
+    "uniform_trunc_vs_arvb": {
+      "b_rescued": 59,
+      "c_regressed": 15,
+      "net": 44,
+      "both_ok": 274,
+      "both_fail": 52,
+      "chi2_cc": 24.9865,
+      "p_approx": 0.000001
+    },
+    "uniform_trunc_vs_arvb_pres": {
+      "b_rescued": 66,
+      "c_regressed": 13,
+      "net": 53,
+      "both_ok": 276,
+      "both_fail": 45,
+      "chi2_cc": 34.2278,
+      "p_approx": 0
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 400,
+      "cached_input": 64384,
+      "uncached_input": 1241950,
+      "output": 75549,
+      "rmb": 1.5454,
+      "usd": 0.2132,
+      "usd_per_question": 0.000533
+    },
+    "by_stage": {
+      "uniform_trunc_460": {
+        "calls": 400,
+        "cached_input": 64384,
+        "uncached_input": 1241950,
+        "output": 75549,
+        "rmb": 1.5454,
+        "usd": 0.2132
+      }
+    }
+  }
+}

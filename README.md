@@ -1,4 +1,42 @@
-# Kept 2.5 & 4.0: Public Benchmark Verification Logs
+# Role-Aware Post-Retrieval Budgeting for Asymmetric Dialogue Logs (`v2.0-sci-submission`)
+
+**Author:** Guangjin Zhang (`yxue96753@gmail.com`) | **Manuscript PDF (v2.0):** [`r1_v2_release/manuscript/Kept_R1_Technical_Paper.pdf`](./r1_v2_release/manuscript/Kept_R1_Technical_Paper.pdf) | **License:** [CC BY-NC 4.0 (Non-Commercial Only)](./LICENSE)
+
+> **License Notice (Non-Commercial Research & Reproduction Only / 严禁商用):**
+> All Layer A source code, ARVB conditioning harnesses, evaluation scripts, figures, and verification logs in this repository are publicly released under **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](./LICENSE)**. Academic research, peer review, teaching, and independent reproduction are welcomed with citation; **commercial use, commercial product integration, or paid SaaS/API deployment is strictly prohibited without prior written authorization from the author** (`yxue96753@gmail.com`).
+
+---
+
+## Latest Release: Layer A Replication Package & Industrial Audit (`r1_v2_release/`, Tag `v2.0-sci-submission`)
+
+This release packages **198 SHA-256-indexed artifacts** ([`MANIFEST_SHA256.json`](./r1_v2_release/MANIFEST_SHA256.json), zero proprietary core files, zero API secrets) separating generalizable post-retrieval conditioning (**Layer A**, source-available under CC BY-NC 4.0) from the closed-core serverless desktop engine (**Layer B**, `Kept` frozen binary `SHA-256 = 83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed`, git commit `163c5b7`, audited as a falsifiable industrial case).
+
+### Key Verified Results (Retrospective Disjoint Splits + Prospective Unseen External Benchmarks)
+
+| Experiment / Benchmark | Key Verified Finding | Artifact Path |
+| --- | --- | --- |
+| **Dense `BAAI/bge-m3` · `DeepSeek-Flash`** (`LME D_test`, `n = 400`) | `Raw 62.75%` → `Sym. Q-Win (3-run) 76.17% ± 1.13%` → **`F3 Role Boost Only 83.25%` (`+7.00` pt, exact `p = 0.000041`)** → **`Full ARVB 83.25%`** (`94/12`, `p < 1e-14`); `p50 = 2.53 ms` CPU, `0.50%` real-BPE overflow | [`r1_v2_release/open_benchmarks/tier2_causal_split_and_repeats/`](./r1_v2_release/open_benchmarks/tier2_causal_split_and_repeats/) |
+| **Dense `BAAI/bge-m3` · `GLM-4.5-Air`** (`LME D_test`, `n = 400`, 2nd reasoning family) | `Raw 58.00%` → `Uniform Clip 63.50%` → **Standalone `+ARVB` `75.00%` (`+17.00` pt, `87/19`, `p < 1e-10`)** → `+pres. 75.75%` (`+0.75` pt, `p = 0.807` n.s.) | [`r1_v2_release/open_benchmarks/open_dense_bge_m3_glm45_test_lme/`](./r1_v2_release/open_benchmarks/open_dense_bge_m3_glm45_test_lme/) |
+| **Okapi BM25 · `DeepSeek-Flash`** (`LME D_test`, `n = 400`) | `Raw 77.00%` → **Standalone `+ARVB` `81.50%` (`+4.50` pt, `25/7`, `p = 0.0027`)** | [`r1_v2_release/open_benchmarks/open_bm25_deepseek_test_lme/`](./r1_v2_release/open_benchmarks/open_bm25_deepseek_test_lme/) |
+| **Prospective Unseen `PersonaMem-v2`** (`200` personas, exact 4-way MCQ, 0 LLM judge) | Locked ARVB lifts gold-snippet survival **`+17.0` pt** (`31.0% → 48.0%`); BM25 lexical recall ceiling bounds end-to-end MCQ (`42.50% → 44.50%`, `p = 0.608`, n.s.) | [`r1_v2_release/open_benchmarks/prospective_personamem_v2_200/`](./r1_v2_release/open_benchmarks/prospective_personamem_v2_200/) |
+| **Prospective Unseen `CodeMemo` SE Logs** (`66` Claude Code sessions, `153` SE Qs) | Forward SE project (`3.05x`): forced ARVB **`+8.00` pt** (`84% → 92%`); reverse-skew repos (`0.34x–0.45x` `tool_result` in user): forced ARVB degrades `-1.89` / `-4.00` pt while locked gate gives **`153/153` safe bypass** | [`r1_v2_release/open_benchmarks/prospective_codememo_se_153/`](./r1_v2_release/open_benchmarks/prospective_codememo_se_153/) |
+| **Industrial Case (`Kept R1` vs `Kept R1+`, `v2.0`)** (`LME 400` + `LoCoMo 1,886`, `k = 10` convs) | Same-SHA ablations (`P1–P5` exact `p ≥ 0.250`, input tokens `±1.5%`); on LoCoMo adversarial abstention, tight **`Kept R1` (`≤ 900` tok, `11×` fewer tokens) beats `Kept R1+` (`91.73%` vs `87.94%`, `8/10` convs, exact perm `p = 0.0078`)** | [`r1_v2_release/audit_metrics/p0_p1_forensic_audit_v5.json`](./r1_v2_release/audit_metrics/p0_p1_forensic_audit_v5.json) |
+
+### Quick Offline Verification (Zero API Keys Required)
+
+```bash
+cd r1_v2_release
+node toy_verify_presentation.js
+node layer_a_scripts/eval_open_retriever_plugin.js --self-test
+```
+
+---
+
+## Historical Archive: Legacy Kept 2.5 & 4.0 Public Verification Logs
+
+*All original legacy Kept 2.5 / 4.0 files (`Kept_4.0_Technical_Paper.pdf`, `predictions/`, `results/`, `figures/`, and `preregistration_r1_v1/`) remain preserved below untouched for historical auditability.*
+
+### Kept 2.5 & 4.0: Public Benchmark Verification Logs
 
 **Author:** Guangjin Zhang (`yxue96753@gmail.com`) | **Technical Paper:** [Kept_4.0_Technical_Paper.pdf](./Kept_4.0_Technical_Paper.pdf)
 

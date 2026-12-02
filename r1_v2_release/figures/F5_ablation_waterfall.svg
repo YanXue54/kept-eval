@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506" width="900" height="506">
+  <defs><style>
+  .sec { font: 700 9.2px "Segoe UI", Arial, sans-serif; fill: #465056; letter-spacing: 0.4px; }
+  .hd  { font: 700 10.6px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .lbl { font: 600 9.8px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .val { font: 700 9.4px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .mut { font: 400 8.9px "Segoe UI", Arial, sans-serif; fill: #70787E; }
+  .ax  { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #465056; }
+  .math{ font: italic 600 9.6px "Georgia", "Times New Roman", serif; fill: #1A2024; }
+</style></defs>
+  <rect width="900" height="506" fill="#FFFFFF"/>
+  <text x="18" y="22" class="sec" fill="#465056">SAME-VERSION (v2.0 SHA 83b8d9be) · SESSION-COMPLETE STORES · PAIRED DIFF &amp; 95% CI (ALL EXACT p ≥ 0.250)</text>
+  <line x1="422" y1="36" x2="422" y2="464" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="422" y="478" text-anchor="middle" class="mut">-8</text><line x1="506" y1="36" x2="506" y2="464" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="506" y="478" text-anchor="middle" class="mut">-4</text><line x1="590" y1="36" x2="590" y2="464" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="590" y="478" text-anchor="middle" class="mut">0</text><line x1="674" y1="36" x2="674" y2="464" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="674" y="478" text-anchor="middle" class="mut">+4</text><line x1="758" y1="36" x2="758" y2="464" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="758" y="478" text-anchor="middle" class="mut">+8</text>
+  <line x1="590" y1="36" x2="590" y2="464" stroke="#1A2024" stroke-width="1.3" stroke-dasharray="4,3"/>
+  
+      <text x="18" y="60" class="lbl" style="font-size:9.3px">LME · w/o ARVB</text>
+      <text x="18" y="72" class="mut" style="font-size:8.2px">94/100 (2↑/2↓, exact p = 1.000) · trig 89/100 · 13,762 in/Q</text>
+      <line x1="507.7" y1="61" x2="672.3" y2="61" stroke="#6C757D" stroke-width="2.1" opacity="0.8"/>
+      <line x1="507.7" y1="57" x2="507.7" y2="65" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="672.3" y1="57" x2="672.3" y2="65" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="590.0" cy="61" r="4.1" fill="#6C757D"/>
+      <text x="772" y="64" class="val" style="font-size:8.6px" fill="#6C757D">0.0 [-3.9, +3.9]</text>
+      <text x="18" y="90" class="lbl" style="font-size:9.3px">LME · w/o presentation.js</text>
+      <text x="18" y="102" class="mut" style="font-size:8.2px">91/100 (0↑/3↓, exact p = 0.250) · trig 82/100 · 13,604 in/Q</text>
+      <line x1="456.9" y1="91" x2="597.1" y2="91" stroke="#B23A48" stroke-width="2.1" opacity="0.8"/>
+      <line x1="456.9" y1="87" x2="456.9" y2="95" stroke="#B23A48" stroke-width="1.3"/>
+      <line x1="597.1" y1="87" x2="597.1" y2="95" stroke="#B23A48" stroke-width="1.3"/>
+      <circle cx="527.0" cy="91" r="4.1" fill="#B23A48"/>
+      <text x="772" y="94" class="val" style="font-size:8.6px" fill="#B23A48">-3.0 [-6.3, +0.3]</text>
+      <text x="18" y="120" class="lbl" style="font-size:9.3px">LME · w/o P1 evolution gate</text>
+      <text x="18" y="132" class="mut" style="font-size:8.2px">93/100 (0↑/1↓, exact p = 1.000) · trig 21/100 · 13,727 in/Q</text>
+      <line x1="528.0" y1="121" x2="610.0" y2="121" stroke="#B23A48" stroke-width="2.1" opacity="0.8"/>
+      <line x1="528.0" y1="117" x2="528.0" y2="125" stroke="#B23A48" stroke-width="1.3"/>
+      <line x1="610.0" y1="117" x2="610.0" y2="125" stroke="#B23A48" stroke-width="1.3"/>
+      <circle cx="569.0" cy="121" r="4.1" fill="#B23A48"/>
+      <text x="772" y="124" class="val" style="font-size:8.6px" fill="#B23A48">-1.0 [-3.0, +0.9]</text>
+      <text x="18" y="150" class="lbl" style="font-size:9.3px">LME · w/o P2 calendar math</text>
+      <text x="18" y="162" class="mut" style="font-size:8.2px">95/100 (2↑/1↓, exact p = 1.000) · trig 31/100 · 13,622 in/Q</text>
+      <line x1="539.8" y1="151" x2="682.2" y2="151" stroke="#1F6F68" stroke-width="2.1" opacity="0.8"/>
+      <line x1="539.8" y1="147" x2="539.8" y2="155" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="682.2" y1="147" x2="682.2" y2="155" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="611.0" cy="151" r="4.1" fill="#1F6F68"/>
+      <text x="772" y="154" class="val" style="font-size:8.6px" fill="#1F6F68">+1.0 [-2.4, +4.4]</text>
+      <text x="18" y="180" class="lbl" style="font-size:9.3px">LME · w/o P3 counting ledger</text>
+      <text x="18" y="192" class="mut" style="font-size:8.2px">94/100 (2↑/2↓, exact p = 1.000) · trig 0/100 · 13,591 in/Q</text>
+      <line x1="507.7" y1="181" x2="672.3" y2="181" stroke="#6C757D" stroke-width="2.1" opacity="0.8"/>
+      <line x1="507.7" y1="177" x2="507.7" y2="185" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="672.3" y1="177" x2="672.3" y2="185" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="590.0" cy="181" r="4.1" fill="#6C757D"/>
+      <text x="772" y="184" class="val" style="font-size:8.6px" fill="#6C757D">0.0 [-3.9, +3.9]</text>
+      <text x="18" y="210" class="lbl" style="font-size:9.3px">LME · w/o P4 attribution guard</text>
+      <text x="18" y="222" class="mut" style="font-size:8.2px">91/100 (1↑/4↓, exact p = 0.375) · trig 75/100 · 13,657 in/Q</text>
+      <line x1="435.9" y1="211" x2="618.1" y2="211" stroke="#B23A48" stroke-width="2.1" opacity="0.8"/>
+      <line x1="435.9" y1="207" x2="435.9" y2="215" stroke="#B23A48" stroke-width="1.3"/>
+      <line x1="618.1" y1="207" x2="618.1" y2="215" stroke="#B23A48" stroke-width="1.3"/>
+      <circle cx="527.0" cy="211" r="4.1" fill="#B23A48"/>
+      <text x="772" y="214" class="val" style="font-size:8.6px" fill="#B23A48">-3.0 [-7.3, +1.3]</text>
+      <text x="18" y="240" class="lbl" style="font-size:9.3px">LME · w/o P5 recency/U-shape</text>
+      <text x="18" y="252" class="mut" style="font-size:8.2px">95/100 (1↑/0↓, exact p = 1.000) · trig 2/100 · 13,863 in/Q</text>
+      <line x1="570.0" y1="241" x2="652.0" y2="241" stroke="#1F6F68" stroke-width="2.1" opacity="0.8"/>
+      <line x1="570.0" y1="237" x2="570.0" y2="245" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="652.0" y1="237" x2="652.0" y2="245" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="611.0" cy="241" r="4.1" fill="#1F6F68"/>
+      <text x="772" y="244" class="val" style="font-size:8.6px" fill="#1F6F68">+1.0 [-0.9, +3.0]</text><line x1="16" y1="266" x2="884" y2="266" stroke="#D5D9DC" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="18" y="290" class="lbl" style="font-size:9.3px">LoCoMo · w/o presentation.js</text>
+      <text x="18" y="302" class="mut" style="font-size:8.2px">84/100 (3↑/3↓, exact p = 1.000) · trig 86/100 · 14,465 in/Q</text>
+      <line x1="489.2" y1="291" x2="690.8" y2="291" stroke="#6C757D" stroke-width="2.1" opacity="0.8"/>
+      <line x1="489.2" y1="287" x2="489.2" y2="295" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="690.8" y1="287" x2="690.8" y2="295" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="590.0" cy="291" r="4.1" fill="#6C757D"/>
+      <text x="772" y="294" class="val" style="font-size:8.6px" fill="#6C757D">0.0 [-4.8, +4.8]</text>
+      <text x="18" y="320" class="lbl" style="font-size:9.3px">LoCoMo · w/o P1 evolution gate</text>
+      <text x="18" y="332" class="mut" style="font-size:8.2px">83/100 (3↑/4↓, exact p = 1.000) · trig 33/100 · 14,431 in/Q</text>
+      <line x1="460.2" y1="321" x2="677.8" y2="321" stroke="#B23A48" stroke-width="2.1" opacity="0.8"/>
+      <line x1="460.2" y1="317" x2="460.2" y2="325" stroke="#B23A48" stroke-width="1.3"/>
+      <line x1="677.8" y1="317" x2="677.8" y2="325" stroke="#B23A48" stroke-width="1.3"/>
+      <circle cx="569.0" cy="321" r="4.1" fill="#B23A48"/>
+      <text x="772" y="324" class="val" style="font-size:8.6px" fill="#B23A48">-1.0 [-6.2, +4.2]</text>
+      <text x="18" y="350" class="lbl" style="font-size:9.3px">LoCoMo · w/o P2 calendar math</text>
+      <text x="18" y="362" class="mut" style="font-size:8.2px">87/100 (4↑/1↓, exact p = 0.375) · trig 5/100 · 14,320 in/Q</text>
+      <line x1="561.9" y1="351" x2="744.1" y2="351" stroke="#1F6F68" stroke-width="2.1" opacity="0.8"/>
+      <line x1="561.9" y1="347" x2="561.9" y2="355" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="744.1" y1="347" x2="744.1" y2="355" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="653.0" cy="351" r="4.1" fill="#1F6F68"/>
+      <text x="772" y="354" class="val" style="font-size:8.6px" fill="#1F6F68">+3.0 [-1.3, +7.3]</text>
+      <text x="18" y="380" class="lbl" style="font-size:9.3px">LoCoMo · w/o P3 counting ledger</text>
+      <text x="18" y="392" class="mut" style="font-size:8.2px">84/100 (2↑/2↓, exact p = 1.000) · trig 0/100 · 14,266 in/Q</text>
+      <line x1="507.7" y1="381" x2="672.3" y2="381" stroke="#6C757D" stroke-width="2.1" opacity="0.8"/>
+      <line x1="507.7" y1="377" x2="507.7" y2="385" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="672.3" y1="377" x2="672.3" y2="385" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="590.0" cy="381" r="4.1" fill="#6C757D"/>
+      <text x="772" y="384" class="val" style="font-size:8.6px" fill="#6C757D">0.0 [-3.9, +3.9]</text>
+      <text x="18" y="410" class="lbl" style="font-size:9.3px">LoCoMo · w/o P4 attribution guard</text>
+      <text x="18" y="422" class="mut" style="font-size:8.2px">85/100 (3↑/2↓, exact p = 1.000) · trig 82/100 · 14,198 in/Q</text>
+      <line x1="519.0" y1="411" x2="703.0" y2="411" stroke="#1F6F68" stroke-width="2.1" opacity="0.8"/>
+      <line x1="519.0" y1="407" x2="519.0" y2="415" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="703.0" y1="407" x2="703.0" y2="415" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="611.0" cy="411" r="4.1" fill="#1F6F68"/>
+      <text x="772" y="414" class="val" style="font-size:8.6px" fill="#1F6F68">+1.0 [-3.4, +5.4]</text>
+      <text x="18" y="440" class="lbl" style="font-size:9.3px">LoCoMo · w/o P5 recency/U-shape</text>
+      <text x="18" y="452" class="mut" style="font-size:8.2px">86/100 (5↑/3↓, exact p = 0.727) · trig 0/100 · 14,359 in/Q</text>
+      <line x1="515.9" y1="441" x2="748.1" y2="441" stroke="#1F6F68" stroke-width="2.1" opacity="0.8"/>
+      <line x1="515.9" y1="437" x2="515.9" y2="445" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="748.1" y1="437" x2="748.1" y2="445" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="632.0" cy="441" r="4.1" fill="#1F6F68"/>
+      <text x="772" y="444" class="val" style="font-size:8.6px" fill="#1F6F68">+2.0 [-3.5, +7.5]</text>
+  <text x="590" y="495" text-anchor="middle" class="ax">Paired Accuracy Difference (pt) with 95% CI vs. Pinned Reference (LME 94/100; LoCoMo 84/100)</text>
+</svg>

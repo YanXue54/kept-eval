@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 282" width="880" height="282">
+  <defs><style>
+  .sec { font: 700 9.2px "Segoe UI", Arial, sans-serif; fill: #465056; letter-spacing: 0.4px; }
+  .hd  { font: 700 10.6px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .lbl { font: 600 9.8px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .val { font: 700 9.4px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .mut { font: 400 8.9px "Segoe UI", Arial, sans-serif; fill: #70787E; }
+  .ax  { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #465056; }
+  .math{ font: italic 600 9.6px "Georgia", "Times New Roman", serif; fill: #1A2024; }
+</style></defs>
+  <rect width="880" height="282" fill="#FFFFFF"/>
+
+  <!-- Left panel: 5-Corpus Role Skew -->
+  <rect x="14" y="14" width="408" height="254" rx="6" fill="#F8F9FA" stroke="#D5D9DC"/>
+  <text x="24" y="33" class="hd">A. Turn-Length Skew (ρ = μ_asst / μ_user) Across 5 Corpora</text>
+  <line x1="162.0" y1="48" x2="162.0" y2="196" stroke="#ECEFF1" stroke-width="1"/>
+                 <text x="162.0" y="208" text-anchor="middle" class="mut">0×</text><line x1="202.0" y1="48" x2="202.0" y2="196" stroke="#ECEFF1" stroke-width="1"/>
+                 <text x="202.0" y="208" text-anchor="middle" class="mut">2×</text><line x1="242.0" y1="48" x2="242.0" y2="196" stroke="#ECEFF1" stroke-width="1"/>
+                 <text x="242.0" y="208" text-anchor="middle" class="mut">4×</text><line x1="282.0" y1="48" x2="282.0" y2="196" stroke="#ECEFF1" stroke-width="1"/>
+                 <text x="282.0" y="208" text-anchor="middle" class="mut">6×</text><line x1="322.0" y1="48" x2="322.0" y2="196" stroke="#ECEFF1" stroke-width="1"/>
+                 <text x="322.0" y="208" text-anchor="middle" class="mut">8×</text>
+  <line x1="162" y1="48" x2="162" y2="196" stroke="#465056" stroke-width="1"/>
+  <line x1="202.0" y1="44" x2="202.0" y2="198" stroke="#144D48" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="206.0" y="48" class="sec" style="font-size:7.8px" fill="#144D48">Gate ρ₀ = 2.0</text>
+  
+      <text x="24" y="65" class="lbl" style="font-size:9px">LongMemEval_S (n=500)</text>
+      <text x="24" y="75" class="mut" style="font-size:7.8px">User-Asst [3.10-9.88]</text>
+      <rect x="162" y="57" width="140.4" height="14" rx="2.5" fill="#B23A48"/>
+      <text x="307.4" y="67" class="val" style="font-size:8.6px;paint-order:stroke;stroke:#F8F9FA;stroke-width:4px;stroke-linejoin:round" fill="#B23A48">7.02× (ON)</text>
+      <text x="24" y="93" class="lbl" style="font-size:9px">PersonaMem-v2 (n=200)</text>
+      <text x="24" y="103" class="mut" style="font-size:7.8px">Unseen 32k [3.17-8.86]</text>
+      <rect x="162" y="85" width="99.4" height="14" rx="2.5" fill="#C45A4A"/>
+      <text x="266.4" y="95" class="val" style="font-size:8.6px;paint-order:stroke;stroke:#F8F9FA;stroke-width:4px;stroke-linejoin:round" fill="#C45A4A">4.97× (ON)</text>
+      <text x="24" y="121" class="lbl" style="font-size:9px">PersonaMem-v1 (32k)</text>
+      <text x="24" y="131" class="mut" style="font-size:7.8px">Interm. [1.46-1.86]</text>
+      <rect x="162" y="113" width="31.0" height="14" rx="2.5" fill="#6C757D"/>
+      <text x="198.0" y="123" class="val" style="font-size:8.6px;paint-order:stroke;stroke:#F8F9FA;stroke-width:4px;stroke-linejoin:round" fill="#6C757D">1.55× (Bypass)</text>
+      <text x="24" y="149" class="lbl" style="font-size:9px">LoCoMo (k=10 convs)</text>
+      <text x="24" y="159" class="mut" style="font-size:7.8px">2-Speaker [0.80-1.14]</text>
+      <rect x="162" y="141" width="19.4" height="14" rx="2.5" fill="#2E5278"/>
+      <text x="186.4" y="151" class="val" style="font-size:8.6px;paint-order:stroke;stroke:#F8F9FA;stroke-width:4px;stroke-linejoin:round" fill="#2E5278">0.97× (Bypass)</text>
+      <text x="24" y="177" class="lbl" style="font-size:9px">CodeMemo SE (P2/P3)</text>
+      <text x="24" y="187" class="mut" style="font-size:7.8px">tool_result in user</text>
+      <rect x="162" y="169" width="8.0" height="14" rx="2.5" fill="#A8641E"/>
+      <text x="175.0" y="179" class="val" style="font-size:8.6px;paint-order:stroke;stroke:#F8F9FA;stroke-width:4px;stroke-linejoin:round" fill="#A8641E">0.34–0.45× (Rev.)</text>
+  <rect x="24" y="217" width="388" height="41" rx="4" fill="#FFFFFF" stroke="#1F6F68"/>
+  <text x="34" y="232" class="lbl" style="font-size:8.6px" fill="#144D48">Corpus Gate: n ≥ 8 ∧ μ_asst ≥ 550 ∧ ρ ≥ 2.0 ∧ ¬IsAsstRecall(q)</text>
+  <text x="34" y="248" class="mut" style="font-size:8.2px">Safe bypass: 0% active on LoCoMo, PM1 &amp; reverse-skew CodeMemo SE logs</text>
+
+  <!-- Right panel: Gold-turn survival (Micro ID vs Unclipped) -->
+  <rect x="438" y="14" width="428" height="254" rx="6" fill="#F8F9FA" stroke="#D5D9DC"/>
+  <text x="450" y="33" class="hd">B. Gold-Turn Survival in 3,600 Tokens (Dense n = 400)</text>
+  <rect x="452" y="39" width="10" height="7" rx="1.5" fill="#1F6F68"/><text x="466" y="45.5" class="mut" style="font-size:8px">Solid: Unclipped</text>
+  <rect x="548" y="39" width="10" height="7" rx="1.5" fill="#1F6F68" opacity="0.32"/><text x="562" y="45.5" class="mut" style="font-size:8px">Light: Micro ID kept (n = 697)</text>
+  <line x1="562.0" y1="50" x2="562.0" y2="236" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="562.0" y="249" text-anchor="middle" class="mut">0%</text><line x1="660.0" y1="50" x2="660.0" y2="236" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="660.0" y="249" text-anchor="middle" class="mut">50%</text><line x1="709.0" y1="50" x2="709.0" y2="236" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="709.0" y="249" text-anchor="middle" class="mut">75%</text><line x1="758.0" y1="50" x2="758.0" y2="236" stroke="#ECEFF1" stroke-width="1"/>
+              <text x="758.0" y="249" text-anchor="middle" class="mut">100%</text>
+  <line x1="562" y1="50" x2="562" y2="236" stroke="#465056" stroke-width="1"/>
+  
+      <text x="554" y="70" text-anchor="end" class="lbl" style="font-size:9.1px">Equal Sess. Quota</text>
+      <rect x="562" y="58" width="112.5" height="16" rx="2.5" fill="#9B4D54" opacity="0.32"/>
+      <rect x="562" y="58" width="109.4" height="16" rx="2.5" fill="#9B4D54"/>
+      <text x="567" y="69.5" class="mut" style="fill:#FFFFFF;font-weight:600;font-size:8px">10.0s</text>
+      <text x="679.5" y="69.5" class="val" style="font-size:8.6px" fill="#9B4D54">57.4% (55.8%)</text>
+      <text x="554" y="99" text-anchor="end" class="lbl" style="font-size:9.1px">Raw (break)</text>
+      <rect x="562" y="87" width="140.6" height="16" rx="2.5" fill="#B23A48" opacity="0.32"/>
+      <rect x="562" y="87" width="135.8" height="16" rx="2.5" fill="#B23A48"/>
+      <text x="567" y="98.5" class="mut" style="fill:#FFFFFF;font-weight:600;font-size:8px">2.1s</text>
+      <text x="707.6" y="98.5" class="val" style="font-size:8.6px" fill="#B23A48">71.7% (69.3%)</text>
+      <text x="554" y="128" text-anchor="end" class="lbl" style="font-size:9.1px">Raw (skip-to-fit)</text>
+      <rect x="562" y="116" width="151.0" height="16" rx="2.5" fill="#A8641E" opacity="0.32"/>
+      <rect x="562" y="116" width="146.2" height="16" rx="2.5" fill="#A8641E"/>
+      <text x="567" y="127.5" class="mut" style="fill:#FFFFFF;font-weight:600;font-size:8px">3.0s</text>
+      <text x="718.0" y="127.5" class="val" style="font-size:8.6px" fill="#A8641E">77.0% (74.6%)</text>
+      <text x="554" y="157" text-anchor="end" class="lbl" style="font-size:9.1px">Sym. Q-Window</text>
+      <rect x="562" y="145" width="174.1" height="16" rx="2.5" fill="#8A6F4E" opacity="0.32"/>
+      <rect x="562" y="145" width="154.1" height="16" rx="2.5" fill="#8A6F4E"/>
+      <text x="567" y="156.5" class="mut" style="fill:#FFFFFF;font-weight:600;font-size:8px">3.7s</text>
+      <text x="741.1" y="156.5" class="val" style="font-size:8.6px" fill="#8A6F4E">88.8% (78.6%)</text>
+      <text x="554" y="186" text-anchor="end" class="lbl" style="font-size:9.1px">ARVB w/o lex</text>
+      <rect x="562" y="174" width="186.7" height="16" rx="2.5" fill="#2E5278" opacity="0.32"/>
+      <rect x="562" y="174" width="180.0" height="16" rx="2.5" fill="#2E5278"/>
+      <text x="567" y="185.5" class="mut" style="fill:#FFFFFF;font-weight:600;font-size:8px">5.3s</text>
+      <text x="753.7" y="185.5" class="val" style="font-size:8.6px" fill="#2E5278">95.3% (91.8%)</text>
+      <text x="554" y="215" text-anchor="end" class="lbl" style="font-size:9.1px">Full ARVB</text>
+      <rect x="562" y="203" width="190.4" height="16" rx="2.5" fill="#1F6F68" opacity="0.32"/>
+      <rect x="562" y="203" width="183.3" height="16" rx="2.5" fill="#1F6F68"/>
+      <text x="567" y="214.5" class="mut" style="fill:#FFFFFF;font-weight:600;font-size:8px">5.2s</text>
+      <text x="757.4" y="214.5" class="val" style="font-size:8.6px" fill="#1F6F68">97.1% (93.5%)</text>
+  <text x="668" y="263" text-anchor="middle" class="ax">Gold Answer-Turn Survival: Micro ID% (Unclipped%)</text>
+</svg>

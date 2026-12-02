@@ -1,0 +1,34 @@
+{
+  "updated_at": "2026-12-02T03:48:27.675Z",
+  "stages": {
+    "answering_tight": {
+      "calls": 1886,
+      "cached_input": 572160,
+      "uncached_input": 1850912,
+      "output": 324365,
+      "rmb": 3.1598152000000015
+    }
+  },
+  "summary": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 1886,
+      "cached_input": 572160,
+      "uncached_input": 1850912,
+      "output": 324365,
+      "rmb": 3.1598,
+      "usd": 0.4358,
+      "usd_per_question": 0.000231
+    },
+    "by_stage": {
+      "answering_tight": {
+        "calls": 1886,
+        "cached_input": 572160,
+        "uncached_input": 1850912,
+        "output": 324365,
+        "rmb": 3.1598,
+        "usd": 0.4358
+      }
+    }
+  }
+}

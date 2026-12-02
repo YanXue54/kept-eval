@@ -1,0 +1,254 @@
+{
+  "experiment": "open_dense_bge_m3_glm45_test_lme",
+  "description": "Second independent reasoning reader family validation (Zhipu zai-org/GLM-4.5-Air, enable_thinking=true) on LME D_test n=400 over identical cached top-10 BGE-M3 sessions, judged by cross-family Qwen/Qwen2.5-72B-Instruct",
+  "dataset": "longmemeval_s_d_test",
+  "n": 400,
+  "retriever": "BAAI/bge-m3 topK=10 sessions (cached)",
+  "reader": "zai-org/GLM-4.5-Air",
+  "enable_thinking": true,
+  "judge": "Qwen/Qwen2.5-72B-Instruct",
+  "arms": {
+    "dense_raw": {
+      "ok": 232,
+      "total": 400,
+      "acc": 0.58,
+      "wilson_ci95": [
+        0.5311,
+        0.6274
+      ],
+      "by_type": {
+        "single-session-user": {
+          "ok": 41,
+          "total": 56,
+          "acc": 0.7321
+        },
+        "multi-session": {
+          "ok": 42,
+          "total": 106,
+          "acc": 0.3962
+        },
+        "single-session-preference": {
+          "ok": 10,
+          "total": 24,
+          "acc": 0.4167
+        },
+        "temporal-reasoning": {
+          "ok": 66,
+          "total": 107,
+          "acc": 0.6168
+        },
+        "knowledge-update": {
+          "ok": 33,
+          "total": 62,
+          "acc": 0.5323
+        },
+        "single-session-assistant": {
+          "ok": 40,
+          "total": 45,
+          "acc": 0.8889
+        }
+      }
+    },
+    "dense_arvb": {
+      "ok": 300,
+      "total": 400,
+      "acc": 0.75,
+      "wilson_ci95": [
+        0.7053,
+        0.7899
+      ],
+      "by_type": {
+        "single-session-user": {
+          "ok": 47,
+          "total": 56,
+          "acc": 0.8393
+        },
+        "multi-session": {
+          "ok": 72,
+          "total": 106,
+          "acc": 0.6792
+        },
+        "single-session-preference": {
+          "ok": 10,
+          "total": 24,
+          "acc": 0.4167
+        },
+        "temporal-reasoning": {
+          "ok": 83,
+          "total": 107,
+          "acc": 0.7757
+        },
+        "knowledge-update": {
+          "ok": 50,
+          "total": 62,
+          "acc": 0.8065
+        },
+        "single-session-assistant": {
+          "ok": 38,
+          "total": 45,
+          "acc": 0.8444
+        }
+      }
+    },
+    "dense_arvb_pres": {
+      "ok": 303,
+      "total": 400,
+      "acc": 0.7575,
+      "wilson_ci95": [
+        0.7132,
+        0.7969
+      ],
+      "by_type": {
+        "single-session-user": {
+          "ok": 49,
+          "total": 56,
+          "acc": 0.875
+        },
+        "multi-session": {
+          "ok": 67,
+          "total": 106,
+          "acc": 0.6321
+        },
+        "single-session-preference": {
+          "ok": 13,
+          "total": 24,
+          "acc": 0.5417
+        },
+        "temporal-reasoning": {
+          "ok": 89,
+          "total": 107,
+          "acc": 0.8318
+        },
+        "knowledge-update": {
+          "ok": 48,
+          "total": 62,
+          "acc": 0.7742
+        },
+        "single-session-assistant": {
+          "ok": 37,
+          "total": 45,
+          "acc": 0.8222
+        }
+      }
+    },
+    "dense_uniform_trunc_460": {
+      "ok": 254,
+      "total": 400,
+      "acc": 0.635,
+      "wilson_ci95": [
+        0.5867,
+        0.6807
+      ],
+      "by_type": {
+        "single-session-user": {
+          "ok": 43,
+          "total": 56,
+          "acc": 0.7679
+        },
+        "multi-session": {
+          "ok": 63,
+          "total": 106,
+          "acc": 0.5943
+        },
+        "single-session-preference": {
+          "ok": 6,
+          "total": 24,
+          "acc": 0.25
+        },
+        "temporal-reasoning": {
+          "ok": 75,
+          "total": 107,
+          "acc": 0.7009
+        },
+        "knowledge-update": {
+          "ok": 43,
+          "total": 62,
+          "acc": 0.6935
+        },
+        "single-session-assistant": {
+          "ok": 24,
+          "total": 45,
+          "acc": 0.5333
+        }
+      }
+    }
+  },
+  "mcnemar": {
+    "raw_vs_arvb": {
+      "b_rescued": 87,
+      "c_regressed": 19,
+      "net": 68,
+      "both_ok": 213,
+      "both_fail": 81,
+      "chi2_cc": 42.3491,
+      "p_approx": 0
+    },
+    "raw_vs_arvb_pres": {
+      "b_rescued": 93,
+      "c_regressed": 22,
+      "net": 71,
+      "both_ok": 210,
+      "both_fail": 75,
+      "chi2_cc": 42.6087,
+      "p_approx": 0
+    },
+    "arvb_vs_arvb_pres": {
+      "b_rescued": 35,
+      "c_regressed": 32,
+      "net": 3,
+      "both_ok": 268,
+      "both_fail": 65,
+      "chi2_cc": 0.0597,
+      "p_approx": 0.806968
+    },
+    "raw_vs_uniform_trunc": {
+      "b_rescued": 63,
+      "c_regressed": 41,
+      "net": 22,
+      "both_ok": 191,
+      "both_fail": 105,
+      "chi2_cc": 4.2404,
+      "p_approx": 0.039473
+    },
+    "uniform_trunc_vs_arvb": {
+      "b_rescued": 65,
+      "c_regressed": 19,
+      "net": 46,
+      "both_ok": 235,
+      "both_fail": 81,
+      "chi2_cc": 24.1071,
+      "p_approx": 0.000001
+    },
+    "uniform_trunc_vs_arvb_pres": {
+      "b_rescued": 80,
+      "c_regressed": 31,
+      "net": 49,
+      "both_ok": 223,
+      "both_fail": 66,
+      "chi2_cc": 20.7568,
+      "p_approx": 0.000005
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 303,
+      "cached_input": 46176,
+      "uncached_input": 925011,
+      "output": 91926,
+      "rmb": 1.5227,
+      "usd": 0.21,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "reader_dense_arvb": {
+        "calls": 303,
+        "cached_input": 46176,
+        "uncached_input": 925011,
+        "output": 91926,
+        "rmb": 1.5227,
+        "usd": 0.21
+      }
+    }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "verified_at": "2026-12-02T10:47:00Z",
+  "verification_method": "Live metadata + abstract claim-level correspondence check against primary arxiv.org, plos.org, and aclanthology.org pages",
+  "entries": [
+    {
+      "arxiv_id": "2307.03172",
+      "short_name": "Lost in the Middle",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang",
+      "date": "2023-07",
+      "venue": "TACL 2024",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Models under-use facts placed mid-context.",
+      "support_basis": "Abstract reports U-shaped performance curve with lowest accuracy when relevant information lies in the middle of long contexts."
+    },
+    {
+      "arxiv_id": "2310.04408",
+      "short_name": "RECOMP",
+      "title": "RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation",
+      "authors": "Fangyuan Xu, Weijia Shi, Eunsol Choi",
+      "date": "2023-10",
+      "venue": "ICLR 2024",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Runs extractive/abstractive compressor LMs before RAG decoding.",
+      "support_basis": "Abstract introduces extractive and abstractive compressors plus selective augmentation prior to LM reading."
+    },
+    {
+      "arxiv_id": "2310.05736",
+      "short_name": "LLMLingua",
+      "title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+      "authors": "Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, Lili Qiu",
+      "date": "2023-10",
+      "venue": "EMNLP 2023",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Uses a small LM to drop low-value tokens via perplexity.",
+      "support_basis": "Abstract describes coarse-to-fine prompt compression using a small language model to estimate token perplexity."
+    },
+    {
+      "arxiv_id": "2310.08560",
+      "short_name": "MemGPT",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "authors": "Charles Packer, Vivian Fang, Shishir G. Patil, Kevin Lin, Sarah Wooders, Ion Stoica, Joseph E. Gonzalez",
+      "date": "2023-10",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Adapts virtual memory paging for bounded contexts.",
+      "support_basis": "Abstract introduces virtual context management inspired by OS hierarchical memory paging."
+    },
+    {
+      "arxiv_id": "2402.03216",
+      "short_name": "BGE-M3",
+      "title": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+      "authors": "Jianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, Zheng Liu",
+      "date": "2024-02",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Used as textbook open-source dense retriever (BAAI/bge-m3) in Section 6.1.",
+      "support_basis": "Paper introduces the open-source M3-Embedding / BAAI/bge-m3 dense embedding family."
+    },
+    {
+      "arxiv_id": "2402.17753",
+      "short_name": "LoCoMo",
+      "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+      "authors": "Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, Yuwei Fang",
+      "date": "2024-02",
+      "venue": "ACL 2024",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Long two-human conversations across five QA categories including adversarial.",
+      "support_basis": "Benchmark of 10 multi-session dialogues with multi-hop, temporal, open-domain, single-hop, and adversarial QA."
+    },
+    {
+      "arxiv_id": "2410.10813",
+      "short_name": "LongMemEval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "authors": "Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, Dong Yu",
+      "date": "2024-10",
+      "venue": "ICLR 2025",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Multi-session user-assistant chat benchmark covering six abilities.",
+      "support_basis": "Evaluates information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention across scalable chat histories."
+    },
+    {
+      "arxiv_id": "2501.13956",
+      "short_name": "Zep",
+      "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+      "authors": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, Daniel Chalef",
+      "date": "2025-01",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Bi-temporal knowledge graph (Graphiti) over time-stamped facts.",
+      "support_basis": "Abstract presents Graphiti, a temporally aware knowledge graph tracking event and ingestion validity intervals."
+    },
+    {
+      "arxiv_id": "2502.12110",
+      "short_name": "A-MEM",
+      "title": "A-MEM: Agentic Memory for LLM Agents",
+      "authors": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang",
+      "date": "2025-02",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Zettelkasten-inspired dynamic note linking for agent memory.",
+      "support_basis": "Abstract builds interconnected memory notes following Zettelkasten principles."
+    },
+    {
+      "arxiv_id": "2504.19413",
+      "short_name": "Mem0",
+      "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+      "authors": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, Deshraj Yadav",
+      "date": "2025-04",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Extracts and consolidates compact memory units for production agents.",
+      "support_basis": "Abstract describes scalable memory extraction and update architecture with optional graph variant."
+    },
+    {
+      "arxiv_id": "2512.12818",
+      "short_name": "Hindsight",
+      "title": "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects",
+      "authors": "Chris Latimer, Nicoló Boschi, Andrew Neeser et al.",
+      "date": "2025-12",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Separates retain, recall, and reflect loops.",
+      "support_basis": "Title and abstract organize agent memory around retain, recall, and reflect operations."
+    },
+    {
+      "arxiv_id": "2512.20237",
+      "short_name": "MemR3",
+      "title": "Knowing What is Missing: Efficient Conversational Memory via Explicit Evidence-Gap Tracking",
+      "authors": "Xingbo Du, Loka Li, Duzhen Zhang, Leonard Song, Le Song",
+      "date": "2025-12",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Bounded closed-loop controller tracking evidence and missing gaps.",
+      "support_basis": "Abstract verbatim states MemR3 maintains an evidence-gap state and routes retrieve, reflect, and answer actions."
+    },
+    {
+      "arxiv_id": "2604.01599",
+      "short_name": "ByteRover",
+      "title": "ByteRover: Agent-Native Memory Through LLM-Curated Hierarchical Context",
+      "authors": "Andy Nguyen et al.",
+      "date": "2026-04",
+      "status": "claim_verified",
+      "claim_in_manuscript": "LLM-curated hierarchical context memory.",
+      "support_basis": "Title and abstract present agent-native memory via LLM-curated hierarchical contexts."
+    },
+    {
+      "arxiv_id": "2605.04897",
+      "short_name": "True Memory",
+      "title": "Storage Is Not Memory: A Retrieval-Centered Architecture for Agent Recall",
+      "authors": "Joshua Adler, Guy Zehavi",
+      "date": "2026-05",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Critiques lossy write extraction and searches verbatim SQLite logs.",
+      "support_basis": "Abstract critiques extraction-at-ingestion and operates multi-stage retrieval over verbatim-preserved local SQLite events."
+    },
+    {
+      "arxiv_id": "2606.29778",
+      "short_name": "Mandol",
+      "title": "Mandol: An Agglomerative Agent Memory System for Long-Term Conversations",
+      "authors": "Yuhan Zhang, Zhiyuan Guo, Ziheng Zeng, Wei Wang, Wentao Wu, Lijie Xu",
+      "date": "2026-06",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Fuses key-value, vector, and graph indexes into one local semantic structure.",
+      "support_basis": "Abstract verbatim describes SemanticMap and SemanticGraph unifying KV, vector, and graph indexes without retrieval LLMs."
+    },
+    {
+      "arxiv_id": "2606.29914",
+      "short_name": "MemDelta",
+      "title": "MemDelta: Controlled Baselines and Hidden Confounds in Agent Memory Evaluation",
+      "authors": "K. Wang",
+      "date": "2026-06",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Shows reported gains mix code edits with hidden confounds and urges single-variable baselines.",
+      "support_basis": "Abstract verbatim identifies hidden variables (embeddings, LLM behavior, pipelines) and proposes changing one component at a time."
+    },
+    {
+      "arxiv_id": "2610.09348",
+      "short_name": "BFR / FCA-MS",
+      "title": "Relevance Is Not Sufficiency: What Actually Closes the Evidence Gap in Long-Term Memory QA",
+      "authors": "Yufeng Li, Shuxin Li, Zhenhua Xu, Junxian Li, Peng Zeng, Sheng Yao, Changting Lin, Gaolei Li, Ran Bi, Meng Han",
+      "date": "2026-10",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Applies Formal Concept Analysis (FCA-MS) to assemble sufficient flat-store sets.",
+      "support_basis": "Abstract verbatim states BFR applies Formal Concept Analysis for Memory Selection (FCA-MS) over a fixed flat memory store."
+    },
+    {
+      "arxiv_id": "2610.22668",
+      "short_name": "QEMem",
+      "title": "From Relevant Memories to Sufficient Evidence: Rethinking Memory Utilization in LLM Agents",
+      "authors": "Shixuan Li, Wei Yang, Peiyu Zhang, Anzhe Cheng, Heng Ping, Xiaole Zhang, Jesse Thomason, Xuezhe Ma, Yue Zhao, Paul Bogdan",
+      "date": "2026-10",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Reifies retrieved fragments into structured ViewCards via iterative refinement.",
+      "support_basis": "Abstract verbatim states source-grounded reification organizes evidence into structured ViewCards with sufficiency-guided refinement."
+    },
+    {
+      "arxiv_id": "2611.01718",
+      "short_name": "MemUse / Delivered Not Used",
+      "title": "Delivered, Not Used: Evaluating Agent Memory at Its Point of Use",
+      "authors": "Changran Xu, Zeju Li, Qiang Xu",
+      "date": "2026-11",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Audits injected memories at point of delivery on 8,000 SWE-bench Verified episodes and names the Delivered, Not Used gap.",
+      "support_basis": "Abstract verbatim introduces MemUse to inspect memory utility at point of delivery in software agent trajectories."
+    },
+    {
+      "arxiv_id": "2605.14503",
+      "short_name": "Not All RAGs Are Created Equal",
+      "title": "Not All RAGs Are Created Equal: A Component-Wise Empirical Study for Software Engineering Tasks",
+      "authors": "Qiang Ke, Yanjie Zhao, Hongjin Leng, Shengming Zhao, Haoyu Wang",
+      "date": "2026-05",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Component-wise SE RAG study across 21+ methods showing retrieval choices outweigh generator choices and classic BM25 stays highly competitive.",
+      "support_basis": "Primary arXiv abstract reports 21+ methods across query processing, retrieval, context refinement, and generators on three SE tasks, highlighting retriever dominance and BM25 stability."
+    },
+    {
+      "arxiv_id": "2610.34073",
+      "short_name": "Memory Tax",
+      "title": "Memory Tax: Dissecting the Net Value of Agent Memory",
+      "authors": "Xuan He, Sining Zhoubian, Ruozhen Yang, Yuhao Wen, Zhineng Wang, Yuyang Hu, Ke Yang, Yuyu Zhang, Ping Nie, Jiawei Han, ChengXiang Zhai",
+      "date": "2026-10",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Evaluates dedicated memory systems against naive RAG over raw history, decomposing net value into memory benefit and write-time memory tax.",
+      "support_basis": "Primary arXiv abstract verbatim states many dedicated memory systems underperform naive RAG, decomposing gains and losses over raw retrieval into memory benefit and memory tax."
+    },
+    {
+      "arxiv_id": "2611.22179",
+      "short_name": "RAG in a Trenchcoat (BRIDGE)",
+      "title": "RAG in a Trenchcoat: When Minimal Memory Is Enough for Agentic Systems, and When It Isn't",
+      "authors": "Jingyu Liu, Zongze Li, Zach Xu, Zhanhui Zhou, Tahseen Rabbani, Dawn Song, Ce Zhang",
+      "date": "2026-11",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Shows minimal hybrid RAG memory (BRIDGE) matches prior recall systems and finds on action probes that presenting retrieved rules more prominently largely closes non-execution gaps.",
+      "support_basis": "Primary arXiv abstract verbatim states block-summary memory retrieves the rule but the reader does not act on it, a gap that presenting the rule more prominently largely closes."
+    },
+    {
+      "doi": "10.1371/journal.pone.0339920",
+      "short_name": "Wiese PLOS ONE 2026",
+      "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
+      "authors": "Thomas Wiese",
+      "date": "2026-02",
+      "venue": "PLOS ONE 21(2):e0339920",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Preregistered longitudinal protocol treating blinded human ratings as primary ground truth and Bradley-Terry calibrated LLM-as-judge as secondary signal.",
+      "support_basis": "Primary PLOS ONE abstract describes 10-week preregistered evaluation pairing blinded human correctness ratings with weekly Bradley-Terry bias calibration of an LLM judge."
+    },
+    {
+      "doi": "10.18653/2026.aacl-long.207",
+      "short_name": "All Verdicts are Not Equal",
+      "title": "All Verdicts are Not Equal: Rethinking LLM Judge Reliability",
+      "authors": "Vineet Kumar, Darshita Rathore, Anindya Moitra",
+      "date": "2026-11",
+      "venue": "AACL-IJCNLP 2026",
+      "status": "claim_verified",
+      "claim_in_manuscript": "Audits six LLM judges across prompts, order swaps, and temperatures, defining Trustworthy Verdict Rate (T) and showing consistency does not guarantee validity.",
+      "support_basis": "Primary ACL Anthology abstract reports replication instability, position bias, and introduces Trustworthy Verdict Rate (T), showing holistic rubrics improve reliability."
+    },
+    {
+      "arxiv_id": "2010.03525",
+      "short_name": "ACM SIGSOFT Empirical Standards",
+      "title": "Empirical Standards for Software Engineering Research",
+      "authors": "Paul Ralph et al.",
+      "date": "2021-01",
+      "venue": "ACM SIGSOFT",
+      "doi": "10.48550/arXiv.2010.03525",
+      "status": "claim_verified"
+    },
+    {
+      "arxiv_id": "2403.12968",
+      "short_name": "LLMLingua-2",
+      "title": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+      "authors": "Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Menglin Xia, Xufang Luo, Jue Zhang, et al.",
+      "date": "2024-03",
+      "venue": "Findings of ACL 2024",
+      "doi": "10.18653/v1/2024.findings-acl.57",
+      "status": "claim_verified"
+    },
+    {
+      "doi": "10.1007/978-3-642-29044-2",
+      "short_name": "Wohlin2012",
+      "title": "Experimentation in Software Engineering",
+      "authors": "Claes Wohlin, Per Runeson, Martin Höst, Magnus C. Ohlsson, Björn Regnell, Anders Wesslén",
+      "date": "2012",
+      "venue": "Springer",
+      "status": "claim_verified"
+    },
+    {
+      "doi": "10.1007/s10664-008-9102-8",
+      "short_name": "RunesonHost2009",
+      "title": "Guidelines for conducting and reporting case study research in software engineering",
+      "authors": "Per Runeson, Martin Höst",
+      "date": "2009",
+      "venue": "Empirical Software Engineering",
+      "status": "claim_verified"
+    },
+    {
+      "doi": "10.1109/TSE.2002.1027796",
+      "short_name": "Kitchenham2002",
+      "title": "Preliminary Guidelines for Empirical Research in Software Engineering",
+      "authors": "Barbara A. Kitchenham, Shari Lawrence Pfleeger, Lesley M. Pickard, Peter W. Jones, David C. Hoaglin, Khaled El Emam, Jarrett Rosenberg",
+      "date": "2002",
+      "venue": "IEEE TSE",
+      "status": "claim_verified"
+    },
+    {
+      "doi": "10.1007/s10664-026-10883-7",
+      "short_name": "Wang2026EMSE",
+      "title": "Identifying performance-sensitive configurations in software systems with LLM-based agents",
+      "authors": "Zehao Wang, Dong Jae Kim, Tse-Hsun Peter Chen",
+      "date": "2026",
+      "venue": "Empirical Software Engineering",
+      "status": "claim_verified"
+    },
+    {
+      "doi": "10.1007/s10664-026-10962-9",
+      "short_name": "TVR2027",
+      "title": "TVR: Automotive system requirements Traceability Validation and Recovery through retrieval-augmented generation",
+      "authors": "Feifei Niu, Rongqi Pan, Lionel C. Briand, Hanyang Hu",
+      "date": "2027",
+      "venue": "Empirical Software Engineering 32, 48 (2027; online first Nov 2026)",
+      "status": "claim_verified"
+    },
+    {
+      "doi": "10.1002/spe.70022",
+      "short_name": "RGPRec2026",
+      "title": "RGPRec: A RAG-Enhanced GNN for Personalized Task Recommendations in Open-Source Communities",
+      "authors": "Shiyu He, Yuqi Zhao, Qibo Li, Yutao Ma",
+      "date": "2026",
+      "venue": "Software: Practice and Experience",
+      "status": "claim_verified"
+    },
+    {
+      "arxiv_id": "2512.06688",
+      "short_name": "PersonaMem-v2",
+      "title": "PersonaMem-v2: Towards Personalized Intelligence via Learning Implicit User Personas and Agentic Memory",
+      "authors": "Bowen Jiang, Yuan Yuan, Maohao Shen, Zhuoqun Hao, Zhangchen Xu, Zichen Chen, Ziyi Liu, Anvesh Rao Vijjini, Jiashu He, Hanchao Yu, Radha Poovendran, Gregory Wornell, Lyle Ungar, Dan Roth, Sihao Chen, Camillo Jose Taylor",
+      "date": "2025-12",
+      "venue": "arXiv:2512.06688",
+      "status": "claim_verified"
+    },
+    {
+      "hf_dataset": "laynepro/codememo-benchmark",
+      "hf_sha": "ff2f56001e1bf89a0306cb85dbbfec91720ccf37",
+      "short_name": "CodeMemo",
+      "title": "CodeMemo Benchmark: Multi-Session Coding-Assistant Memory Evaluation",
+      "authors": "R. Layne",
+      "date": "2026",
+      "venue": "Hugging Face Dataset (MIT)",
+      "status": "claim_verified"
+    }
+  ]
+}

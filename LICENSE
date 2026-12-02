@@ -1,0 +1,33 @@
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+Non-Commercial Academic Research & Reproduction License
+
+Copyright (c) 2026 Guangjin Zhang (yxue96753@gmail.com)
+
+All Layer A source code, evaluation harnesses, experiment logs, split manifests,
+figures, and manuscript artifacts in this repository are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+YOU ARE FREE TO (FOR NON-COMMERCIAL PURPOSES ONLY):
+  - Share: copy and redistribute the material in any medium or format for
+    academic research, peer review, teaching, and independent reproduction.
+  - Adapt: remix, transform, and build upon the material for non-commercial
+    research and academic benchmarking.
+
+UNDER THE FOLLOWING TERMS:
+  1. Attribution: You must give appropriate credit to Guangjin Zhang, cite the
+     associated manuscript ("Role-Aware Post-Retrieval Budgeting for Asymmetric
+     Dialogue Logs"), provide a link to the license, and indicate if changes
+     were made.
+  2. NonCommercial (STRICTLY PROHIBITED FOR COMMERCIAL USE / 严禁商用):
+     You may NOT use the code, algorithms, prompts, or data artifacts in this
+     repository for commercial purposes, commercial products, paid SaaS/API
+     services, or proprietary enterprise deployments without prior explicit
+     written authorization and a separate commercial license from the author.
+
+DISCLAIMER:
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+For commercial licensing inquiries, contact: yxue96753@gmail.com

@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-02T09:49:34.680Z",
+  "n_items": 400,
+  "passes": 3,
+  "total_samples": 1200,
+  "hardware": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+    "logical_cores": 32,
+    "total_ram_gb": 15.8,
+    "os_platform": "win32 10.0.26200 (x64)",
+    "node_version": "v26.14.0"
+  },
+  "conditioning_latency_ms": {
+    "mean": 2.8681,
+    "p50": 2.5756,
+    "p90": 4.8019,
+    "p95": 5.4979,
+    "p99": 7.9343,
+    "max": 10.2475
+  },
+  "sink_checksum": 13742850
+}

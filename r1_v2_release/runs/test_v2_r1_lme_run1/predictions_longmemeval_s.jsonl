@@ -1,0 +1,400 @@
+{"question_id":"3b6f954b","hypothesis":"You attended your study abroad program at the University of Melbourne."}
+{"question_id":"6ade9755","hypothesis":"At Serenity Yoga studio."}
+{"question_id":"e47becba","hypothesis":"You graduated with a degree in Business Administration."}
+{"question_id":"c5e8278d","hypothesis":"Your last name before the change was Johnson."}
+{"question_id":"726462e0","hypothesis":"You received a 10% discount on your first purchase from the new clothing brand."}
+{"question_id":"118b2229","hypothesis":"Your daily commute is 45 minutes each way—about 1.5 hours round trip."}
+{"question_id":"f8c5f88b","hypothesis":"From a sports store downtown."}
+{"question_id":"58bf7951","hypothesis":"You attended a local community theater production of *The Glass Menagerie*."}
+{"question_id":"1e043500","hypothesis":"The playlist you created on Spotify is called **Summer Vibes**."}
+{"question_id":"c960da58","hypothesis":"You have 20 playlists on Spotify."}
+{"question_id":"0862e8bf","hypothesis":"Luna."}
+{"question_id":"37d43f65","hypothesis":"You upgraded your laptop’s RAM to 16GB."}
+{"question_id":"75499fd8","hypothesis":"Your dog Max is a Golden Retriever."}
+{"question_id":"ad7109d1","hypothesis":"Your new internet plan is 500 Mbps."}
+{"question_id":"66f24dbb","hypothesis":"You bought your sister a yellow dress and a matching pair of earrings for her birthday."}
+{"question_id":"58ef2f1c","hypothesis":"You volunteered at the “Love is in the Air” fundraising dinner on Valentine’s Day in February 2023."}
+{"question_id":"51a45a95","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"c8c3f81d","hypothesis":"Nike is your favorite running shoe brand."}
+{"question_id":"853b0a1d","hypothesis":"You were 18 years old when your grandma gave you the silver necklace."}
+{"question_id":"a06e4cfe","hypothesis":"Your preferred ratio is **3:1 gin to vermouth**, with a dash of citrus bitters."}
+{"question_id":"94f70d80","hypothesis":"It took you 4 hours to assemble the IKEA bookshelf."}
+{"question_id":"95bcc1c8","hypothesis":"You watched 10 amateur comedians perform at the open mic night."}
+{"question_id":"8ebdbe50","hypothesis":"You completed your Data Science certification last month."}
+{"question_id":"d52b4f67","hypothesis":"You attended your cousin’s wedding at the Grand Ballroom."}
+{"question_id":"ec81a493","hypothesis":"500 copies of your favorite artist's debut album were released worldwide."}
+{"question_id":"af8d2e46","hypothesis":"You packed 7 shirts for your Costa Rica trip."}
+{"question_id":"21436231","hypothesis":"You caught 12 largemouth bass on your last fishing trip to Lake Michigan."}
+{"question_id":"25e5aa4f","hypothesis":"You completed your Bachelor’s degree in Computer Science at UCLA."}
+{"question_id":"caf9ead2","hypothesis":"It took you and your friends around 5 hours to move everything into the new apartment."}
+{"question_id":"b86304ba","hypothesis":"Your flea market art find is worth triple what you paid for it—3× the original price."}
+{"question_id":"3f1e9474","hypothesis":"You had a conversation about destiny with your friend Sarah."}
+{"question_id":"001be529","hypothesis":"You waited over a year for your asylum application to be approved."}
+{"question_id":"577d4d32","hypothesis":"You stop checking work emails and messages by **7 PM**."}
+{"question_id":"4fd1909e","hypothesis":"You attended the Imagine Dragons concert at the Xfinity Center on June 15."}
+{"question_id":"8e9d538c","hypothesis":"You found 17 skeins of worsted weight yarn in your stash."}
+{"question_id":"86b68151","hypothesis":"You bought your new bookshelf from IKEA."}
+{"question_id":"bc8a6e93","hypothesis":"You baked a lemon blueberry cake for your niece’s birthday party."}
+{"question_id":"c19f7a0b","hypothesis":"You usually get home from work around 6:30 pm on weeknights."}
+{"question_id":"545bd2b5","hypothesis":"You’ve been averaging about 2 hours of Instagram screen time per day."}
+{"question_id":"19b5f2b3","hypothesis":"You spent two weeks traveling solo around Japan."}
+{"question_id":"f4f1d8a4","hypothesis":"Your sister gave you the new stand mixer as a birthday gift."}
+{"question_id":"faba32e5","hypothesis":"Alex marinated the BBQ ribs in the special sauce for 24 hours."}
+{"question_id":"8a137a7f","hypothesis":"You replaced it with a Philips LED bulb."}
+{"question_id":"36580ce8","hypothesis":"You initially thought your bronchitis was just a cold."}
+{"question_id":"4100d0a0","hypothesis":"You’ve described your ethnicity as mixed Irish and Italian."}
+{"question_id":"15745da0","hypothesis":"You’ve been collecting vintage cameras for about three months—roughly three months and a week as of May 30, 2023."}
+{"question_id":"1faac195","hypothesis":"Your sister Emily lives in Denver."}
+{"question_id":"0862e8bf_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"3d86fd0a","hypothesis":"You met Sophia at a coffee shop in the city."}
+{"question_id":"29f2956b","hypothesis":"You dedicate 30 minutes to practicing guitar every day."}
+{"question_id":"a82c026e","hypothesis":"You finally beat the last boss in the *Dark Souls 3* DLC last weekend."}
+{"question_id":"15745da0_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"f4f1d8a4_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"29f2956b_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"bc8a6e93_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"8550ddae","hypothesis":"You tried a **lavender gin fizz** recipe, though it didn’t turn out as expected because you improvised with honey and water instead of simple syrup."}
+{"question_id":"b5ef892d","hypothesis":"You spent **8 days** camping in the United States this year: **5 days in Yellowstone** and **3 days in Big Sur**."}
+{"question_id":"gpt4_f2262a51","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"dd2973ad","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"0a995998","hypothesis":"You need to pick up **1 item of clothing from a store**: the new pair of Zara boots you exchanged."}
+{"question_id":"gpt4_59c863d7","hypothesis":"You’ve worked on or bought **4 model kits**: the 1/72 B-29, 1/24 ’69 Camaro, Revell F-15 Eagle, and Tamiya 1/48 Spitfire Mk.V."}
+{"question_id":"e831120c","hypothesis":"You watched all 22 MCU movies in about **2 weeks**, and the main Star Wars films (plus *Rogue One* and *Solo*) in **1.5 weeks**—about **3.5 weeks total** combined."}
+{"question_id":"6cb6f249","hypothesis":"You took a total of 17 days of social media breaks: a week-long (7-day) break in mid-January 2023 and a 10-day break in mid-February 2023."}
+{"question_id":"36b9f61e","hypothesis":"You spent **$2,500** total on luxury items: **$800** on an evening gown, **$1,200** on a Gucci handbag, and **$500** on leather boots."}
+{"question_id":"3a704032","hypothesis":"You acquired 2 plants in the last month: the peace lily and the succulent you bought from the nursery."}
+{"question_id":"gpt4_d84a3211","hypothesis":"I can confirm at least **$65** in bike-related spending ($25 chain replacement + $40 bike lights), but I can’t calculate the exact total because the helmet price and any tune-up labor cost aren’t in memory."}
+{"question_id":"gpt4_7fce9456","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"80ec1f4f","hypothesis":"You visited 2 different museums/galleries in February: The Art Cube gallery (Feb 15, \"Disrupting Reality\" opening) and the Natural History Museum (Feb 8, with your niece)."}
+{"question_id":"gpt4_15e38248","hypothesis":"You bought, assembled, or fixed **3 pieces of furniture**: the IKEA bookshelf, the kitchen table (fixed wobbly leg), and the West Elm coffee table."}
+{"question_id":"2e6d26dc","hypothesis":"Five babies: Charlotte (Mike and Emma’s), Jasper (David and his wife’s), Max (cousin Rachel’s), and twins Ava and Lily (your aunt’s)."}
+{"question_id":"88432d0a","hypothesis":"You baked something once in the past two weeks (the apple pie on May 20); the chicken wings on May 28 were only planned, not confirmed."}
+{"question_id":"d682f1a2","hypothesis":"You’ve mentioned **3** food delivery services recently: **Domino’s Pizza, Uber Eats, and Fresh Fusion**."}
+{"question_id":"gpt4_5501fe77","hypothesis":"You gained the most followers on TikTok—around **200** over three weeks—compared with Twitter’s **120** follower increase over the past month."}
+{"question_id":"2318644b","hypothesis":"You spent over $300 per night in Maui versus about $30 per night in Tokyo, so you spent more than **$270 more per night** in Hawaii."}
+{"question_id":"7024f17c","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"2ce6a0f2","hypothesis":"You attended 3 art-related events in the past month: the “Evolution of Street Art” lecture on March 3, the “Women in Art” exhibition on February 10, and the Children’s Museum “Art Afternoon” on February 17."}
+{"question_id":"gpt4_31ff4165","hypothesis":"You use **four health-related devices in a day**: your **Fitbit Versa 3**, **Accu-Chek Aviva Nano**, **hearing aids**, and **nebulizer**."}
+{"question_id":"2788b940","hypothesis":"You attend 5 fitness classes in a typical week: Zumba twice, plus BodyPump, yoga, and Hip Hop Abs once each."}
+{"question_id":"d23cf73b","hypothesis":"You’ve learned or tried at least **4 different cuisines**: Indian, Korean, vegan/plant-based, and Ethiopian."}
+{"question_id":"60bf93ed","hypothesis":"It took 5 days for your laptop backpack to arrive after you bought it on January 15, 2023."}
+{"question_id":"gpt4_2ba83207","hypothesis":"Walmart — you spent about $120 there on May 19, more than your Publix/Instacart order in the past month."}
+{"question_id":"60472f9c","hypothesis":"You’ve been working on 2 projects simultaneously excluding your thesis: your Data Mining project and your Database Systems project."}
+{"question_id":"129d1232","hypothesis":"You raised a total of **$5,850**: $600 from the charity yoga event, $250 from the charity walk, and $5,000 from the Bike-a-Thon."}
+{"question_id":"gpt4_ab202e7f","hypothesis":"You replaced or fixed **4 kitchen items**: the shelves, the kitchen mat, the faucet, and the toaster."}
+{"question_id":"28dc39ac","hypothesis":"Based on the playtimes you’ve mentioned, you’ve spent **110 hours total**: 70 on *Assassin’s Creed Odyssey*, 25 on *The Last of Us Part II*, 10 on *Celeste*, and 5 on *Hyper Light Drifter*."}
+{"question_id":"10d9b85a","hypothesis":"You spent **3 days** in April attending a lecture and workshop: **April 10** (lecture) and **April 17–18** (2-day workshop)."}
+{"question_id":"gpt4_e05b82a6","hypothesis":"You rode rollercoasters **10 times** across those events: 3 on Revenge of the Mummy, 3 at SeaWorld San Diego, 1 on Xcelerator, and 3 on Space Mountain: Ghost Galaxy."}
+{"question_id":"gpt4_194be4b3","hypothesis":"You currently own 2 musical instruments: a black Fender Stratocaster electric guitar and a 5-piece Pearl Export drum set."}
+{"question_id":"a9f6b44c","hypothesis":"2 bikes — your road bike was serviced on March 10, and you planned to replace the front tire on your hybrid commuter bike later in March."}
+{"question_id":"c2ac3c61","hypothesis":"You’ve completed **5 online courses in total**: 3 on Coursera and 2 on edX."}
+{"question_id":"e3038f8c","hypothesis":"You have 99 rare items in total: 5 rare books, 12 rare figurines, 25 rare coins, and 57 rare records."}
+{"question_id":"bf659f65","hypothesis":"You have purchased or downloaded **2 music albums/EPs**: Billie Eilish’s *Happier Than Ever* (downloaded on Spotify) and The Whiskey Wanderers’ *Midnight Sky* EP (purchased)."}
+{"question_id":"2b8f3739","hypothesis":"You earned a total of **$495** from selling your products at the markets: $120 for herbs, $225 for jam, and $150 for potted herb plants."}
+{"question_id":"1a8a66a6","hypothesis":"You currently have **2 magazine subscriptions**: *The New Yorker* and *Architectural Digest*."}
+{"question_id":"eeda8a6d_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"81507db6","hypothesis":"You attended 3 graduation ceremonies in the past three months: Rachel’s master’s graduation, Emma’s preschool graduation, and Alex’s leadership program graduation."}
+{"question_id":"60bf93ed_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"edced276_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"80ec1f4f_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"9d25d4e0","hypothesis":"I don’t have an exact total: memory confirms one new silver necklace acquired on 2023-04-15, plus an unspecified number of inherited antique pieces in April 2023."}
+{"question_id":"5a7937c8","hypothesis":"You spent **2 days** participating in faith-related activities in December: the Bible study on December 17 and midnight mass on December 24."}
+{"question_id":"gpt4_372c3eed_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"195a1a1b","hypothesis":"Try gentle yoga or stretching, then unwind with a low-key creative activity like acrylic painting, fabric stamping/collage, or tending your succulents and herbs, followed by guided imagery meditation and journaling before your 9:30 pm wind-down."}
+{"question_id":"8a2466db","hypothesis":"Since you already enjoy Adobe Premiere Pro, start with Adobe’s official Premiere Pro tutorials and Learn & Support, the Adobe Video & Motion YouTube channel, and structured courses on LinkedIn Learning or School of Motion for deeper editing and color-work training."}
+{"question_id":"gpt4_a56e767c","hypothesis":"You attended four film festivals in memory: Austin Film Festival, Portland Film Festival, AFI Fest, and Seattle International Film Festival."}
+{"question_id":"32260d93","hypothesis":"Tonight, I’d recommend **Hasan Minhaj: Homecoming King** on Netflix—it’s a storytelling-driven stand-up special that fits your comedy taste. If you’re in a historical mood instead, try **The Pyramid Code** for an intriguing ancient-Egypt deep dive."}
+{"question_id":"54026fce","hypothesis":"Try a recurring 30-minute virtual coffee break—casual, non-work conversation—and introduce it as a team discussion rather than a fixed mandate so everyone can agree on the format and timing. You could also rotate hosts or themes to keep it fresh and inclusive."}
+{"question_id":"06878be2","hypothesis":"For your Sony A7R IV and 24–70mm f/2.8, I’d add spare batteries with a dual charger, fast UHS-II SD cards, a quality polarizer/ND filter, an L-bracket, a comfortable Sony-specific camera bag, and the Gitzo GT3543LS tripod you were considering."}
+{"question_id":"afdc33df","hypothesis":"Do a quick weekly kitchen reset: declutter counters, clean out your utensil holder, and group tools by task so it stays easy to maintain. Also stay on top of that small faucet leak and your garbage disposal buildup, and tie the reset to your Sunday quinoa prep so it becomes a short routine."}
+{"question_id":"caf03d32","hypothesis":"Since you've already nailed beef stew, lean into the recommended lineup—chili con carne, pulled pork, Korean BBQ beef, butternut squash risotto, and chickpea and spinach curry—and for your cashew-based yogurt, heat the milk to 180–185°F, then cool it to 110–120°F before adding the starter culture for a reliable set."}
+{"question_id":"6b7dfb22","hypothesis":"Try a fresh 30-day painting challenge with a new theme—perhaps Alhambra-inspired patterns, family memories, or Luna—and experiment with mixed-media by adding beads, buttons, ribbons, embroidery, or upcycled denim to your paintings. You could also browse new social media hashtags or artist communities for prompts and techniques to shake up your usual style."}
+{"question_id":"1da05512","hypothesis":"Since your storage-capacity problems are ongoing and you already know you want a central backup for your laptop and phone, buying now makes sense—just settle your budget and whether a budget 2-bay model like the Synology DS218j or QNAP TS-231P (or a 4-bay for future growth) best fits your needs and security requirements before purchasing."}
+{"question_id":"d24813b1","hypothesis":"For a small colleagues’ gathering, bake a batch of chewy chocolate chip cookies using the tips you have, plus a lemon poppyseed cake since it was already a hit with colleagues. For variety, try your oatmeal-raisin-with-nuts cookie idea, and include a simple vegan option if anyone avoids dairy or eggs."}
+{"question_id":"1a1907b4","hypothesis":"Go with a Pimm’s Cup with a Twist using Ruby Red Grapefruit simple syrup—you already enjoyed its balanced flavor and pink hue—and consider offering a classic cocktail alongside it for variety."}
+{"question_id":"0edc2aef","hypothesis":"I can’t name a specific Miami hotel from memory, but based on your preferences I’d look for a boutique property with a rooftop pool or balcony hot tub and a high-floor room with sweeping city or bay views—then verify those features before booking."}
+{"question_id":"06f04340","hypothesis":"Serve a tomato-basil Caprese starter, stuffed peppers or a spicy pepper main, and a mint dessert or mint-lime drink to use your homegrown tomatoes, basil, peppers, and mint."}
+{"question_id":"1d4e3b97","hypothesis":"Yes—you replaced your old bike’s chain and cassette on February 1st, and that contributed to an improvement in the bike’s performance, which could explain why it feels better on your Sunday group rides."}
+{"question_id":"b6025781","hypothesis":"For next week's meal prep, batch-cook a slow-cooker brisket with the Texas-Style BBQ Sauce you wanted to try, plus another round of the lentil bolognese—then add roasted sweet potatoes with smoked paprika and cumin and a Mexican chicken tinga (or a Colombian-style chicken stew) from the Mexican Please blog for variety. Portion them into containers so you can rotate through the week."}
+{"question_id":"75832dbd","hypothesis":"For recent publications, look at 2023 ACM CHI/CSCW papers on inclusive online communities and recent *Gender, Work & Organization* articles on intersectional LGBTQ+ workplace inclusion; for conferences, consider the Out & Equal Workplace Summit, MESA, and Association for Iranian Studies meetings. For your Persianate-history and comparative-leadership interests, recent *Journal of Iranian Studies* issues would also be a good fit."}
+{"question_id":"95228167","hypothesis":"Since you see music as a tool for social change and enjoy gospel and storytelling-driven songs, look for a versatile acoustic-electric that handles both strumming and fingerpicking well. In the store, try several body sizes and neck profiles for comfort, check the action and intonation, and compare tone across at least three models before deciding."}
+{"question_id":"2311e44b","hypothesis":"You have about 190 pages left in *The Nightingale* (440 total − page 250)."}
+{"question_id":"b0479f84","hypothesis":"Since you enjoy nature and wildlife documentaries, I’d recommend **“Dynasties”** for its intimate look at animal family dynamics, or **“Chasing Coral”** for a powerful, urgent story about reef decline and climate change."}
+{"question_id":"d6233ab6","hypothesis":"It could be worthwhile if you’re genuinely curious about reconnecting and revisiting your debate-team/AP-econ era, but go with clear intentions: focus on a few people you actually want to see, set a time limit, and skip it if the main draw is obligation or comparison rather than nostalgia."}
+{"question_id":"0a34ad58","hypothesis":"Use your Suica card for the trains and subways, and rely on Google Maps or your Park Hyatt concierge for simple routes and transfers. Try to avoid rush hour, and keep station names in English/Japanese handy so navigating Tokyo feels much less stressful."}
+{"question_id":"1f2b8d4f","hypothesis":"The difference is **$750** ($800 luxury boots vs. $50 budget-store pair)."}
+{"question_id":"1c0ddc50","hypothesis":"Try podcasts or audiobooks in genres you want to explore—true crime, self-improvement, history, or gothic fiction—using one earbud if you’re biking. You could also mentally plan scenic photo stops for future road trips or brainstorm themes for your witch-themed card game."}
+{"question_id":"d905b33f","hypothesis":"You got a 20% discount on the book ($30 original price, $24 after discount)."}
+{"question_id":"07b6f563","hypothesis":"For your iPhone 13 Pro, consider a high-quality wallet case like OtterBox, a wireless charging power bank for cable-free top-ups, and a durable screen protector. A car mount or MagSafe-compatible accessory could also be handy for everyday use."}
+{"question_id":"7405e8b1","hypothesis":"Yes — you got a 40% discount on your first HelloFresh order, versus 20% off your UberEats order, so the HelloFresh discount was higher."}
+{"question_id":"a11281a2","hypothesis":"Approximately **100 followers**—from about **250 to 350** after two weeks of regular posting."}
+{"question_id":"cc06de0d","hypothesis":"The taxi ride was **$6 more expensive** than the $6 train fare."}
+{"question_id":"85fa3a3f","hypothesis":"The total cost is **$50** ($15 food bowl + $5 measuring cup + $10 dental chews + $20 flea and tick collar)."}
+{"question_id":"f35224e0","hypothesis":"You've listened to **27 episodes total**: about **15** from *How I Built This* and **12** from *My Favorite Murder*."}
+{"question_id":"6d550036","hypothesis":"You’ve led one project—the Marketing Research market analysis—and you’re currently working on one solo Data Mining project, so that’s **two projects**."}
+{"question_id":"57f827a0","hypothesis":"Anchor the layout around your mid-century modern dresser, keep clear walking paths, and leave breathing room around the bed rather than pushing everything against the walls. Since your bedroom Wi‑Fi is weak, avoid placing large furniture or the range extender in the signal path—keep the extender elevated and as unobstructed as possible."}
+{"question_id":"60036106","hypothesis":"The total was 12,000 people: about 2,000 reached by your Facebook ad campaign and 10,000 through the influencer collaboration."}
+{"question_id":"a4996e51","hypothesis":"During peak campaign seasons, you work up to 50 hours per week—about 10 extra hours weekly."}
+{"question_id":"5025383b","hypothesis":"Cooking and photography are the two hobbies that led you to join online communities."}
+{"question_id":"fca70973","hypothesis":"Given your love of Halloween-themed events, thrill rides, nighttime shows, and exclusive themed dining, I’d plan a Halloween-focused weekend—Knott’s Scary Farm for mazes and coasters, Disneyland for Halloween Screams plus themed treats, or Universal Studios Hollywood’s Halloween Horror Nights—and book a special themed dining reservation in advance."}
+{"question_id":"e25c3b8d","hypothesis":"You saved **$300** on the designer handbag—it was originally **$500**, and you bought it at TK Maxx for **$200**."}
+{"question_id":"ef66a6e5","hypothesis":"You've played **two sports competitively**: tennis in high school and swimming in college."}
+{"question_id":"681a1674","hypothesis":"You re-watched 2 Marvel movies: **Avengers: Endgame** and **Spider-Man: No Way Home**."}
+{"question_id":"77eafa52","hypothesis":"You had to pay **$300 more** — the trip was initially quoted at $2,500 but the corrected total came to $2,800."}
+{"question_id":"8979f9ec","hypothesis":"You got 3 lunch meals from the chicken fajitas and 5 lunches from the lentil soup, for a total of 8 lunch meals."}
+{"question_id":"4adc0475","hypothesis":"You have 3 goals and 2 assists in the recreational indoor soccer league, for a total of 5."}
+{"question_id":"6456829e","hypothesis":"You initially planted **5 tomato plants** and had **3 cucumber plants**, for a total of **8 plants**."}
+{"question_id":"3fdac837","hypothesis":"You spent 11 days total: 7 days in Japan (April 15–22) and 4 days in Chicago."}
+{"question_id":"91b15a6e","hypothesis":"The minimum combined amount would be **$5,150**: **$5,000** for the vintage diamond necklace plus at least **$150** for the restored antique vanity."}
+{"question_id":"4bc144e2","hypothesis":"You spent $65 total: $15 on the car wash (February 3) and $50 on the parking ticket (January 5)."}
+{"question_id":"0100672e","hypothesis":"You spent $12 per coffee mug ($60 total for 5 mugs)."}
+{"question_id":"1c549ce4","hypothesis":"The total cost is $140 ($120 for the car cover + $20 for the detailing spray)."}
+{"question_id":"27016adc","hypothesis":"The renovations are estimated at $20,000, which is **10%** of the $200,000 countryside property price."}
+{"question_id":"9ee3ecd6","hypothesis":"You need a total of 300 Sephora points to redeem a free skincare product; since you had 200 points, you need 100 more."}
+{"question_id":"a96c20ee","hypothesis":"You presented a poster on your thesis research at Harvard University."}
+{"question_id":"3fe836c9","hypothesis":"$25,000 more ($350,000 pre-approval vs. $325,000 final sale price)."}
+{"question_id":"92a0aa75","hypothesis":"You’ve been in your current role as Senior Marketing Specialist for about **1 year and 5 months**."}
+{"question_id":"1192316e","hypothesis":"The total time is about **1 hour and 30 minutes** — 1 hour to get ready plus a 30-minute commute."}
+{"question_id":"bb7c3b45","hypothesis":"You saved $300 on the Jimmy Choo heels, since they originally retailed for $500 and you bought them for $200."}
+{"question_id":"0ea62687","hypothesis":"Your car was getting 30 mpg a few months ago versus about 28 mpg now, so it was getting **2 miles per gallon more**."}
+{"question_id":"61f8c8f8","hypothesis":"You finished 10 minutes faster than your previous year’s 5K time (35 minutes vs. 45 minutes)."}
+{"question_id":"6c49646a","hypothesis":"You covered a total of **3,000 miles** across your four road trips (1,800 miles across the Durango, Breckenridge, and Santa Fe trips, plus 1,200 miles for Yellowstone)."}
+{"question_id":"73d42213","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"099778bb","hypothesis":"Women hold **20%** of the leadership positions in your company (20 out of 100)."}
+{"question_id":"157a136e","hypothesis":"Your grandma is 43 years older than you (75 vs. 32)."}
+{"question_id":"55241a1f","hypothesis":"33 comments total (12 on your Facebook Live session + 21 on your most popular YouTube video)."}
+{"question_id":"a3332713","hypothesis":"You spent **$200 total**: **$100** on your brother’s graduation gift card and **$100** on your coworker’s baby shower gift."}
+{"question_id":"ef9cf60a","hypothesis":"You spent about **$300 total** on your sister’s gifts so far: roughly **$200** on the Tiffany necklace and **$100** on the spa gift card."}
+{"question_id":"078150f1","hypothesis":"You raised $50 more than your initial $200 goal, for a total of $250."}
+{"question_id":"c18a7dc8","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"f0e564bc","hypothesis":"You spent $800 on the Coach handbag and $500 on high-end skincare, for a total of $1,300."}
+{"question_id":"8cf4d046","hypothesis":"Your average GPA across undergraduate (3.86/4.0) and graduate studies (3.8/4.0) is **3.83 out of 4.0**."}
+{"question_id":"bc149d6b","hypothesis":"You purchased 50 pounds of layer feed and 20 pounds of organic scratch grains, for a total of **70 pounds of new feed**."}
+{"question_id":"a1cc6108","hypothesis":"You were about 11 years older than Alex, so you would have been roughly 10–11 years old when Alex was born (based on being 32 and Alex being 21 in May 2023)."}
+{"question_id":"a08a253f","hypothesis":"You attend fitness classes **3 days a week**: Zumba on Tuesdays and Thursdays, plus weightlifting on Saturdays."}
+{"question_id":"a346bb18","hypothesis":"You exceeded your 4:10 marathon target by **12 minutes** (finishing in 4:22)."}
+{"question_id":"8e91e7d9","hypothesis":"You have 4 siblings total: 3 sisters and 1 brother."}
+{"question_id":"e5ba910e_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"37f165cf","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"e56a43b9","hypothesis":"You’ll get a **$5 discount** on your next FreshMart purchase, since 500 points equals $5."}
+{"question_id":"gpt4_f49edff3","hypothesis":"First: helping your friend prepare the nursery (2023-02-05); second: helping your cousin pick out baby shower items (2023-02-10); third: ordering the customized phone case for your friend’s birthday (2023-02-20)."}
+{"question_id":"21d02d0d","hypothesis":"You missed 1 fun run in March due to work commitments—the March 5th run."}
+{"question_id":"71017276","hypothesis":"You received the crystal chandelier from your aunt **4 weeks ago** (on 2023-03-04)."}
+{"question_id":"87f22b4a","hypothesis":"You’ve made **$120** from selling eggs this month: 40 dozen × $3 per dozen."}
+{"question_id":"a96c20ee_abs","hypothesis":"You presented your poster at Harvard University — you mentioned attending your first research conference there and presenting your thesis research on AI in education."}
+{"question_id":"2311e44b_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"gpt4_59149c77","hypothesis":"7 days passed between your Museum of Modern Art visit on January 8, 2023, and the “Ancient Civilizations” exhibit at the Metropolitan Museum of Art on January 15, 2023."}
+{"question_id":"60159905","hypothesis":"You attended **two** dinner parties in the past month: Alex’s potluck and Sarah’s Italian feast."}
+{"question_id":"af082822","hypothesis":"You attended the Nordstrom friends and family sale 2 weeks ago (on 2022-11-17)."}
+{"question_id":"gpt4_4929293a","hypothesis":"Michael's engagement party happened first, on 2023-05-06, before your cousin's wedding on 2023-06-15."}
+{"question_id":"gpt4_e072b769","hypothesis":"You downloaded Ibotta on 2023-04-16, which was 20 days—about 2.9 weeks, or roughly 3 weeks—before 2023-05-06."}
+{"question_id":"0bc8ad92","hypothesis":"About 5 months — you last visited a museum with a friend on October 22, 2022, and the question date is March 25, 2023 (5 months and 3 days)."}
+{"question_id":"0db4c65d","hypothesis":"18 days had passed between finishing \"The Seven Husbands of Evelyn Hugo\" on December 28, 2022, and attending the library event on January 15, 2023."}
+{"question_id":"09ba9854_abs","hypothesis":"You’d save roughly **$31** by taking the Airport Limousine Bus (~$29) instead of a taxi (~$60) from the airport to your Tokyo hotel."}
+{"question_id":"b46e15ed","hypothesis":"About 2 months have passed since your consecutive charity events on February 14–15, 2023 (roughly 2 months and 4 days as of April 18, 2023)."}
+{"question_id":"gpt4_8279ba02","hypothesis":"You bought a smoker 10 days ago."}
+{"question_id":"9a707b81","hypothesis":"You attended the baking class 26 days ago, on 2022-03-20."}
+{"question_id":"gpt4_18c2b244","hypothesis":"The order is: (1) used a Buy One Get One Free coupon on Luvs diapers at Walmart on 2023-04-01, (2) redeemed $12 cashback for a $10 Amazon gift card from Ibotta on 2023-04-10, and (3) signed up for the ShopRite rewards program on 2023-04-15."}
+{"question_id":"gpt4_6dc9b45b","hypothesis":"About 4 months ago (June 1, 2021)."}
+{"question_id":"gpt4_1916e0ea","hypothesis":"54 days passed between cancelling your FarmFresh subscription (January 5, 2023) and your Instacart order (February 28, 2023)."}
+{"question_id":"gpt4_7a0daae1","hypothesis":"1 week passed between buying your tennis racket on March 10, 2023, and receiving it on March 17, 2023."}
+{"question_id":"4dfccbf7","hypothesis":"24 days had passed."}
+{"question_id":"gpt4_7abb270c","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"gpt4_a1b77f9c","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"gpt4_4ef30696","hypothesis":"1 day passed between finishing 'The Nightingale' (2022-01-15) and starting 'The Hitchhiker's Guide to the Galaxy' (2022-01-16)."}
+{"question_id":"gpt4_4fc4f797","hypothesis":"38 days passed between receiving the suspension feedback on 2023-03-17 and testing the new setup at VIR on 2023-04-24."}
+{"question_id":"2ebe6c90","hypothesis":"You finished \"The Nightingale\" in 21 days, having started it on January 10, 2023, and finished it on January 31, 2023."}
+{"question_id":"gpt4_731e37d7","hypothesis":"You spent **$200** on workshops in the last four months—the November 2022 writing workshop—while the other workshops in that window were free or had no stated cost."}
+{"question_id":"8077ef71","hypothesis":"You attended the networking event 26 days ago, on March 9, 2022."}
+{"question_id":"gpt4_21adecb5","hypothesis":"About 6 months passed (179 days) between completing your undergraduate degree on 2022-11-17 and submitting your master’s thesis on 2023-05-15."}
+{"question_id":"gpt4_8e165409","hypothesis":"14 days passed between repotting your spider plant on 2023-03-04 and giving Mrs. Johnson cuttings on 2023-03-18."}
+{"question_id":"bcbe585f","hypothesis":"About 4.3 weeks ago — 30 days before May 1, 2023."}
+{"question_id":"gpt4_45189cb4","hypothesis":"First, you attended the Lakers–Bulls NBA game on January 5; then on January 14 you watched the Georgia–Alabama College Football National Championship and the Chiefs–Bills NFL Divisional Round game (their exact order that day isn’t specified)."}
+{"question_id":"5e1b23de","hypothesis":"You attended the photography workshop about 3 months ago, on November 1, 2023."}
+{"question_id":"gpt4_74aed68e","hypothesis":"29 days passed between replacing your spark plugs on February 14, 2023, and the Turbocharged Tuesdays event on March 15, 2023."}
+{"question_id":"gpt4_a2d1d1f6","hypothesis":"3 days ago."}
+{"question_id":"gpt4_b0863698","hypothesis":"You participated in the 5K charity run 7 days ago, on 2023-03-19."}
+{"question_id":"gpt4_e414231e","hypothesis":"4 days passed between fixing your mountain bike (March 15) and deciding to upgrade your road bike’s pedals (March 19)."}
+{"question_id":"gpt4_7ddcf75f","hypothesis":"You went whitewater rafting in the Oregon mountains 3 days ago, on 2023-06-17."}
+{"question_id":"gpt4_f420262c","hypothesis":"Based on my memory, the only airline you had flown with before today was **American Airlines** (on your New York–Los Angeles flight on 2023-02-10). No earlier flown airline is recorded."}
+{"question_id":"gpt4_98f46fc6","hypothesis":"The charity bake sale came first—on March 15, 2023—while the charity gala was on March 28, 2023."}
+{"question_id":"gpt4_af6db32f","hypothesis":"You watched the Super Bowl 17 days ago, on February 12, 2023."}
+{"question_id":"b46e15ee","hypothesis":"You participated in the “Walk for Hunger” charity event, walking 5 kilometers with work colleagues to raise money for the local food bank."}
+{"question_id":"gpt4_7f6b06db","hypothesis":"Earliest to latest: your Big Sur/Monterey road trip (returned April 20), your Golden Week trip to Kyoto/Osaka/Himeji (late April–early May), then your solo camping trip to Yosemite (returned May 15)."}
+{"question_id":"gpt4_d6585ce8","hypothesis":"The earliest was the Billie Eilish concert at the Wells Fargo Center in Philadelphia on March 18, 2023, followed by the free outdoor concert series in the park on March 25, 2023."}
+{"question_id":"gpt4_85da3956","hypothesis":"You attended the “Summer Nights” festival at Universal Studios Hollywood 3 weeks ago, on 2023-07-15."}
+{"question_id":"gpt4_f420262d","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"6e984301","hypothesis":"You had been taking sculpting classes for about 3 weeks when you got your own set of sculpting tools on March 4, 2023."}
+{"question_id":"gpt4_d6585ce9","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"71017277","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"gpt4_7bc6cf22","hypothesis":"You read the March 15th issue of *The New Yorker* 12 days ago, on March 20, 2023."}
+{"question_id":"gpt4_7ca326fa","hypothesis":"Emma graduated first (May 2022), Rachel second (June 21, 2022), and Alex third (around July 1, 2022)."}
+{"question_id":"9a707b82","hypothesis":"You baked a chocolate cake for your friend’s birthday party using a new online recipe that included espresso powder."}
+{"question_id":"gpt4_468eb064","hypothesis":"You met with Emma, a freelance writer who is now a potential collaborator on your project."}
+{"question_id":"gpt4_1d80365e","hypothesis":"You spent **2 days** on your solo camping trip to Yosemite, from **May 15 to May 17, 2023** (3 calendar days inclusive)."}
+{"question_id":"4dfccbf8","hypothesis":"On Wednesday, February 1, 2023—two months before April 1—you started taking ukulele lessons with your friend Rachel."}
+{"question_id":"gpt4_4929293b","hypothesis":"You were a bridesmaid at your cousin’s wedding about a week ago."}
+{"question_id":"gpt4_b5700ca0","hypothesis":"You attended the Maundy Thursday service at the Episcopal Church."}
+{"question_id":"gpt4_8279ba03","hypothesis":"You bought a smoker."}
+{"question_id":"gpt4_fa19884d","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"08f4fc43","hypothesis":"30 days passed between the Sunday mass on January 2nd and the Ash Wednesday service on February 1st."}
+{"question_id":"gpt4_2655b836","hypothesis":"The first issue after your car’s first service was a GPS system problem on March 22; the dealership replaced the entire system, and it then worked flawlessly."}
+{"question_id":"gpt4_2487a7cb","hypothesis":"You attended the 'Data Analysis using Python' webinar first (around March 2023), before the 'Effective Time Management' workshop on May 20, 2023."}
+{"question_id":"eac54add","hypothesis":"Four weeks ago, you mentioned the deadline for wrapping up the Johnson account was in two weeks (around March 15, 2023)."}
+{"question_id":"0bb5a684","hypothesis":"You attended the \"Effective Communication in the Workplace\" workshop 7 days before your January 17 team meeting."}
+{"question_id":"6e984302","hypothesis":"You bought your own set of sculpting tools, which you got on 2023-03-04 (exactly four weeks before 2023-04-01) in preparation for your local art competition sculpture entry."}
+{"question_id":"gpt4_59149c78","hypothesis":"It was held at the Metropolitan Museum of Art."}
+{"question_id":"gpt4_68e94288","hypothesis":"You participated in the **#PlankChallenge** on social media 5 days ago (2023-03-15)."}
+{"question_id":"2a1811e2","hypothesis":"21 days passed between the Holi celebration on February 26 and Sunday mass at St. Mary’s Church on March 19."}
+{"question_id":"gpt4_76048e76","hypothesis":"You took care of the bike first—it was repaired in mid-February, while the car was washed and detailed later, on February 27th."}
+{"question_id":"gpt4_0b2f1d21","hypothesis":"The stand mixer malfunction happened first, before the coffee maker purchase on 2023-05-04."}
+{"question_id":"gpt4_e414231f","hypothesis":"You serviced/checked the **road bike** that past weekend; the mountain bike’s flat tire was fixed a few weeks earlier."}
+{"question_id":"gpt4_385a5000","hypothesis":"The tomatoes were started first: you began tomato seeds indoors on February 20, while your marigold seeds arrived on March 3."}
+{"question_id":"f0853d11","hypothesis":"14 days passed between the \"Walk for Hunger\" event on February 21 and the Coastal Cleanup event on March 7."}
+{"question_id":"gpt4_70e84552","hypothesis":"You completed fixing the fence first, on 2023-05-04, before trimming the goats’ hooves on 2023-05-11."}
+{"question_id":"gpt4_4edbafa2","hypothesis":"You attended the first June BBQ event on **June 3, 2023**."}
+{"question_id":"gpt4_6ed717ea","hypothesis":"You purchased the training pads for Luna first—about a month before May 29, versus the dog bed for Max about three weeks before."}
+{"question_id":"gpt4_65aabe59","hypothesis":"You set up the smart thermostat first, about a month before May 25, 2023; the mesh network system was set up about three weeks before that date."}
+{"question_id":"e4e14d04","hypothesis":"You had been a member for 14 days (two weeks) when you attended the meetup on 2023-05-21."}
+{"question_id":"gpt4_2d58bcd6","hypothesis":"You finished **“The Hate U Give”** first—around May 16, before **“The Nightingale”**, which you finished the weekend of May 27."}
+{"question_id":"gpt4_d9af6064","hypothesis":"You set up the new router first—on January 15th—before setting up the smart thermostat on February 10th."}
+{"question_id":"dcfa8644","hypothesis":"14 days had passed (January 10 to January 24)."}
+{"question_id":"gpt4_483dd43c","hypothesis":"You started **'Game of Thrones'** first—around April 2023—whereas you began **'The Crown'** season 3 about 14 days before May 29, 2023."}
+{"question_id":"gpt4_2c50253f","hypothesis":"6:45 AM — 15 minutes earlier than your usual 7:00 AM wake-up."}
+{"question_id":"c9f37c46","hypothesis":"About two months—you started watching stand-up regularly around February 2023 and attended the open mic night around April 2023."}
+{"question_id":"0bc8ad93","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"gpt4_8c8961ae","hypothesis":"You took the solo trip to Thailand first, in 2022, before the two-week Europe trip with your family in April 2023."}
+{"question_id":"gpt4_7de946e7","hypothesis":"The persistent cough came first—it started about three weeks before February 28, 2023 (around late January), while your skin tag removal was on February 22, 2023."}
+{"question_id":"gpt4_b4a80587","hypothesis":"The arrival of the new 50mm f/1.8 prime lens happened first—around April 2023—while the road trip to the coast was the week before May 23, 2023."}
+{"question_id":"gpt4_93f6379c","hypothesis":"You joined 'Page Turners' first, on 2023-05-18, before joining 'Marketing Professionals' on 2023-05-24."}
+{"question_id":"a3045048","hypothesis":"You ordered her gift **7 days before** your best friend’s birthday party (April 15 vs. April 22, 2022)."}
+{"question_id":"a3838d2b","hypothesis":"You participated in **one** charity event before the “Run for the Cure”: the **“Dance for a Cause” dance marathon on May 1st**."}
+{"question_id":"cc6d1ec1","hypothesis":"You had been bird watching for about two months when you attended the Audubon workshop a month ago."}
+{"question_id":"b29f3365","hypothesis":"You had been taking guitar lessons with Alex for about **four weeks** when you bought the new guitar amp."}
+{"question_id":"gpt4_d31cdae3","hypothesis":"The family road trip across the American Southwest came first; the solo backpacking trip through Europe was last summer (2022)."}
+{"question_id":"gpt4_88806d6e","hypothesis":"You met Tom first—you met him at a charity event a few months ago, while you met Mark and Sarah on a beach trip about a month ago."}
+{"question_id":"993da5e2","hypothesis":"About one week—you bought the rug roughly a month before May 26, then rearranged the furniture three weeks before May 26."}
+{"question_id":"gpt4_1a1dc16d","hypothesis":"The meeting with your mentor Rachel happened first, on April 10th, 21 days before the pride parade on May 1st."}
+{"question_id":"gpt4_cd90e484","hypothesis":"You used your new binoculars for **two weeks** before seeing the American goldfinches returning to the area."}
+{"question_id":"6613b389","hypothesis":"Rachel got engaged about 2 months before your anniversary—May 15 to July 22 is 2 months and 7 days."}
+{"question_id":"bbf86515","hypothesis":"You participated in “Turbocharged Tuesdays” 10 days before the “Rack Fest.”"}
+{"question_id":"gpt4_2f584639","hypothesis":"You bought the photo album for your mom first—you ordered it around May 16—while you bought your sister’s Tiffany necklace later, around May 27."}
+{"question_id":"gpt4_78cf46a3","hypothesis":"The narrator received their new phone case first (about a month before 2023-05-26, around April 2023), while they lost their phone charger later on 2023-05-12."}
+{"question_id":"gpt4_2f56ae70","hypothesis":"Disney+ — you started a free trial in April 2023, making it the most recently added streaming service."}
+{"question_id":"d7c942c3","hypothesis":"Yes — your mom now uses the same grocery list app as you so you can share lists."}
+{"question_id":"982b5123_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"8c18457d","hypothesis":"7 days passed between the two gift purchases."}
+{"question_id":"982b5123","hypothesis":"You said you booked it **three months in advance** of your stay; since that wedding trip was two months ago, the booking was about **five months ago**."}
+{"question_id":"c8090214_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"830ce83f","hypothesis":"Rachel moved back to the suburbs."}
+{"question_id":"6aeb4375","hypothesis":"You have tried **four different Korean restaurants** in your city so far."}
+{"question_id":"gpt4_93159ced_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"gpt4_c27434e8_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"89941a93","hypothesis":"You currently own **four bikes**: a road bike, mountain bike, commuter bike, and a recently acquired hybrid bike."}
+{"question_id":"ce6d2d27","hypothesis":"Fridays."}
+{"question_id":"07741c44","hypothesis":"Under your bed."}
+{"question_id":"a1eacc2a","hypothesis":"You’ve completed **7 short stories** since you started writing regularly, based on your latest update on May 30, 2023."}
+{"question_id":"gpt4_fe651585_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"945e3d21","hypothesis":"You attend yoga **three times a week**, and you’ve noticed it helps you clear your head and stay focused."}
+{"question_id":"031748ae","hypothesis":"When you just started your new role as Senior Software Engineer, you led **4 engineers**; now you lead **5 engineers**."}
+{"question_id":"0f05491a","hypothesis":"You need **120 stars** to reach the Gold level on your Starbucks Rewards app."}
+{"question_id":"45dc21b6","hypothesis":"You've tried 3 of Emma's recipes so far, and you find them all amazing."}
+{"question_id":"5a4f22c0","hypothesis":"Rachel is currently working at TechCorp."}
+{"question_id":"f9e8c073","hypothesis":"You attended five sessions of the bereavement support group."}
+{"question_id":"08e075c7","hypothesis":"You’ve been using your Fitbit Charge 3 for 9 months, as of September 2, 2023."}
+{"question_id":"2698e78f","hypothesis":"You see Dr. Smith every week for therapy (this supersedes the earlier every-two-weeks schedule from April)."}
+{"question_id":"184da446","hypothesis":"You’ve read up to page 220 of *A Short History of Nearly Everything* so far."}
+{"question_id":"2133c1b5","hypothesis":"You’ve been living in your current apartment in Harajuku for **3 months**."}
+{"question_id":"gpt4_0a05b494","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"6a27ffc2","hypothesis":"You've completed 30 videos of Corey Schafer's Python programming series so far."}
+{"question_id":"e61a7584","hypothesis":"You’ve had Luna for about 9 months."}
+{"question_id":"01493427","hypothesis":"You’ve added 25 new postcards to your collection since you started collecting again."}
+{"question_id":"72e3ee87","hypothesis":"You’ve completed 50 episodes of Crash Course’s Science series."}
+{"question_id":"db467c8c","hypothesis":"As of October 20, 2023, your parents had been staying with you in the US for nine months."}
+{"question_id":"c4ea545c","hypothesis":"Yes — you’re now working out four times a week, compared with three days a week previously (Tuesdays, Thursdays, and Saturdays)."}
+{"question_id":"ed4ddc30","hypothesis":"You currently have 20 dozen fresh eggs from your chicken coop stocked in the refrigerator."}
+{"question_id":"7a87bd0c","hypothesis":"You've been sticking to your daily tidying routine for 4 weeks as of today."}
+{"question_id":"18bc8abd","hypothesis":"You’re currently obsessed with **Kansas City Masterpiece BBQ sauce**, especially on ribs."}
+{"question_id":"b6019101","hypothesis":"You watched 5 MCU films in the last 3 months, based on your latest update on May 29, 2023."}
+{"question_id":"1cea1afa","hypothesis":"You currently have 600 Instagram followers."}
+{"question_id":"8fb83627","hypothesis":"You’ve finished five issues of National Geographic."}
+{"question_id":"59524333","hypothesis":"You usually go to the gym at **6:00 pm**."}
+{"question_id":"22d2cb42","hypothesis":"You got your guitar serviced at the music shop on Main St, Rhythm Central."}
+{"question_id":"618f13b2","hypothesis":"You’ve worn your new black Converse Chuck Taylor All Star sneakers **four times**, including to a friend’s birthday party on Saturday, May 27, 2023."}
+{"question_id":"7e974930","hypothesis":"You earned **$420** at the Downtown Farmers Market on your most recent visit."}
+{"question_id":"603deb26","hypothesis":"You've made a Negroni at home 10 times since your friend Emma showed you how to make it."}
+{"question_id":"cc5ded98","hypothesis":"You dedicate about two hours each day to coding exercises."}
+{"question_id":"c8090214","hypothesis":"You didn’t attend the Holiday Market before buying the iPhone 13 Pro—it was 9 days after the Nov 24 purchase, on Dec 3."}
+{"question_id":"4b24c848","hypothesis":"You've bought five tops from H&M so far (as of your last update in September), and you were thinking of getting a few more."}
+{"question_id":"5831f84d","hypothesis":"You've watched **15 Crash Course videos** in the past few weeks."}
+{"question_id":"eace081b","hypothesis":"You’re planning to stay on **Oahu** for your birthday trip to Hawaii."}
+{"question_id":"affe2881","hypothesis":"You’ve seen 32 different bird species in your local park."}
+{"question_id":"cf22b7bf","hypothesis":"You’ve lost 10 pounds since you started going to the gym consistently about 3 months ago."}
+{"question_id":"e66b632c","hypothesis":"Your previous personal best for the charity 5K was **27 minutes and 45 seconds**, before you lowered it to **26:30**."}
+{"question_id":"gpt4_fe651585","hypothesis":"Rachel became a parent first—her twins were born on February 12 and were already celebrating their first birthday by March 2023, while Alex adopted a baby girl in January 2023."}
+{"question_id":"c7dc5443","hypothesis":"Your volleyball team, the Net Ninjas, currently has a 5-2 record."}
+{"question_id":"a2f3aa27","hypothesis":"You believe your Instagram follower count is close to 1,300 now (up from the 1,250 you mentioned earlier)."}
+{"question_id":"3ba21379","hypothesis":"You're currently working on a Ford F-150 pickup truck model, having switched to it after wrapping up your previous build."}
+{"question_id":"dfde3500","hypothesis":"You met with your previous language exchange tutor Juan on Wednesday evenings."}
+{"question_id":"69fee5aa","hypothesis":"You have 38 pre-1920 American coins in your collection, after adding the 1915-S Barber quarter to your original 37."}
+{"question_id":"ba61f0b9","hypothesis":"There are 6 women on Rachel’s team of 10 people."}
+{"question_id":"5c40ec5b","hypothesis":"You’ve met up with Alex from Germany twice."}
+{"question_id":"42ec0761","hypothesis":"Yes — you have a spare screwdriver that you picked up when organizing your computer desk, so you’re all set for opening your laptop."}
+{"question_id":"26bdc477","hypothesis":"You’ve taken your Canon EOS 80D camera on **five trips**."}
+{"question_id":"9bbe84a2","hypothesis":"Your previous goal was to reach level 100 in Apex Legends before the end of 2023."}
+{"question_id":"0ddfec37","hypothesis":"You added 15 autographed baseballs to your collection in the first three months."}
+{"question_id":"2133c1b5_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"6aeb4375_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"10e09553","hypothesis":"You caught **7 largemouth bass** with Alex on the earlier Lake Michigan trip on 7/10."}
+{"question_id":"c6853660","hypothesis":"You most recently **increased** your morning coffee limit to two cups."}
+{"question_id":"c4f10528","hypothesis":"The restaurant is **Miss Bee Providore** in the Cihampelas Walk area—their **Miss Bee’s Nasi Goreng** is the signature dish to try."}
+{"question_id":"e9327a54","hypothesis":"The Sugar Factory at Icon Park—it’s the sweet shop known for giant milkshakes and an enormous menu of treats."}
+{"question_id":"f685340e_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"031748ae_abs","hypothesis":"When you first started, you led a team of 4 engineers."}
+{"question_id":"4c36ccef","hypothesis":"You’re thinking of **Roscioli**, which I recommended for a romantic dinner in Rome."}
+{"question_id":"1903aded","hypothesis":"The 7th job on the list was **transcriptionist**."}
+{"question_id":"0977f2af","hypothesis":"You invested in a new Instant Pot."}
+{"question_id":"7161e7e2","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"7e00a6cb","hypothesis":"The hostel was **International Budget Hostel**, located near Amsterdam’s Red Light District."}
+{"question_id":"89527b6b","hypothesis":"The Plesiosaur in the image had a **blue** scaly body."}
+{"question_id":"f523d9fe","hypothesis":"You used **“Doc Martin”** as the example—you said it was taken down and only the last season remained available."}
+{"question_id":"6ae235be","hypothesis":"At the Lake Charles Refinery, the processes include atmospheric distillation, which separates crude oil into fractions by boiling point, and fluid catalytic cracking (FCC), which breaks heavier hydrocarbons into lighter products."}
+{"question_id":"0ddfec37_abs","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"fea54f57","hypothesis":"I said **“Evolution”** best exemplified the band’s growth and development, noting its more sophisticated, experimental instrumentation with electronic and synthetic sounds compared with their earlier work."}
+{"question_id":"cc539528","hypothesis":"You were advised to start with a back-end programming language such as **Ruby, Python, or PHP** — those were the specific languages recommended."}
+{"question_id":"89941a94","hypothesis":"Yes—in addition to your mountain and commuter bikes, you had a road bike, and by May 28, 2023 you had also recently added a new hybrid bike."}
+{"question_id":"dc439ea3","hypothesis":"I mentioned **Hoop Dance**—a traditional dance involving intricate movements with multiple hoops, often performed by skilled dancers at powwows."}
+{"question_id":"488d3006","hypothesis":"The hiking trail I recommended is the **GR-90**, a circular route through the park’s most stunning landscapes with panoramic views of the surrounding mountainside."}
+{"question_id":"71a3fd6b","hypothesis":"The Speyer tourism board’s phone number is **+49 (0) 62 32 / 14 23 - 0**."}
+{"question_id":"18dcd5a5","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"8464fc84","hypothesis":"The famous deli near the Vatican is **Roscioli**, known for its cured meats, cheeses, and traditional Roman cuisine."}
+{"question_id":"07741c45","hypothesis":"You currently keep your old sneakers under your bed, though as of May 29 you planned to move them into a shoe rack while organizing your closet."}
+{"question_id":"e8a79c70","hypothesis":"The classic French omelette recipe calls for 2–3 eggs."}
+{"question_id":"8cf51dda","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"2bf43736","hypothesis":"Chapter 4 of Book 1 of Part 2, titled “Vocal Prayer and Meditation,” discusses the prayer of beginners."}
+{"question_id":"6222b6eb","hypothesis":"6S is the algorithm implemented in the SIAC_GEE tool. SIAC_GEE uses the 6S radiative transfer model for atmospheric correction."}
+{"question_id":"e3fc4d6e","hypothesis":"Dr. Arati Prabhakar is the President’s Chief Advisor for Science and Technology, and she also serves as Director of the White House Office of Science and Technology Policy."}
+{"question_id":"352ab8bd","hypothesis":"Approximately 20% average framerate improvement when using the Hardware-Aware Modular Training (HAMT) agent."}
+{"question_id":"70b3e69b","hypothesis":"The example was Spanish-Catalan singer-songwriter Manolo García, who has publicly expressed support for unity between Catalonia and Spain."}
+{"question_id":"e982271f","hypothesis":"The last venue I recommended was **Revolution Hall**."}
+{"question_id":"8752c811","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"d596882b","hypothesis":"The vegan eatery with multiple New York City locations I recommended was **By Chloe**, a popular plant-based spot for vegan burgers, salads, pastas, and baked goods."}
+{"question_id":"7a8d0b71","hypothesis":"A $2,000 influencer marketing budget was allocated for the DHL Wellness Retreats campaign."}
+{"question_id":"28bcfaac","hypothesis":"The website I recommended was **MusicTheory.net**, which offers free music theory lessons and exercises."}
+{"question_id":"5809eb10","hypothesis":"The construction of the house began in 2014."}
+{"question_id":"4baee567","hypothesis":"The Chiefs and Jaguars played 12 games at Arrowhead Stadium in Kansas City."}
+{"question_id":"51b23612","hypothesis":"You’re thinking of the Soviet cartoon **“Nu, pogodi!”**, which I cited as an example of political propaganda that used humor to mock Western culture and portray the Soviet Union as superior."}
+{"question_id":"8b9d4367","hypothesis":"Jaipur Rugs is the company that employs over 40,000 people in the rug-manufacturing industry."}
+{"question_id":"a40e080f","hypothesis":"The two companies were **Patagonia** and **Southwest Airlines**."}
+{"question_id":"c8f1aeed","hypothesis":"Pennsylvania was the state mentioned as an example requiring fracking companies to monitor groundwater quality at nearby wells before and after drilling."}
+{"question_id":"ac031881","hypothesis":"The designation on your jumpsuit was **LIV**, which is the Roman numeral for **54**—the file number you searched for in the records room."}
+{"question_id":"c7cf7dfd","hypothesis":"The online store is **Nostalgia**, an India-based shop offering traditional Indian fabrics, threads, and embellishments."}
+{"question_id":"e48988bc","hypothesis":"The company I mentioned was Patagonia, the outdoor clothing and gear company known for its sustainability and environmentally responsible supply chain practices."}
+{"question_id":"b759caee","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"1568498a","hypothesis":"You made **28. Kg3** after **27...Bd5+**."}
+{"question_id":"65240037","hypothesis":"The recommended dilution ratio is 1:10—a few drops of tea tree oil mixed with a carrier oil such as coconut, jojoba, or almond oil."}
+{"question_id":"ceb54acb","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"16c90bf4","hypothesis":"You were advised to use a **light or medium-bodied beer**, such as a **pilsner or lager**, to avoid overpowering the lamb and spices."}
+{"question_id":"eaca4986","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"778164c6","hypothesis":"I don't have enough information in my memory to answer that."}
+{"question_id":"1de5cff2","hypothesis":"That brand is **Patagonia** — it uses wild rubber sourced from the Amazon rainforest."}

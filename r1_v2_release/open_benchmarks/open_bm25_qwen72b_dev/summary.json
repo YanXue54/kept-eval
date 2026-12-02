@@ -1,0 +1,134 @@
+{
+  "tag": "open_bm25_qwen72b_dev",
+  "finished_at": "2026-12-02T06:22:06.228Z",
+  "reader": "siliconflow:Qwen/Qwen2.5-72B-Instruct",
+  "n": 200,
+  "arms": {
+    "bm25_raw": {
+      "overall": {
+        "ok": 131,
+        "n": 200,
+        "acc": 0.655,
+        "ci95": [
+          0.5868,
+          0.7174
+        ]
+      },
+      "lme": {
+        "ok": 68,
+        "n": 100,
+        "acc": 0.68,
+        "ci95": [
+          0.5834,
+          0.7633
+        ]
+      },
+      "locomo": {
+        "ok": 63,
+        "n": 100,
+        "acc": 0.63,
+        "ci95": [
+          0.5322,
+          0.7182
+        ]
+      }
+    },
+    "bm25_arvb": {
+      "overall": {
+        "ok": 130,
+        "n": 200,
+        "acc": 0.65,
+        "ci95": [
+          0.5816,
+          0.7127
+        ]
+      },
+      "lme": {
+        "ok": 66,
+        "n": 100,
+        "acc": 0.66,
+        "ci95": [
+          0.5628,
+          0.7454
+        ]
+      },
+      "locomo": {
+        "ok": 64,
+        "n": 100,
+        "acc": 0.64,
+        "ci95": [
+          0.5424,
+          0.7273
+        ]
+      }
+    },
+    "bm25_arvb_pres": {
+      "overall": {
+        "ok": 134,
+        "n": 200,
+        "acc": 0.67,
+        "ci95": [
+          0.6022,
+          0.7314
+        ]
+      },
+      "lme": {
+        "ok": 67,
+        "n": 100,
+        "acc": 0.67,
+        "ci95": [
+          0.5731,
+          0.7544
+        ]
+      },
+      "locomo": {
+        "ok": 67,
+        "n": 100,
+        "acc": 0.67,
+        "ci95": [
+          0.5731,
+          0.7544
+        ]
+      }
+    }
+  },
+  "mcnemar": {
+    "overall_raw_vs_arvb": {
+      "b_rescued": 8,
+      "c_regressed": 9,
+      "net": -1,
+      "both_ok": 122,
+      "both_fail": 61,
+      "chi2_cc": 0,
+      "p_approx": 1
+    },
+    "overall_raw_vs_arvb_pres": {
+      "b_rescued": 10,
+      "c_regressed": 7,
+      "net": 3,
+      "both_ok": 124,
+      "both_fail": 59,
+      "chi2_cc": 0.2353,
+      "p_approx": 0.627626
+    },
+    "lme_raw_vs_arvb_pres": {
+      "b_rescued": 5,
+      "c_regressed": 6,
+      "net": -1,
+      "both_ok": 62,
+      "both_fail": 27,
+      "chi2_cc": 0,
+      "p_approx": 1
+    },
+    "locomo_raw_vs_arvb_pres": {
+      "b_rescued": 5,
+      "c_regressed": 1,
+      "net": 4,
+      "both_ok": 62,
+      "both_fail": 32,
+      "chi2_cc": 1.5,
+      "p_approx": 0.220671
+    }
+  },
+  "usage_ledger": null
+}

@@ -1,0 +1,119 @@
+{
+  "tag": "dev_v2c_locomo",
+  "run_id": 1,
+  "finished_at": "2026-12-02T04:10:33.900Z",
+  "engine_bundle_sha256": "42cd72f7414846b4fcaf5128d8d62dbbeb626da58da387826c491a67de31d8f4",
+  "config": {
+    "split": "dev",
+    "dataset": "locomo",
+    "tier": "r1plus",
+    "store_dir": "eval/results_r1/stores_lossless_postfix",
+    "store_provenance": "postfix_lossless",
+    "presentation_enabled": true,
+    "presentation_modules": {
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "p4": true,
+      "p5": true
+    },
+    "spine_enabled": true,
+    "neighborhood_enabled": false,
+    "pruner_enabled": false,
+    "reader_model": "deepseek-flash",
+    "reader_effort": "max",
+    "max_tokens": 6000,
+    "steps": 3
+  },
+  "longmemeval_s": null,
+  "locomo": {
+    "n": 100,
+    "overall_ok": 86,
+    "overall_acc": 0.86,
+    "overall_wilson_ci95": [
+      0.7786,
+      0.9147
+    ],
+    "answerable_ok": 65,
+    "answerable_n": 77,
+    "answerable_acc": 0.8442,
+    "answerable_wilson_ci95": [
+      0.7471,
+      0.9085
+    ],
+    "unanswerable_ok": 21,
+    "unanswerable_n": 23,
+    "unanswerable_acc": 0.913,
+    "unanswerable_wilson_ci95": [
+      0.732,
+      0.9758
+    ],
+    "avg_f1_answerable": 0.2651,
+    "by_category": {
+      "1_multi-hop": {
+        "acc": 0.6429,
+        "ok": 9,
+        "n": 14
+      },
+      "2_temporal": {
+        "acc": 0.8125,
+        "ok": 13,
+        "n": 16
+      },
+      "3_open-domain": {
+        "acc": 0.8,
+        "ok": 4,
+        "n": 5
+      },
+      "4_single-hop": {
+        "acc": 0.9286,
+        "ok": 39,
+        "n": 42
+      },
+      "5_adversarial": {
+        "acc": 0.913,
+        "ok": 21,
+        "n": 23
+      }
+    }
+  },
+  "d_test_clean_subsets": null,
+  "delta_vs_kept40_same_ids": {
+    "rescued": 5,
+    "regressed": 5,
+    "net_gain": 0,
+    "both_ok": 81,
+    "both_fail": 9
+  },
+  "channels": null,
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 372,
+      "cached_input": 885632,
+      "uncached_input": 528703,
+      "output": 34385,
+      "rmb": 0.684,
+      "usd": 0.0943,
+      "usd_per_question": 0.000943
+    },
+    "by_stage": {
+      "controller": {
+        "calls": 272,
+        "cached_input": 658688,
+        "uncached_input": 165031,
+        "output": 12725,
+        "rmb": 0.2291,
+        "usd": 0.0316
+      },
+      "answering_deep": {
+        "calls": 100,
+        "cached_input": 226944,
+        "uncached_input": 363672,
+        "output": 21660,
+        "rmb": 0.4549,
+        "usd": 0.0627
+      }
+    }
+  }
+}

@@ -1,0 +1,674 @@
+% Portable Overleaf / arXiv submission source (compiles cleanly with pdflatex + bibtex).
+% When importing into Wiley SPE (WileyNJD-v2) or Springer EMSE (sn-jnl) house classes,
+% drop geometry, newtxtext/newtxmath, and conflicting natbib options and use the publisher bibliography style.
+\pdfoutput=1
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+\newcounter{algorithm}
+\renewcommand{\thealgorithm}{\arabic{algorithm}}
+
+\title{Role-Aware Post-Retrieval Budgeting for Asymmetric Dialogue Logs}
+\author{Guangjin Zhang \\ Independent Researcher, China \\ \texttt{yxue96753@gmail.com} \\ \small Replication Package: \url{https://github.com/YanXue54/kept-eval}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Long-horizon conversational QA frequently fails even after upstream search retrieves the right session: when assistant replies run $6.6\times\text{--}8.4\times$ longer than user turns, raw packing under a $3{,}600$-token dense BAAI/bge-m3 cap fits only $2.07$ sessions and drops $28.3\%$ of retrieved gold turns before decoding begins. We formalize Adaptive Role-Asymmetric Verbosity Budgeting (ARVB), a dependency-free local CPU transform under a hard-budget contract ($p_{50} = 2.53\text{ ms}$, $p_{95} = 4.50\text{ ms}$, no GPU or LLM calls; $0.50\%$ real-BPE overflow), alongside an exploratory formatting module (\texttt{presentation.js}), and pair it with an auditable serverless desktop case study (Kept: $2.1\text{--}4.2\text{ MB}$ on disk, $7.7\text{--}10.6\text{ ms}$ CPU retrieval at $14{,}400$ turns, $60+$ bugs audited with $39$ offline tests). On retrospective splits ($D_{\text{dev}} = 200$, $D_{\text{test}} = 2{,}286$), standalone ARVB lifts LongMemEval\_S accuracy on Okapi BM25 ($77.00\%$ to $81.50\%$, $p = 0.0027$) and dense BAAI/bge-m3 ($62.75\%$ to $83.25\%$, $p < 10^{-14}$). A four-arm factor split isolates role-priority boost ($\alpha = 1.15$) as the primary causal lever ($83.25\%$, $+7.00$ points over $3$-run symmetric windowing at $76.17\% \pm 1.13\%$, exact $p = 0.000041$). Standalone ARVB replicates on Zhipu GLM-4.5-Air ($58.00\%$ to $75.00\%$, $p < 10^{-10}$; formatting $+0.75$ points, $p = 0.807$). Prospective unseen validation on PersonaMem-v2 (exact 4-way MCQ) and real Claude Code logs (CodeMemo) exposes BM25 recall ceilings ($+17.0$ points snippet survival vs.\ $+2.00$ points MCQ, $p = 0.608$) and reverse coding-agent skew ($\rho = 0.34\times\text{--}0.45\times$, where corpus gating ensures $153/153$ safe bypass). Same-version desktop ablations find no verified lift for P1--P5 (exact $p \ge 0.250$, input tokens $\pm 1.5\%$), while tight single-pass recall ($\le 900$ tokens, $11\times$ fewer input tokens) beats multi-step search on adversarial abstention ($91.73\%$ vs.\ $87.94\%$, $8/10$ LoCoMo clusters, exact permutation $p = 0.0078$).
+\end{abstract}
+\noindent\textbf{Keywords:} conversational memory, retrieval-augmented generation, post-retrieval conditioning, context budgeting, empirical software engineering, long-horizon dialogue\\[6pt]
+
+\section{Introduction}\label{sec:1}
+Correct session retrieval does not guarantee correct answers in long-horizon conversational QA. Across multi-session assistant logs, user turns remain concise (\textasciitilde{}210 characters on LongMemEval\_S), whereas AI replies routinely span multiple paragraphs ($1{,}563\text{--}1{,}785$ characters, a $6.6\times\text{--}8.4\times$ ratio). Between candidate search and LLM decoding sits a post-retrieval conditioning interface that determines which turns survive fixed token caps, how verbose replies are condensed, and how prompt slack is partitioned. While most conversational memory research focuses on external knowledge graphs, agentic paging, or GPU neural prompt compressors \citep{packer2023,rasmussen2025,chhikara2025,xu2024,pan2024,zhang2026mandol}, point-of-use audits reveal a complementary failure closer to decoding: relevant sessions enter the pipeline yet still yield wrong answers \citep{liu2024,li2026b,xu2026}.
+
+This interface bottleneck is directly measurable on LongMemEval\_S $D_{\text{test}}$ ($n = 400$). Under a $3{,}600$-token budget, raw packing of top-$10$ dense BAAI/bge-m3 sessions fits only $2.07$ distinct sessions on average, silently evicting $28.3\%$ of retrieved gold answer turns (197/697) before decoding starts. Simple remedies fail along distinct axes: equal per-session round-robin quotas drop gold-turn survival to $57.4\%$; uniform prefix clipping cuts assistant-recall accuracy by more than $33$ points on both tested reasoning families; and role-agnostic sentence selection stalls on multi-session synthesis as long assistant sentences consume the lexical budget. Replacing raw packing on those exact top-$10$ dense sessions with a dependency-free $2.53\text{ ms}$ CPU transform (ARVB) raises DeepSeek-Flash accuracy by $+20.50$ points ($62.75\%$ to $83.25\%$) and zai-org/GLM-4.5-Air accuracy by $+17.00$ points ($58.00\%$ to $75.00\%$) without touching the index or calling auxiliary models.
+
+We frame this study around one unified systems question across two architectural regimes: \textbf{how deterministic budget contracts and source-evidence preservation govern accuracy when moving from raw-turn open retrievers (Regime 1) to structured pre-extracted local memory engines (Regime 2).} To keep generalizable algorithms separate from proprietary storage, we enforce a strict two-layer release boundary. \textbf{Layer A (source-available, CC BY-NC 4.0 non-commercial research license)} ships the formal ARVB algorithm under a hard-budget contract, exploratory \texttt{presentation.js} scaffolds, and standalone open-retriever harnesses (Okapi BM25 and dense BAAI/bge-m3) with no external database, GPU, or proprietary imports. \textbf{Layer B (closed-core industrial case)} audits Kept, a single-process serverless desktop memory engine ($2.1\text{--}4.2\text{ MB}$ on disk and $7.7\text{--}10.6\text{ ms}$ mean CPU retrieval at $14{,}400$ turns with no external vector or graph daemon), contrasting tight single-pass recall (Kept R1, $\le 900$ tokens) against bounded multi-step search (Kept R1+, $\le 6{,}000$ tokens, $\le 3$ steps) under one frozen binary hash (v2.0). Because early prototyping touched legacy LongMemEval\_S and LoCoMo errors before split creation, we label those two benchmarks as \textbf{retrospective evaluations} and add \textbf{prospective unseen validation} executed strictly after locking ARVB on PersonaMem-v2 (exact 4-way MCQ) and real CodeMemo Claude Code engineering transcripts. Three research questions guide the evaluation:
+
+\begin{itemize}
+\item \textbf{RQ1 (Open Transfer, Causal Factors, and Prospective Boundaries):} On unchanged open-retriever pools, how much accuracy does ARVB recover relative to raw packing, equal per-session quotas, uniform clipping, symmetric focused windowing, and sentence-BM25? Which sub-mechanism drives the gain, how does standalone ARVB transfer across model families, and what boundaries emerge on unseen prospective dialogue and software-engineering logs?
+\item \textbf{RQ2 (Ingest Completeness, Same-Version Ablations, and Regime Interaction):} How much noise do write-path batching and glue-layer software defects introduce across $510$ benchmark stores? Under frozen v2.0 ablations on rebuilt session-complete stores, what are the bounded effects of ARVB and individual formatting rules (P1--P5) once structured fact stores exist?
+\item \textbf{RQ3 (Industrial Dual-Tier Trade-Offs and Cluster-Level Reliability):} In a serverless local desktop engine running unified v2.0 code, what accuracy, conversation-clustered adversarial abstention, token volume, and dual-tariff cost trade-offs separate tight single-pass recall (Kept R1) from multi-step search (Kept R1+)?
+\end{itemize}
+
+We make four empirical and software engineering contributions:
+
+\begin{enumerate}
+\item \textbf{Formalized hard-budget ARVB algorithm and tokenizer/latency metrology:} We specify Adaptive Role-Asymmetric Verbosity Budgeting with corpus-adaptive gating ($\rho \ge 2.0$, $\mu_{\text{asst}} \ge 550$), sign-safe role weighting, query-focused windowing, and an explicit header-and-item-0 hard-budget contract. Standalone ARVB runs in $2.53\text{ ms}$ median local CPU time ($p_{95} = 4.50\text{ ms}$; $4.53\text{ ms}$ with formatting), achieves zero estimated overflows, and shows a $0.50\%$ symbol-heavy tail under real cl100k\_base / o200k\_base BPE tokenizers.
+\item \textbf{Factor-level causal isolation and cross-family replication:} Across controlled arms on cached dense pools ($n = 400$) and Okapi BM25, a four-arm factor split isolates role-priority re-ranking ($\alpha = 1.15$) as the primary causal driver ($+7.00$ points alone over $3$-run Sym. Q-Window at $76.17\% \pm 1.13\%$, exact $p = 0.000041$), while user non-truncation and \texttt{IsAsstRecall} protect preference and assistant-recall subsets. Standalone ARVB replicates on GLM-4.5-Air ($58.00\%$ to $75.00\%$, $p < 10^{-10}$, formatting non-significant at $p = 0.807$), whereas non-reasoning Qwen2.5-72B shows no gain on BM25 $D_{\text{dev}}$ ($p = 1.00$).
+\item \textbf{Prospective unseen external validation including real software-engineering logs:} Executing locked ARVB without tuning on PersonaMem-v2 ($200$ independent personas, exact 4-way MCQ) and CodeMemo ($66$ Claude Code sessions, $153$ SE questions) reveals two actionable boundaries: upstream BM25 lexical recall ceilings and forget-constraints bound downstream gain on implicit personas ($+17.0$ points snippet retention vs.\ $+2.00$ points MCQ, $p = 0.608$), while verbose tool\_result user payloads in coding-agent logs invert skew ($\rho = 0.34\times\text{--}0.45\times$), making corpus-adaptive gating essential (153/153 safe bypass vs.\ $-1.89$ to $-4.00$ point regressions when forced).
+\item \textbf{Full write-path/engine defect audit and reconciled industrial case study:} Across $510$ histories and $16$ engine modules, we document $60+$ concrete glue-layer defects locked by $39/39$ offline regression checks ($< 0.4\text{ s}$), verify same-SHA negative results for P1--P5 (exact $p \ge 0.250$, input tokens within $\pm 1.5\%$), reconcile off-peak and peak monthly desktop costs to the penny (\$1.02--\$3.45/mo), and show via $k = 10$ LoCoMo conversation-cluster inference that tight Kept R1 beats multi-step Kept R1+ on adversarial abstention in $8/10$ conversations (exact permutation $p = 0.0078$) at $11\times$ fewer input tokens.
+\end{enumerate}
+
+\section{Related Work}\label{sec:2}
+\subsection{Long-Horizon Conversational Memory Architectures}\label{sec:2.1}
+Memory systems for chat agents manage history through virtual paging, temporal graphs, or hierarchical summaries. MemGPT adapts operating-system paging to swap records between bounded context and external stores \citep{packer2023}. Zep builds bi-temporal knowledge graphs that track validity windows across sessions \citep{rasmussen2025}. Mem0 writes and updates atomic facts at ingest time for scalable recall \citep{chhikara2025}. A-MEM links notes dynamically in a Zettelkasten graph \citep{xu2025}. Newer multi-stage designs add explicit reflection or iterative loops. Hindsight splits recall into retain, recall, and reflect steps \citep{latimer2025}, while MemR$^3$ tracks evidence gaps across bounded search steps \citep{du2025}. Mandol clusters episodic records agglomeratively \citep{zhang2026mandol}, and ByteRover curates hierarchical trees using auxiliary LLMs \citep{nguyen2026}. Recent empirical studies argue that retrieval quality dominates complex storage graphs \citep{adler2026} and map when minimal memory suffices versus when multi-hop tracking is needed \citep{liu2026}.
+
+These designs target how systems write, index, or route candidate memories. They leave open a narrower engineering question: given a fixed candidate pool from any retriever, how should deterministic budgeting pack turns when one speaker writes seven times more text than the other?
+
+\subsection{Post-Retrieval Conditioning and Prompt Compression}\label{sec:2.2}
+Position-bias studies show that long-context models under-use facts placed mid-prompt \citep{liu2024}. Neural prompt compressors reduce context length with auxiliary models before decoding. RECOMP trains extractive and abstractive compressors to filter retrieved passages \citep{xu2024}. LLMLingua scores token perplexity with a small LM to prune low-value spans \citep{jiang2023}. LLMLingua-2 distills token classifiers for faster task-agnostic pruning \citep{pan2024}.
+
+Point-of-use studies show why high retrieval recall still leaves large error gaps. Recent work separates topical relevance from answer sufficiency \citep{li2026a,li2026b}. It also catalogs \emph{Delivered, Not Used} errors where correct evidence appears inside the prompt yet fails to drive the answer \citep{xu2026}. Neural compressors target generic documents and rely on GPU or small-LM forward passes. Our work examines sub-10 ms deterministic CPU budgeting built for asymmetric dialogue logs, benchmarked directly against uniform clipping, symmetric focused windowing, and sentence-BM25 selection.
+
+\subsection{Benchmark Rigor and Judge Calibration}\label{sec:2.3}
+Public long-term dialogue benchmarks span wide regimes of speaker balance and task structure. LongMemEval\_S tests six user-assistant skills across roughly $48$ sessions per history, where assistant replies run $6.6\times\text{--}8.4\times$ longer than user turns \citep{wu2025}. LoCoMo evaluates five question types (including adversarial unanswerable queries) over ten simulated two-speaker conversations generated by LLM agents and verified and edited by human annotators, where both speakers average \textasciitilde{}105--110 characters per turn ($0.80\times\text{--}1.14\times$ ratio) \citep{maharana2024}. Newer benchmarks extend evaluation to implicit persona tracking across 32k--128k user-assistant histories (PersonaMem-v2, median $\rho = 4.97\times$) \citep{jiang2025personamem} and multi-session coding-assistant transcripts (CodeMemo, where verbose tool\_result outputs invert length skew to $0.34\times\text{--}0.45\times$) \citep{codememo2026}.
+
+Recent audit papers uncover hidden confounds in memory benchmarks. Memory Tax evaluates memory processing against both raw retrieval gains and information loss \citep{he2026a}. MemDelta traces cross-paper score shifts to split, prompt, and subset mismatches \citep{wang2026memdelta}. Judge-reliability studies warn that agreement between LLM judges does not prove human validity \citep{kumar2026} and recommend human anchors paired with bias-calibrated judges \citep{wiese2026}. We combine retrospective disjoint-split audits, cluster-level inference, dual-judge calibration, exact-match prospective testing, and token-first accounting.
+
+\subsection{Empirical Software Engineering for RAG Systems}\label{sec:2.4}
+Empirical software engineering treats RAG pipelines and LLM agents as multi-component software systems whose failures reside in glue interfaces as often as in neural weights. Component-wise studies show strong coupling across RAG stages on software tasks and call for isolated ablations \citep{ke2026}. Recent journal studies apply RAG to automotive requirements traceability (\emph{EMSE}) \citep{niu2027}, pair RAG with graph models for open-source task matching (\emph{SPE}) \citep{he2026b}, and use LLM agents to identify performance-sensitive software configurations (\emph{EMSE}) \citep{wang2026emse}. Our empirical reporting structure and validity taxonomy draw on established software engineering guidelines \citep{kitchenham2002,runeson2009,wohlin2012,ralph2021}. Table~\ref{tab:1} compares our post-retrieval budgeting layer against memory architectures and neural prompt compressors.
+
+\begin{table}[t]
+\centering
+\caption{Architectural positioning of conversational memory systems, prompt compressors, and this study}
+\label{tab:1}
+\scriptsize
+\begin{tabular}{p{0.178\linewidth} p{0.156\linewidth} p{0.186\linewidth} p{0.094\linewidth} p{0.106\linewidth} p{0.160\linewidth}}\toprule
+System / Method & Target Pipeline Stage & Runtime Mechanism \& Extra Overhead & Role-Skew Aware & Retriever Agnostic & Primary Benchmark Corpus \\ \midrule
+MemGPT \citep{packer2023} & Context paging & Agent tool calls (extra LLM turns) & No & No & Multi-session chat \& doc QA \\
+Zep \citep{rasmussen2025} & Write \& temporal graph & Ingest LLM + graph updates & No & No & LongMemEval, DMR \\
+Mem0 \citep{chhikara2025} & Write \& fact consolidation & Fact-writing LLM + vector/graph DB & No & No & LoCoMo \\
+A-MEM \citep{xu2025} & Write \& dynamic linking & Note-linking LLM calls & No & No & LoCoMo \\
+Hindsight \citep{latimer2025} & Write, recall \& reflect & Multi-phase LLM synthesis & No & No & LongMemEval, LoCoMo \\
+MemR$^3$ \citep{du2025} & Iterative retrieval routing & Bounded controller LLM loops & No & Partial & LoCoMo \\
+RECOMP \citep{xu2024} & Post-retrieval compression & Trained LM compressor (GPU) & No & Yes & Open-domain QA \\
+LLMLingua / -2 \citep{jiang2023,pan2024} & Post-retrieval compression & Small-LM / token classifier & No & Yes & LongBench, GSM8K, QA \\
+\textbf{ARVB (Layer A, this work)} & \textbf{Post-retrieval budgeting} & \textbf{No-dep CPU rules ($2.53\text{ ms}$, 0 LLM, no DB/GPU)} & \textbf{Yes (adaptive)} & \textbf{Yes} & \textbf{LongMemEval\_S, LoCoMo, PersonaMem-v2, CodeMemo} \\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Problem Formulation and Empirical Motivation}\label{sec:3}
+\subsection{System Boundary and Interface Failure Modes}\label{sec:3.1}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures_v2/F1_architecture_boundary.pdf}
+\caption{Generalizable post-retrieval conditioning interface ($E \rightarrow E'$) and Layer A / Layer B open-science boundary. Layer A (ARVB and exploratory \texttt{presentation.js}) operates on unchanged open-retriever outputs in $2.53\text{ ms}$ median local CPU time ($4.53\text{ ms}$ with formatting); Layer B evaluates the closed-source desktop engine Kept as an auditable industrial case.}
+\label{fig:f1}
+\end{figure}
+
+A conversational memory pipeline maps raw dialogue history $H$ and query $q$ to an answer through three stages. First, a \textbf{write interface} turns sessions into stored memory records. Second, a \textbf{retrieval interface} fetches a candidate set $E$. Third, a \textbf{post-retrieval conditioning interface} $f: (E, q, S_{\text{role}}, B) \mapsto E'$ packs candidates into a prompt $E'$ bounded by $B$ tokens. Figure~\ref{fig:f1} maps this data flow and separates source-available Layer A from the closed-source industrial engine studied in Layer B.
+
+Auditing 510 benchmark histories (500 LongMemEval\_S and 10 LoCoMo) exposed three concrete interface defects that hurt accuracy even when retrieval finds the right session:
+
+\begin{enumerate}
+\item \textbf{Write-stage clipping and greeting clones.} Batching several sessions into one write call with a fixed output limit silently drops later sessions. Binding extracted facts to fixed head slices (\texttt{slice(0, 4)}) mislabels facts with opening greeting IDs.
+\item \textbf{Read-stage role-quota starvation.} In asymmetric user-assistant logs, naive top-$K$ packing spends 85.1\% of verbatim tokens on verbose assistant prose, pushing short user facts and dates out of budget $B$.
+\item \textbf{Assembly-stage clipping.} Fixed character caps on timeline spines or session cards cut multi-hop date anchors whenever prompt slack narrows.
+\end{enumerate}
+
+\subsection{Write-Path Audit and Engineering Failure Taxonomy}\label{sec:3.2}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures_v2/F2_writepath_audit_510.pdf}
+\caption{Full 510-store write-path structural audit across four independently scaled metrics (Legacy multi-session batching vs.\ transitional 110-store build vs.\ session-complete rebuilt stores). Session-complete ingestion recovers $2.60\times$ sessions, $3.00\times$ facts, and cuts greeting-clone provenance defects by $99.7\%$, coinciding with an observed $+10.00$-point gap on $D_{\text{dev}}$ (exact $p = 0.0525$).}
+\label{fig:f2}
+\end{figure}
+
+To quantify how ingest defects confound downstream scores, we audited all $510$ benchmark histories across three ingest builds in our desktop engine: legacy multi-session batching (Kept 4.0), a transitional $110$-store build recorded before schema repairs finished, and rebuilt session-complete single-session stores ($510$ stores). Table~\ref{tab:2} and Figure~\ref{fig:f2} summarize the write-path measurements.
+
+\begin{table}[t]
+\centering
+\caption{Full 510-store write-path structural audit and same-engine downstream comparison (Kept R1, LME D\_dev $n = 100$)}
+\label{tab:2}
+\scriptsize
+\begin{tabular}{p{0.222\linewidth} p{0.144\linewidth} p{0.144\linewidth} p{0.189\linewidth} p{0.201\linewidth}}\toprule
+Metric & Legacy Batch ($n = 510$) & Transitional ($n = 110$) & Session-Complete Rebuilt ($n = 510$) & Legacy-to-Rebuilt Shift \\ \midrule
+Mean sessions stored / history & 18.22 (61.5\% lost) & 21.98 (53.6\% lost) & \textbf{47.33} (24,139 total) & \textbf{$2.60\times$} (100\% sessions kept) \\
+Mean bi-temporal facts / history & 100.27 & 130.01 & \textbf{300.57} (153,291 total) & \textbf{$3.00\times$} \\
+Mean unique \texttt{source\_ids} / history & 72.69 & 81.25 & \textbf{403.48} & \textbf{$5.55\times$} \\
+Mean spine entries / history & 0.00 & 21.98 & \textbf{47.33} & Full session timeline retained \\
+Greeting-clone provenance defect rate & 29.47\% (15,069 facts) & 23.84\% (3,410 facts) & \textbf{0.08\%} (119 residual defects) & \textbf{-99.7\%} \\
+Same-engine Kept R1 ($D_{\text{dev}}$ $n = 100$) & 72.00\% (72/100) & -- & \textbf{82.00\%} (82/100) & \textbf{+10.00 pt} (16/6, exact $p = 0.0525$) \\
+\bottomrule\end{tabular}
+\end{table}
+
+Across all $510$ histories ($500$ LongMemEval\_S histories with $23{,}867$ sessions plus $10$ LoCoMo histories with $272$ sessions, giving $24{,}139 / 510 = 47.33$ sessions per store), legacy batching dropped $61.5\%$ of sessions and bound $29.47\%$ of extracted facts to repeated opening greetings. Session-complete ingestion retained $100\%$ of sessions and cut provenance defects to $0.08\%$ ($119$ residual facts), so we refer to these rebuilt stores as session-complete rather than semantically error-free. Holding Kept R1 (v2.0, $\le 900$ tokens) fixed on LongMemEval\_S $D_{\text{dev}}$ ($n = 100$), switching from legacy to rebuilt stores coincided with a $+10.00$-point increase ($72.00\%$ to $82.00\%$; $16$ up, $6$ down; continuity-corrected $\chi^2_{\text{cc}} = 3.68$, $p = 0.055$; exact binomial $p = 0.0525$). Because this rebuild changed session retention, provenance binding, and timeline spines together and lies just above $\alpha = 0.05$, we treat it as an observed $+10$-point ingest confound rather than causal proof of one isolated bug. Comparing a new downstream layer on rebuilt stores against a legacy baseline on unpatched stores therefore mixes ingest repair with read-side logic.
+
+Beyond ingest batching, a full static and runtime audit across all $16$ source modules of our local desktop engine uncovered over $60$ concrete software defects spanning tokenization, binary vector storage, temporal parsing, context assembly, and desktop runtime safety. Table~\ref{tab:3} summarizes these four defect classes and the $39$ deterministic offline regression tests (11 unit + 28 full-engine checks, running in $< 0.4\text{ s}$ with zero API calls) written to lock every fix before freezing v2.0.
+
+\begin{table}[t]
+\centering
+\caption{Engineering failure taxonomy across 16 desktop memory engine modules and deterministic regression coverage (39/39 passing, $< 0.4\text{ s}$)}
+\label{tab:3}
+\scriptsize
+\begin{tabular}{p{0.312\linewidth} p{0.510\linewidth} p{0.097\linewidth}}\toprule
+Subsystem Group (Modules) & Representative Production \& Interface Defects Fixed & Regression Checks \\ \midrule
+\textbf{1. Lexical, Storage \& Vector Core} (tokenize, vault, vector, memory) & Month "May" stripped as stopword; irregular 3-letter verbs skipped; leap-day/month-end calendar rollover overflow; Windows file-lock wiping in-memory vault index; unaligned binary vector offsets throwing RangeError; unscaled reranker tail scores overtaking rank-1; negative IDF from slice DF; UTF-8 multi-byte corruption across 64 KB tail() chunks. & 9 / 9 PASS \\
+\textbf{2. Presentation \& Structured Ingest} (presentation, quad\_memory) & Missing standalone tokenizer fallback; greedy entity parser swallowing "Did Caroline"; cross-day recurring events collapsed by similarity deduplication; past-tense fact queries misrouted to advice mode; fixed \texttt{slice(0, 4)} greeting-clone provenance binding; future month-day dates rolled backward one year; truncated JSON silently discarding session extracts. & 10 / 10 PASS \\
+\textbf{3. Multi-Step Controller \& Eval Stack} (ultra, run\_kept\_r1\_eval, export) & Agreement gate misclassifying different dates (May 5 vs.\ May 12), counts (3 vs.\ 4), and polarities (Yes vs.\ No) as equivalent; wasted cloud embeddings on empty vector stores; multi-session reader starving sessions 2+; HTTP 402 infinite retry loops; missing leak guard on public exports. & 14 / 14 PASS \\
+\textbf{4. Desktop Runtime, Cost \& Security} (server, pipeline, personapack, roleplay, portable, state, llm) & Uncached extra LLM calls on no-change turns; short choice replies ("1", "ok") injecting 450+ uncached tokens; mode switch resetting global since timestamp and wiping history; cross-mode state bleed; backup path-traversal \& manifest-tamper bypass; streaming retry duplicating partial UI text. & 6 / 6 PASS \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Role-Length Asymmetry and Budget Starvation}\label{sec:3.3}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures_v2/F3_role_asymmetry_arvb.pdf}
+\caption{Corpus turn-length skew ($\rho = \mu_{\text{asst}} / \mu_{\text{user}}$) across five public benchmarks spanning forward assistant skew to reverse coding-agent skew (Panel A) and measured gold answer-turn survival (micro ID vs.\ unclipped) inside a $3{,}600$-token dense BAAI/bge-m3 budget on LongMemEval\_S $D_{\text{test}}$ ($n = 400$, Panel B). Corpus-adaptive gating ($\rho_0 = 2.0$) activates on LongMemEval\_S and PersonaMem-v2 while safely bypassing LoCoMo, PersonaMem-v1, and reverse-skew CodeMemo SE logs.}
+\label{fig:f3}
+\end{figure}
+
+Even after session-complete write-path repair, conversational corpora span extreme speaker length skew (Figure~\ref{fig:f3}). Across all $500$ LongMemEval\_S histories, assistant replies average $1{,}563\text{--}1{,}785$ characters while user turns average \textasciitilde{}210 characters, yielding per-history ratios $\rho \in [3.10, 9.88]$ (median $7.02$). Across $200$ unseen PersonaMem-v2 32k histories \citep{jiang2025personamem}, assistant replies average $1{,}123$ characters against $225$ for users ($\rho \in [3.17, 8.86]$, median $4.97$). Simulated two-speaker LoCoMo histories stay balanced ($\rho \in [0.80, 1.14]$, median $0.97$), while PersonaMem-v1 32k sits in an intermediate band ($\rho \in [1.46, 1.86]$, median $1.55$). Real coding-assistant logs in CodeMemo \citep{codememo2026} expose a fifth regime: in two large repositories (14,367 and 52,373 turns), verbose tool\_result file and grep outputs logged under the user role invert skew to $\rho = 0.34\text{--}0.45$.
+
+Under a $3{,}600$-token dense budget on LongMemEval\_S $D_{\text{test}}$ ($n = 400$), raw packing of top-10 BAAI/bge-m3 sessions fits only $16.4$ turns from $2.07$ distinct sessions on average. Before decoding begins, $28.26\%$ of retrieved gold answer turns (197/697 retrieved gold turns across $375$ answerable queries with top-10 hits) fall outside the prompt window (Section~\ref{sec:4.3}). Role-blind packing therefore starves brief user facts whenever verbose assistant turns dominate character length.
+
+\section{Methodology}\label{sec:4}
+\subsection{Adaptive Role-Asymmetric Verbosity Budgeting (ARVB)}\label{sec:4.1}
+Let an upstream retriever (lexical, dense, or hybrid) return an ordered list of $N$ candidate turns for query $q$.
+
+\[
+E = \{(u_i, r_i, s_i, t_i)\}_{i=1}^{N}
+\]
+
+Here $u_i$ is turn text, $r_i \in \{\text{user}, \text{assistant}\}$ is speaker role, $s_i \in \mathbb{R}$ is the upstream score, and $t_i$ is the session date. Budget $B$ sets the target token cap. We estimate token counts with a bilingual character formula $\tau(x) = \lceil 0.72 \cdot c_{\text{CJK}}(x) + (|x| - c_{\text{CJK}}(x)) / 3.8 \rceil$, avoiding external tokenizer dependencies across Latin and CJK text.
+
+\textbf{Corpus-Adaptive Gating.} From the active history (via precomputed counters updated at ingest, or one linear scan when indexing a raw session pool), ARVB gathers speaker statistics $S_{\text{role}} = (n_{\text{user}}, n_{\text{asst}}, \mu_{\text{user}}, \mu_{\text{asst}}, \rho)$. Here $n_r$ and $\mu_r$ are turn count and mean character length for role $r$, and $\rho = \mu_{\text{asst}} / \max(\mu_{\text{user}}, 1)$. ARVB activates through a binary gate with no dataset-ID branching.
+
+\begin{equation}\label{eq:gate}
+\mathbb{I}_{\text{ARVB}}(q, S_{\text{role}}) = \mathbb{I}\!\left[n_{\text{asst}} \ge 8 \;\land\; n_{\text{user}} \ge 8 \;\land\; \mu_{\text{asst}} \ge 550 \;\land\; \rho \ge \rho_0 \;\land\; \neg \text{IsAsstRecall}(q)\right]
+\end{equation}
+
+The default skew threshold is $\rho_0 = 2.0$. Guard $\text{IsAsstRecall}(q)$ matches queries requesting prior assistant advice, recipes, lists, or explanations (full regex in Appendix Table~\ref{tab:a5}). When triggered, it bypasses role-asymmetric compression so assistant replies remain intact. When $\mathbb{I}_{\text{ARVB}} = 0$ (balanced chats with $\rho < 2.0$, reverse-skew coding logs with $\rho < 1.0$, or short-reply histories with $\mu_{\text{asst}} < 550$), no role-asymmetric re-ranking or assistant windowing activates; turns follow upstream retrieval order under the baseline $1{,}500$-character safety cap and budget packer, yielding prompt packets byte-identical to raw packing on balanced and reverse-skew corpora.
+
+\textbf{Role-Asymmetric Priority Re-Ranking.} When $\mathbb{I}_{\text{ARVB}} = 1$, ARVB ranks brief user turns ahead of verbose assistant replies while keeping upstream score order inside each role. Let $Q_{\text{core}}(q)$ be the non-stopword query terms. For unbounded BM25 scores, ARVB adds a user-role offset $\delta$ (default $\delta = 2.5$).
+
+\begin{equation}\label{eq:bm25}
+s'_i = s_i + \delta \cdot \mathbb{I}[r_i = \text{user}]
+\end{equation}
+
+For session-level dense retrieval, each turn inherits its parent session cosine similarity $s_i \in [-1, 1]$ (turn-level re-embedding is never performed). To ensure user turns are never penalized even if an embedding model yields negative cosine values, ARVB applies a sign-safe non-negative boost $\alpha$ (default $\alpha = 1.15$, reducing to $s_i \cdot \alpha$ when $s_i \ge 0$, which held across all $4{,}000$ evaluated top-10 BAAI/bge-m3 sessions where $\min s_i = +0.2546$) plus a capped lexical tie-breaker $h_i = |\{w \in Q_{\text{core}}(q) : w \subseteq \text{lower}(u_i)\}|$.
+
+\begin{equation}\label{eq:dense}
+s'_i = s_i + (\alpha - 1)|s_i| \cdot \mathbb{I}[r_i = \text{user}] + \min(0.12,\; \gamma \cdot h_i)
+\end{equation}
+
+\textbf{Full ARVB} sets $\gamma = 0.03$. To isolate dense role priority from lexical turn-order boosting, \textbf{ARVB without lexical score bonus} sets $\gamma = 0$ in Eq.~\eqref{eq:dense}, retaining query lexical terms only inside the focused window of Eq.~\eqref{eq:window} and the optional $\text{IsAsstRecall}(q)$ guard. Ties break deterministically by upstream session rank and chronological turn index.
+
+\textbf{Query-Focused Sentence Windowing.} Instead of prefix-slicing long assistant replies, ARVB condenses assistant turns longer than $L$ characters (default $L = 460$) via \nolinkurl{extractQueryFocusedWindow(u_i, Q_core, L)}. The text splits into sentence spans $\{p_1, \dots, p_m\}$ with offsets $[a_j, b_j]$. Let $\phi_{\text{lex}}(p_j) = \sum_{w \in Q_{\text{core}}} \mathbb{I}[\text{match}(w, p_j)]$ denote the lexical match count for span $p_j$. Each span receives a deterministic score.
+
+\begin{equation}\label{eq:window}
+\phi(p_j, Q_{\text{core}}) = 2.2\,\phi_{\text{lex}}(p_j) + 0.7 \cdot \mathbb{I}\!\left[\phi_{\text{lex}}(p_j) > 0 \;\land\; \text{HasTemporalOrNum}(p_j)\right]
+\end{equation}
+
+Predicate $\text{match}(w, p_j)$ accepts exact token hits, $\ge 5$-character shared-prefix stems ($\ge 65\%$ overlap), or $\ge 4$-character substrings. Let $p^*$ be the top-scoring span. If $\phi(p^*) = 0$ or $b_{p^*} \le L$, the extractor returns the opening prefix $u_i[0:L]$. Otherwise, it starts the window at $w_{\text{start}} = \max(0, \min(a_{p^*}, |u_i| - L))$ and emits $u_i[w_{\text{start}} : w_{\text{start}} + L]$ with ellipsis markers. User turns are left unclipped unless a single turn alone exceeds the remaining budget cap (hard-budget fallback below).
+
+\textbf{Hard-Budget Contract and Tokenizer Audit.} Conditioning packs $E'$ under an explicit estimated-token sum bound accounting for prompt header, structural blocks, and optional scaffolds before packing verbatim turns:
+
+\begin{equation}\label{eq:budget}
+B_{\text{hdr}} + B_{\text{struct}} + B_{\text{pres}} + B_{\text{L0}} \le B
+\end{equation}
+
+In standalone open-retriever mode ($B_{\text{struct}} = 0$), optional scaffolds are capped at $B_{\text{pres}} \le 0.22 B$ ($0$ when disabled), and verbatim turns receive strictly $B_{\text{L0}} = \max(0, B - B_{\text{hdr}} - B_{\text{struct}} - B_{\text{pres}})$. Every candidate, including the first item, is checked against $B_{\text{L0}}$; if the first turn alone exceeds $B_{\text{L0}}$ (e.g., an ultra-long pasted user document under a small budget), it falls back to \nolinkurl{extractQueryFocusedWindow} sized to fit $B_{\text{L0}}$ instead of bypassing the budget. By default the loop terminates at the first overflow (break) to preserve rank order; Table~\ref{tab:4} also quantifies a skip-to-fit variant. Because $\tau(x)$ is a dependency-free character estimator and not an exact BPE tokenizer, we audited all $400$ strict-contract dense ARVB packs against tiktoken (cl100k\_base and o200k\_base) and native DeepSeek API usage.prompt\_tokens. Under $\tau(E') \le 3{,}600$, zero packs exceed the estimated bound ($\max \tau = 3{,}575$). Against cl100k\_base, $\tau$ is conservative by a median of $387$ tokens (real $p_{50} = 3{,}100$, $p_{95} = 3{,}288$; median error $12.60\%$, $p_{95}$ error $22.37\%$), with $2/400$ ($0.50\%$) symbol-heavy prompts exceeding $3{,}600$ real BPE tokens ($\max = 4{,}280$; o200k\_base identical $2/400$, $p_{50} = 3{,}015$). Across $1{,}600$ live DeepSeek-Flash API calls (budget $3{,}600$ plus \textasciitilde{}200 system/question tokens), native API prompt tokens averaged $p_{50} = 3{,}289\text{--}3{,}347$ ($p_{95} = 3{,}511\text{--}3{,}548$), with $0.50\%\text{--}0.75\%$ ($2\text{--}3/400$) exceeding $3{,}800$ tokens. Implementations requiring zero BPE overflow can substitute an exact tokenizer callback for $\tau(\cdot)$ without altering Algorithm~\ref{alg:arvb}.
+
+\begin{figure}[t]\refstepcounter{algorithm}\label{alg:arvb}\hrule\vspace{3pt}\noindent\textbf{Algorithm~\thealgorithm.} Adaptive Role-Asymmetric Verbosity Budgeting (ARVB, Hard-Budget Contract)\vspace{2pt}\hrule\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
+Input:  Candidate turns E = {(u_i, r_i, s_i, t_i)}_{i=1..N}, query q, corpus stats S_role,
+        budget B, token estimator tau(.), defaults (rho_0=2.0, L=460, alpha=1.15, delta=2.5, gamma=0.03)
+Output: Conditioned evidence pack E' with tau(E') <= B
+1:  Q_core <- ExtractCoreTokens(q)
+2:  active <- (n_asst >= 8) and (n_user >= 8) and (mu_asst >= 550)
+              and (rho >= rho_0) and not IsAsstRecall(q)
+3:  for each candidate c_i = (u_i, r_i, s_i, t_i) in E do
+4:      if active then
+5:          if retriever_type == BM25 then s'_i <- s_i + delta * I[r_i == user]
+6:          else h_i <- |{w in Q_core : w in lower(u_i)}|
+                 s'_i <- s_i + (alpha - 1) * |s_i| * I[r_i == user] + min(0.12, gamma * h_i)
+7:      else s'_i <- s_i
+8:  Order E by descending s'_i (tie-break by upstream session rank, turn index)
+9:  tail <- OptionalScaffolds(q, E, cap = 0.22 * B)  // empty in pure ARVB
+10: B_L0 <- max(0, B - tau(Header) - B_struct - tau(tail)); used <- 0; E' <- []
+11: for each c_i in ordered E do
+12:     body <- NormalizeWhitespace(u_i)
+13:     if active and r_i == assistant and |body| > L then
+14:         body <- ExtractQueryFocusedWindow(body, Q_core, L)
+15:     else if (not active) and |body| > 1500 then
+16:         body <- body[0 : 1500] + "..."
+17:     line <- FormatTurn(t_i, r_i, body); cost <- tau(line) + 1
+18:     if used + cost > B_L0 then
+19:         if |E'| == 0 then
+20:             body <- ExtractQueryFocusedWindow(body, Q_core, FitChars(B_L0 - tau(Prefix)))
+21:             line <- FormatTurn(t_i, r_i, body); cost <- tau(line) + 1
+22:             if cost > B_L0 then break
+23:         else break   // or continue under skip-to-fit policy
+24:     Append(E', line); used <- used + cost
+25: return Header + Join(E') + tail
+\end{lstlisting}\hrule\end{figure}
+
+\subsection{Exploratory Formatting Scaffolds (\texttt{presentation.js}, Negative Result)}\label{sec:4.2}
+Alongside ARVB, our open Layer A package includes \texttt{presentation.js}, a set of five exploratory deterministic helpers (P1 evolution filtering, P2 pairwise calendar day-delta tables, P3 compact counting ledgers capped at $400$ tokens, P4 named-entity attribution and preference cues, and P5 U-shaped mid-block placement motivated by position-bias findings \citep{liu2024}). We treat \texttt{presentation.js} strictly as an exploratory module and report its negative empirical result up front: across open-retriever trials ($p = 0.137\text{--}0.424$, Section~\ref{sec:6.1}) and same-version desktop ablations (exact $p \ge 0.250$, Section~\ref{sec:6.2}), neither the full module nor any single rule P1--P5 achieved statistically significant improvement. Full regular-expression triggers appear in Appendix Table~\ref{tab:a5}, where dev-error-motivated vocabulary terms (such as entity nouns in \texttt{COUNTING\_ENUM\_RE}) are explicitly flagged and kept completely separate from ARVB.
+
+\subsection{Parameter Sensitivity, Evidence Decomposition, and CPU Latency Metrology}\label{sec:4.3}
+To test whether ARVB defaults ($\rho_0 = 2.0$, $L = 460$, $\alpha = 1.15$, $\delta = 2.5$) are brittle and to decompose evidence retention transparently, we ran deterministic CPU sweeps across all five corpora and the cached LongMemEval\_S $D_{\text{test}}$ dense pool ($n = 400$, $B = 3{,}600$; Table~\ref{tab:4}). Of the $400$ held-out questions, $24$ are unanswerable abstention items (\_abs) with zero gold turns and $376$ are answerable; $375/376$ answerable questions contain at least one gold answer turn inside top-10 BAAI/bge-m3 sessions ($697$ of $724$ total gold turns, $96.27\%$ top-10 recall). Table~\ref{tab:4} reports micro-averaged turn-ID survival (kept / 697), \textbf{unclipped} gold-turn survival (gold turn kept intact without truncation), macro-averaged survival per answerable question ($n = 375$), and the fraction of answerable questions retaining \textbf{all} top-10 gold turns.
+
+\begin{table}[t]
+\centering
+\caption{Deterministic CPU evidence-survival decomposition, additional packing baselines, and parameter plateaus (LME D\_test $n = 400$, $B = 3{,}600$)}
+\label{tab:4}
+\scriptsize
+\begin{tabular}{p{0.145\linewidth} p{0.188\linewidth} p{0.132\linewidth} p{0.088\linewidth} p{0.163\linewidth} p{0.163\linewidth}}\toprule
+Packing Mode / Sweep Dimension & Setting & Packed Turns (Sess.) & User Share (\%) & Micro ID / Unclipped (\%) & Macro / All-Gold (\%) \\ \midrule
+\textbf{Dense Raw (break)} & $L = 1{,}500$, $\alpha = 1.0$ & 16.4 (2.07) & 52.6 & 71.74 / 69.30 & 77.72 / 63.20 \\
+\textbf{Dense Raw (skip-to-fit)} & Skip overlong turns instead of break & 19.5 (3.05) & 59.6 & 77.04 / 74.61 & 82.34 / 70.67 \\
+\textbf{Equal Per-Session Quota} & Round-robin across top-10 sessions & 17.6 (10.00) & 56.9 & 57.39 / 55.81 & 51.67 / 37.60 \\
+\textbf{Sym. Focused Window} & $L = 460$ on all turns, $\alpha = 1.0$ & 36.1 (3.67) & 50.7 & 88.81 / 78.62 & 91.32 / 85.07 \\
+\textbf{ARVB w/o lex bonus} & $\alpha = 1.15$, $\gamma = 0$ (strict cap) & 38.1 (5.28) & 74.5 & \textbf{95.27 / 91.82} & \textbf{96.44 / 93.87} \\
+\textbf{Full ARVB (break / skip)} & $\alpha = 1.15$, $\gamma = 0.03$ & 35.5 (5.20) / 37.6 (6.07) & 67.5 / 68.8 & \textbf{97.13 / 93.54} (97.42 / 93.83) & \textbf{98.10 / 96.27} (98.44 / 96.80) \\
+\textbf{ARVB Window Plateau ($L$)} & $L = 200 / 300 / \mathbf{460} / 600 / 800$ & 45.2--21.3 (6.51--3.23) & 67.5--70.5 & 98.85 / 98.28 / \textbf{97.13} / 96.41 / 95.70 & Flat $> 95.7\%$ over $[300, 800]$ \\
+\textbf{ARVB Boost Plateau ($\alpha, \delta$)} & Dense $\alpha \in [1.10, 1.40]$; BM25 $\delta \in [0.5, 6.0]$ & 31.1--39.1; BM25 29.2 & 44.7--84.0; BM25 +49\% abs u & Dense 96.27--98.57; BM25 \textbf{99.85} & Flat high plateau \\
+\textbf{Multi-Corpus Gate ($\rho_0 = 2.0$)} & 5 public corpora ($0.34\times\text{--}7.02\times$ med $\rho$) & -- & -- & LME 100\%, PM2 99.5\% active & LoCoMo, PM1, CodeMemo 0\% \\
+\bottomrule\end{tabular}
+\vspace{3pt}\parbox{\linewidth}{\scriptsize \emph{Note:} Gold-turn micro survival divides kept retrieved gold turns by $697$ (697/724 gold turns present in top-10 across $375$ answerable queries; $24$ \_abs items have zero gold turns). Equal Per-Session Quota round-robin covers all $10$ sessions yet drops all-gold preservation from $63.20\%$ to $37.60\%$ because interleaving lower-ranked sessions expends tokens on verbose off-topic assistant essays. Under BM25, condensing verbose assistant replies lifts packed turns from $17.5$ to $29.2$, raising absolute user turns by $+49\%$ ($9.9$ to $14.8$ at $\delta = 2.5$).}
+\end{table}
+
+Two design findings stand out in Table~\ref{tab:4}. First, naive session-diversity packing (Equal Per-Session Quota) hurts evidence retention severely ($57.39\%$ micro, $37.60\%$ all-gold), and switching raw packing from break to skip-to-fit recovers only $+5.30$ micro points ($71.74\%$ to $77.04\%$). Second, symmetric focused windowing preserves turn IDs ($88.81\%$) yet clips gold turns ($78.62\%$ unclipped), whereas ARVB preserves \textbf{$93.54\%$ unclipped gold turns} and \textbf{$96.27\%$ all-gold question completeness} (96.80\% with skip-to-fit).
+
+We separately timed pure post-retrieval conditioning (excluding upstream retrieval and LLM calls) on a single thread over $1{,}200$ warm invocations ($3 \times 400$ cached dense pools, Windows 11 Build 26200, Intel Core i9-13900HX, 16 GB RAM, Node.js v26.14.0). \textbf{Standalone ARVB (without \texttt{presentation.js})} runs in $1.19\text{ ms}$ cold first-call time, with warm wall-clock \textbf{$p_{50} = 2.53\text{ ms}$}, $p_{90} = 3.93\text{ ms}$, \textbf{$p_{95} = 4.50\text{ ms}$}, and $p_{99} = 5.82\text{ ms}$ (mean CPU time $2.53\text{ ms}$). \textbf{Full Layer A (ARVB plus \texttt{presentation.js})} runs in $1.50\text{ ms}$ cold time, with warm wall-clock \textbf{$p_{50} = 4.53\text{ ms}$}, $p_{90} = 8.25\text{ ms}$, \textbf{$p_{95} = 9.48\text{ ms}$}, and $p_{99} = 12.75\text{ ms}$ (mean CPU time $4.76\text{ ms}$).
+
+\section{Experimental Setup and Protocol}\label{sec:5}
+\subsection{Retrospective Disjoint Split and Prospective Unseen Benchmarks}\label{sec:5.1}
+Our evaluation explicitly separates two evidentiary tiers (Table~\ref{tab:5}). First, \textbf{retrospective benchmark evaluation} uses a stratified disjoint split (seed = 20261202) separating tuning ($D_{\text{dev}}$, $n = 200$) from evaluation ($D_{\text{test}}$, $n = 2{,}286$) across LongMemEval\_S and LoCoMo. Because early prototyping of legacy Kept 4.0 inspected errors across all $2{,}486$ questions prior to creating the split, neither removing the $11$ explicitly named items ($D_{\text{test}}^{\text{audit\_named}}$, $n = 2{,}275$) nor freezing code hashes can recreate a strictly unseen test set. We therefore classify all LongMemEval\_S and LoCoMo scores as \textbf{retrospective evaluations with documented development-contact history}, keep full $D_{\text{test}}$ primary, and confine the failure-filtered stress test ($D_{\text{test}}^{\text{clean\_strict}}$, dropping $11 + 366 = 377$ items) to Appendix A.1 solely to quantify selection bias.
+
+Second, to address pre-split contact directly, we add \textbf{prospective unseen external validation} acquired and executed strictly \emph{after} locking Algorithm~\ref{alg:arvb} (zero parameter edits, zero regex edits): (1) \textbf{UPenn PersonaMem-v2} (32k histories, HF commit \texttt{ed956dea}, $n = 200$ questions drawn one per persona across $200$ completely independent personas, graded by objective 4-option exact-match MCQ with zero LLM judge) \citep{jiang2025personamem}; and (2) \textbf{CodeMemo} (HF commit \texttt{ff2f5600}, all $n = 153$ real software-engineering questions across $66$ multi-session Claude Code transcripts from $3$ repositories, spanning debugging, architecture, conventions, and temporal order) \citep{codememo2026}.
+
+For statistical inference, we report $95\%$ Wilson intervals \citep{wilson1927}, two-sided continuity-corrected and exact binomial McNemar tests \citep{mcnemar1947}, paired-difference $95\%$ CIs for ablations, $3$-run mean $\pm$ SD on Sym. Q-Window, Kept R1+, and legacy Kept 4.0 LongMemEval\_S runs, and \textbf{conversation-level cluster inference ($k = 10$ clusters: exact paired permutation test and $10{,}000$-resample cluster bootstrap)} on LoCoMo so item-level tests are never mistaken for independent-dialogue generalization.
+
+\begin{table}[t]
+\centering
+\caption{Evaluation benchmark matrix spanning retrospective disjoint splits and prospective unseen external corpora}
+\label{tab:5}
+\scriptsize
+\begin{tabular}{p{0.228\linewidth} p{0.153\linewidth} p{0.098\linewidth} p{0.140\linewidth} p{0.127\linewidth} p{0.134\linewidth}}\toprule
+Benchmark \& Evidentiary Tier & Total / Eval $n$ & Clusters & Role Length Ratio $\rho$ (Med.) & Locked Gate Active & Grading Method \\ \midrule
+LongMemEval\_S (Retrospective) \citep{wu2025} & 500 (D\_dev 100 / D\_test 400) & 400 histories & 3.10--9.88 (7.02) & 100\% (89.5\% post-guard) & Qwen2.5-72B + dual-judge \\
+LoCoMo (Retrospective) \citep{maharana2024} & 1,986 (D\_dev 100 / D\_test 1,886) & 10 conversations & 0.80--1.14 (0.97) & 0.0\% & Qwen2.5-72B + $k = 10$ cluster \\
+PersonaMem-v2 32k (Prospective Unseen) \citep{jiang2025personamem} & 200 (seed \texttt{20261203}) & 200 personas & 3.17--8.86 (4.97) & 99.5\% (72.0\% post-guard) & \textbf{Exact 4-way MCQ (0 judge)} \\
+CodeMemo SE Logs (Prospective Unseen) \citep{codememo2026} & 153 (66 Claude Code sessions) & 3 SE projects & 0.34--3.05 (0.34, 0.45, 3.05) & 0.0\% (safe bypass) & Qwen2.5-72B SE rubric \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Open Retrievers, Controlled Baselines, and Three Model Families}\label{sec:5.2}
+To evaluate RQ1 with no proprietary storage code, two standalone Node.js harnesses run Layer A over textbook open retrievers up to $B = 3{,}600$ tokens: turn-level \textbf{Okapi BM25} ($k_1 = 1.5, b = 0.75$, top-$40$ to top-$60$ turns) \citep{robertson2009} and session-level \textbf{Dense Session RAG} (BAAI/bge-m3, $19{,}281$ cached embeddings, identical top-$10$ sessions across all arms) \citep{chen2024}. On the cached dense pool ($n = 400$), we compare unconditioned Raw packing ($1{,}500$-char cap), Uniform Clip (460c) prefix truncation, Sym. Q-Window (460c) role-agnostic focused windowing (repeated across $3$ runs to quantify reader variance), and Sent-BM25 extractive sentence selection against four single-factor decomposition arms (F1 \texttt{IsAsstRecall} guard only, F2 user non-truncation only, F3 role-priority boost $\alpha = 1.15$ only, F4 role boost plus user non-truncation without guard), ARVB w/o lex bonus ($\gamma = 0$), Full ARVB ($\gamma = 0.03$), and Full Layer A (ARVB + pres.).
+
+We evaluate three independent model families: \textbf{DeepSeek-Flash} (deepseek-flash snapshot with \nolinkurl{reasoning_effort = max}) as primary reasoning reader, \textbf{Zhipu zai-org/GLM-4.5-Air} (\nolinkurl{enable_thinking = true}, temperature~$= 0$) as a second reasoning family across all four dense arms (Raw, Uniform Clip, standalone +ARVB, and Full Layer A), and \textbf{Alibaba Qwen/Qwen2.5-72B-Instruct} (temperature~$= 0$) as cross-family judge and non-reasoning development check.
+
+\subsection{Industrial Case Setup (Kept R1 vs.\ Kept R1+)}\label{sec:5.3}
+For RQ2 and RQ3, we evaluate Kept, a single-process local desktop engine backed by flat local files with no external vector or graph database daemon. On synthetic 30-day stores holding $14{,}400$ dialogue turns (excluding embedding weights and OS runtime memory), persisted files occupy $2.12\text{--}4.22\text{ MB}$ on disk and local hybrid CPU retrieval averages $7.72\text{--}10.56\text{ ms}$ ($p_{95} = 15.87\text{--}27.11\text{ ms}$; Section~\ref{sec:6.3}, Table~\ref{tab:10}). Under the exact same frozen v2.0 binary (SHA-256 prefix \texttt{83b8d9be}) over rebuilt session-complete stores ($47.33$ sessions/store), we contrast two configuration tiers: \textbf{Kept R1} (single-pass recall, \nolinkurl{steps_effective = 0}, $\le 900$-token memory cap, static byte-stable prompt prefix, zero controller calls) and \textbf{Kept R1+} (wider $\le 6{,}000$-token memory cap paired with a MemR$^3$-style bounded controller of $\le 3$ search steps \citep{du2025}). Because these tiers vary budget and multi-step search jointly, Section~\ref{sec:6.3} interprets their difference strictly as a configuration-level engineering trade-off rather than isolating budget from controller loops. All $15$ controlled ablation runs (2 pinned references plus 13 single-variable ablations, RQ2) run on $D_{\text{dev}}$ ($n = 100$ each) under identical v2.0 code and rebuilt stores, while legacy Kept 4.0 \citep{zhang2026kept4} runs three times over its original unpatched stores as a historical joint anchor.
+
+\subsection{Judge Calibration and Blinded Human Sanity Check}\label{sec:5.4}
+Primary grading on open-ended benchmarks uses Qwen/Qwen2.5-72B-Instruct with official rubrics, whereas prospective PersonaMem-v2 uses exact 4-option letter matching with zero LLM judge. On LongMemEval\_S and LoCoMo, we measured cross-family judge agreement via Cohen's $\kappa$ (deepseek-chat vs.\ Qwen2.5-72B, $n = 200$) \citep{cohen1960} and conducted a single-author blinded internal check ($n = 100$, covering all four cross-judge disagreements; Table~\ref{tab:6}).
+
+\begin{table}[t]
+\centering
+\caption{Cross-family dual-judge check ($n = 200$) and single-author blinded human internal check ($n = 100$)}
+\label{tab:6}
+\scriptsize
+\begin{tabular}{p{0.247\linewidth} p{0.081\linewidth} p{0.117\linewidth} p{0.152\linewidth} p{0.171\linewidth} p{0.112\linewidth}}\toprule
+Audit Pair & Sample (n) & Raw Agreement & Cohen's $\kappa$ (95\% CI) & Delta (Primary - Ref.) & McNemar $p$ \\ \midrule
+Qwen2.5-72B vs.\ DeepSeek-Chat (All) & 200 & 98.0\% (196/200) & 0.8979 [0.799, 0.997] & -1.00 pt (88.5\% vs 89.5\%) & 0.617 \\
+Qwen2.5-72B vs.\ DeepSeek-Chat (LME / LoCoMo) & 100 / 100 & 99.0\% / 97.0\% & 0.9543 / 0.8256 & -1.00 / -1.00 pt & 1.000 / 1.000 \\
+Qwen2.5-72B vs.\ Blinded Human (Overall) & 100 & 92.0\% (92/100) & 0.5918 [0.321, 0.863] & -2.00 pt (88.0\% vs 90.0\%; 3 FP / 5 FN) & 0.724 \\
+Qwen2.5-72B vs.\ Blinded Human (LME) & 50 & 96.0\% (48/50) & 0.7788 [0.478, 1.000] & -4.00 pt (0 FP / 2 FN) & 0.480 \\
+Qwen2.5-72B vs.\ Blinded Human (LoCoMo) & 50 & 88.0\% (44/50) & 0.4318 [0.005, 0.858] & 0.00 pt (3 FP / 3 FN) & 1.000 \\
+DeepSeek-Chat vs.\ Blinded Human (Overall / LoCoMo) & 100 / 50 & 92.0\% / 86.0\% & 0.5556 / 0.2857 & 0.00 / +2.00 pt & 1.000 / 1.000 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Across 200 items, both LLM judges agree on 98.0\% of cases ($\kappa$ = 0.8979), with primary Qwen2.5-72B scoring 1.0 point stricter. In the 100-item blinded human check, all AI verdicts stayed hidden; 13 unanswerable items were re-blinded after fixing an HTML trap-label rendering bug while keeping all 87 answerable labels locked. Primary Qwen2.5-72B reached 92.0\% raw agreement ($\kappa$ = 0.5918) and scored 2.0 points stricter than the human grader (3 lenient vs.\ 5 strict misses, $p = 0.724$), showing no leniency inflation. Because one author scored this set and LoCoMo agreement stayed moderate ($\kappa$ = 0.4318), we treat it as an internal sanity check pending external multi-annotator audit (Section~\ref{sec:8}).
+
+\section{Empirical Results}\label{sec:6}
+\subsection{RQ1: Open-Retriever Transfer, Causal Factor Split, and Three-Family Evaluation}\label{sec:6.1}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures_v2/F4_open_retriever_transfer.pdf}
+\caption{Standalone open-retriever transfer, external compression controls, single-factor role-boost isolation (F3), and three-family reader evaluation ($B = 3{,}600$ tokens, $95\%$ Wilson CIs; hollow circles show $k = 3$ Sym. Q-Window runs). The dashed horizontal divider separates retrospective $D_{\text{test}}$ ($n = 400$) trials from the non-reasoning Qwen2.5-72B development check on $D_{\text{dev}}$ ($n = 100$).}
+\label{fig:f4}
+\end{figure}
+
+Table~\ref{tab:7} and Figure~\ref{fig:f4} summarize standalone conditioning on Okapi BM25, dense BAAI/bge-m3, four single-factor decomposition arms (F1--F4), and three reader families with no proprietary imports.
+
+\begin{table}[t]
+\centering
+\caption{Standalone open-retriever transfer, external controls, single-factor causal split, and three-family reader matrix ($B = 3{,}600$ tokens)}
+\label{tab:7}
+\scriptsize
+\begin{tabular}{p{0.137\linewidth} p{0.079\linewidth} p{0.216\linewidth} p{0.087\linewidth} p{0.079\linewidth} p{0.282\linewidth}}\toprule
+Retriever \& Reader (Split, n) & Raw Packing & External Controls / Factor Split & +ARVB & +ARVB + pres. & Key Paired McNemar Tests \\ \midrule
+\textbf{Okapi BM25 $\cdot$ DeepSeek-Flash} (LME D\_test, 400) & 77.00\% [72.6, 80.9] & -- & \textbf{81.50\%} [77.4, 85.0] (+4.50 pt) & \textbf{82.75\%} [78.7, 86.1] & Raw $\rightarrow$ ARVB: 25/7 ($p = 0.0027$); Raw $\rightarrow$ Full Layer A: 33/10 ($\chi^2_{\text{cc}}$ = 11.26, $p = 0.00079$); ARVB $\rightarrow$ Full: +1.25 pt ($p = 0.424$, n.s.) \\
+\textbf{Dense BGE-M3 $\cdot$ DeepSeek-Flash} (LME D\_test, 400) & 62.75\% [57.9, 67.4] & Unif. Clip: 72.25\% [67.7, 76.4]; Sym. Q-Win (3-run): \textbf{76.17\% $\pm$ 1.13\%} (76.25/75.00/77.25\%); Sent-BM25: 78.50\% [74.2, 82.2] & w/o lex ($\gamma=0$): \textbf{82.25\%} [78.2, 85.7]; Full ($\gamma=0.03$): \textbf{83.25\%} [79.3, 86.6] & \textbf{85.50\%} [81.7, 88.6] & Sym1 $\rightarrow$ ARVB w/o lex: +6.00 pt (38/14, $\chi^2_{\text{cc}}$ = 10.17, $p = 0.0014$; vs Sym2/3 exact p = 0.00020 / 0.0045); Sent-BM25 $\rightarrow$ Full ARVB: +4.75 pt (40/21, $p = 0.0212$); Raw $\rightarrow$ Full ARVB: \textbf{94/12} ($\chi^2_{\text{cc}}$ = 61.90, $p < 10^{-14}$); Raw $\rightarrow$ Full Layer A: \textbf{105/14} ($\chi^2_{\text{cc}}$ = 68.07, $p < 10^{-15}$); ARVB $\rightarrow$ Full Layer A: +2.25 pt (19/10, $p = 0.137$, n.s.) \\
+\textbf{Factor Split on Dense BGE-M3} (LME D\_test, 400, vs.\ Sym1 76.25\%) & -- & F1 Guard only: 76.00\% (12/13, $p = 1.00$); F2 User protect only: 74.75\% (11/17, $p = 0.345$); \textbf{F3 Role Boost only ($\alpha = 1.15$): 83.25\%} [79.3, 86.6]; \textbf{F4 Boost + User protect: 83.00\%} [79.0, 86.4] & -- & -- & \textbf{F3 vs.\ Sym1: +7.00 pt (37/9, $\chi^2_{\text{cc}}$ = 15.85, exact $p = 0.000041$)}; vs.\ Sym2/3: +8.25 / +6.00 pt (exact p = 0.000001 / 0.00054); \textbf{F4 vs.\ Sym1: +6.75 pt (37/10, exact $p = 0.000098$)} \\
+\textbf{Dense BGE-M3 $\cdot$ GLM-4.5-Air} (LME D\_test, 400, 2nd reasoning family) & 58.00\% [53.1, 62.7] & Unif. Clip: 63.50\% [58.7, 68.1] & \textbf{75.00\%} [70.5, 79.0] (+17.00 pt) & \textbf{75.75\%} [71.3, 79.7] & Raw $\rightarrow$ ARVB: \textbf{87/19} ($\chi^2_{\text{cc}}$ = 42.35, $p < 10^{-10}$); Clip $\rightarrow$ ARVB: \textbf{+11.50 pt (65/19, $p = 0.000001$)}; Raw $\rightarrow$ Full Layer A: 93/22 ($p < 10^{-10}$); \textbf{ARVB $\rightarrow$ Full Layer A: +0.75 pt (35/32, $p = 0.807$, n.s.)} \\
+\textbf{Okapi BM25 $\cdot$ DeepSeek-Flash} ($D_{\text{dev}}$, 200) & 74.5\% (LME 76 / Loco 73) & -- & 76.5\% (LME 84 / Loco 69) & 78.0\% (LME 83 / Loco 73) & LME 9/2 ($p = 0.070$); LoCoMo raw and arvb emit \textbf{byte-identical prompts} (diff = sampling variance) \\
+\textbf{Okapi BM25 $\cdot$ Qwen2.5-72B} ($D_{\text{dev}}$, 200, non-reasoning dev check) & 65.5\% (LME 68 / Loco 63) & -- & 65.0\% (LME 66 / Loco 64) & 67.0\% (LME 67 / Loco 67) & LME -1.0 pt (5/6, $p = 1.00$, no lift observed); LoCoMo raw/arvb byte-identical; +4.0 pt w/ pres. (5/1, $p = 0.221$, n.s.) \\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{Causal Step-by-Step Ladder and Four-Arm Factor Decomposition.} Holding top-$10$ dense BAAI/bge-m3 sessions fixed on LongMemEval\_S $D_{\text{test}}$ ($n = 400$), unconditioned raw packing ($62.75\%$) evicts brief user turns (multi-session = 38.68\%, temporal-reasoning = 64.49\%) and keeps only $71.74\%$ of retrieved gold turns (Table~\ref{tab:4}). Uniform 460-character clipping ($72.25\%$, $+9.50$ points, $p = 0.00014$) lifts multi-session recall ($67.92\%$) while cutting single-session-assistant by $-33.34$ points ($86.67\%$ to $53.33\%$). Symmetric 460-character query-focused windowing (Sym. Q-Window, running \nolinkurl{extractQueryFocusedWindow} identically on both roles without role boost or \texttt{IsAsstRecall}) reaches $76.17\% \pm 1.13\%$ across three full repeated runs ($76.25\%$, $75.00\%$, $77.25\%$; $+4.00$ points over uniform clipping on Run 1, $28/12$, $p = 0.0177$), while role-agnostic sentence-BM25 extraction reaches $78.50\%$ ($91.11\%$ on single-session-assistant, yet stalling at $62.26\%$ on multi-session as verbose assistant sentences consume the budget).
+
+Because transitioning from Sym. Q-Window ($76.25\%$) to ARVB w/o lexical score bonus ($82.25\%$, $+6.00$ points, $38/14$, $\chi^2_{\text{cc}} = 10.17$, $p = 0.0014$; exact $p = 0.00020$ and $0.0045$ against Sym Runs 2--3) changes three mechanisms together, we executed four single-factor arms (F1--F4, $n = 400$ each) under the strict hard-budget contract. Neither adding the \texttt{IsAsstRecall} guard alone (F1 = 76.00\%, $12/13$, exact $p = 1.00$) nor protecting user turns from truncation alone (F2 = 74.75\%, $11/17$, exact $p = 0.345$) improves overall accuracy. Adding \textbf{role-priority re-ranking alone ($\alpha = 1.15$, F3)} drives the full gain by itself, jumping to \textbf{83.25\% (333/400, $+7.00$ points vs.\ Sym1, $37/9$, $\chi^2_{\text{cc}} = 15.85$, exact $p = 0.000041$; $+8.25$ and $+6.00$ points vs.\ Sym2/Sym3)}. Per-category scores reveal distinct protective roles for the remaining two mechanisms: without user non-truncation, F3 dips to $70.83\%$ on single-session-preference, which adding user non-truncation (F4 = 83.00\%) lifts back to $87.50\%$; without \texttt{IsAsstRecall}, F3/F4 sit at $75.56\%\text{--}80.00\%$ on single-session-assistant, which restoring \texttt{IsAsstRecall} (ARVB w/o lex bonus = 82.25\%) lifts to $86.67\%$. Adding the lexical tie-breaker ($\gamma = 0.03$, Full ARVB = 83.25\%, $+1.00$ point, $p = 0.635$, n.s.) yields a $+4.75$-point lead over sentence-BM25 ($40/21$, $p = 0.0212$) and $+20.50$ points over raw packing ($94/12$, $\chi^2_{\text{cc}} = 61.90$, $p < 10^{-14}$), while exploratory \texttt{presentation.js} adds a non-significant $+2.25$ points ($85.50\%$, $19/10$, $p = 0.137$).
+
+\textbf{Cross-Retriever Replication, Standalone GLM-4.5-Air Verification, and Non-Reasoning Check.} On turn-level Okapi BM25 ($n = 400$), standalone ARVB adds $+4.50$ points ($77.00\%$ to $81.50\%$, $25/7$, $p = 0.0027$), while marginal \texttt{presentation.js} adds a non-significant $+1.25$ points ($82.75\%$, $p = 0.424$). On the second independent reasoning family, Zhipu zai-org/GLM-4.5-Air (\nolinkurl{enable_thinking = true}, judged by Qwen2.5-72B), \textbf{standalone ARVB without \texttt{presentation.js}} lifts dense accuracy by \textbf{+17.00 points} ($58.00\%$ to $75.00\%$, $300/400$, $87/19$, $\chi^2_{\text{cc}} = 42.35$, $p < 10^{-10}$) and beats uniform clipping ($63.50\%$, where single-session-assistant drops from $88.89\%$ to $53.33\%$) by $+11.50$ points ($65/19$, $p = 0.000001$). Per-category shifts mirror DeepSeek-Flash: multi-session jumps from $39.62\%$ to $67.92\%$, knowledge-update from $53.23\%$ to $80.65\%$, and temporal-reasoning from $61.68\%$ to $77.57\%$, while single-session-assistant stays at $84.44\%$. Adding \texttt{presentation.js} on top of ARVB moves GLM-4.5-Air by only $+0.75$ points ($75.00\%$ to $75.75\%$, $35/32$, $\chi^2_{\text{cc}} = 0.06$, $p = 0.807$, n.s.), confirming across both reasoning families that ARVB accounts for $90\%\text{--}96\%$ of the entire open-layer gain. On balanced LoCoMo $D_{\text{dev}}$, bm25\_raw and bm25\_arvb emit byte-identical prompts because the gate stays off, so small single-run fluctuations (73 vs.\ 69 on DeepSeek-Flash; 63 vs.\ 64 on Qwen2.5-72B) represent API generation variance rather than algorithmic change. On LongMemEval\_S BM25 $D_{\text{dev}}$, non-reasoning Qwen2.5-72B-Instruct shows no improvement ($68\%$ raw, $66\%$ ARVB, $67\%$ Full Layer A, $p = 1.00$); because this check covers only BM25 on $D_{\text{dev}}$ ($n = 100$), we record it conservatively as an unverified non-reasoning regime instead of claiming a universal model-capacity threshold.
+
+\subsection{RQ2: Same-Version Ablations and Architectural Interaction}\label{sec:6.2}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures_v2/F5_ablation_waterfall.pdf}
+\caption{Controlled same-version (v2.0, SHA \texttt{83b8d9be}) single-variable ablations on session-complete stores inside Kept R1+ ($D_{\text{dev}}$ $n = 100$ per benchmark), plotted as paired accuracy differences with $95\%$ confidence intervals and rule-trigger counts. No ablated variant reached statistical significance (all exact binomial $p \ge 0.250$), motivating our architectural regime boundary hypothesis while acknowledging wide $n = 100$ intervals.}
+\label{fig:f5}
+\end{figure}
+
+Table~\ref{tab:8} and Figure~\ref{fig:f5} report controlled single-variable ablations inside Kept R1+ ($\le 6{,}000$ tokens, $\le 3$ steps) on $D_{\text{dev}}$ ($n = 100$ each). Every row runs identical frozen v2.0 code (SHA-256 prefix \texttt{83b8d9be}) over rebuilt session-complete stores ($47.33$ sessions/store). Alongside accuracy and token volume, Table~\ref{tab:8} reports exact two-sided binomial McNemar $p$-values, paired-difference $95\%$ CIs (Newcombe/Wald approximation on discordant pairs), and deterministic rule-activation counts inside the pinned reference bundles.
+
+\begin{table}[t]
+\centering
+\caption{Controlled same-version (v2.0) single-variable ablations on session-complete stores (Kept R1+, $D_{\text{dev}}$ $n = 100$ each)}
+\label{tab:8}
+\scriptsize
+\begin{tabular}{p{0.188\linewidth} p{0.091\linewidth} p{0.203\linewidth} p{0.112\linewidth} p{0.159\linewidth} p{0.127\linewidth}}\toprule
+Benchmark \& Ablated Variant & Acc. (ok/100) & Paired Diff. [95\% CI] (up/dn, exact $p$) & Ref. Rule Triggers & Mean In Tok/Q ($\Delta$ vs.\ Ref, Cache) & Mean Out Tok (Calls/Q) \\ \midrule
+\textbf{LME Full Ref. (Kept R1+)} & \textbf{94/100} & 0 (pinned ref.) & -- & 13,701 (0.00\%, 36.6\%c) & 326 (3.73) \\
+LME w/o ARVB (\texttt{--no-arvb}) & 94/100 & 0.0 [-3.92, +3.92] (2/2, $p = 1.00$) & 89/100 & 13,762 (+0.45\%, 60.8\%c) & 382 (3.75) \\
+LME w/o \texttt{presentation.js} & 91/100 & -3.0 [-6.34, +0.34] (0/3, $p = 0.250$) & 82/100 & 13,604 (-0.71\%, 52.2\%c) & 308 (3.72) \\
+LME w/o P1 (evolution gate) & 93/100 & -1.0 [-2.95, +0.95] (0/1, $p = 1.00$) & 21/100 & 13,727 (+0.19\%, 64.2\%c) & 346 (3.71) \\
+LME w/o P2 (calendar math) & 95/100 & +1.0 [-2.39, +4.39] (2/1, $p = 1.00$) & 31/100 & 13,622 (-0.58\%, 72.5\%c) & 418 (3.72) \\
+LME w/o P3 (counting summary) & 94/100 & 0.0 [-3.92, +3.92] (2/2, $p = 1.00$) & 0/100 & 13,591 (-0.80\%, 73.6\%c) & 338 (3.71) \\
+LME w/o P4 (attribution guard) & 91/100 & -3.0 [-7.34, +1.34] (1/4, $p = 0.375$) & 75/100 & 13,657 (-0.32\%, 80.4\%c) & 358 (3.71) \\
+LME w/o P5 (layout directive) & 95/100 & +1.0 [-0.95, +2.95] (1/0, $p = 1.00$) & 2/100 & 13,863 (+1.18\%, 59.4\%c) & 386 (3.75) \\
+\textbf{LoCoMo Full Ref. (Kept R1+)} & \textbf{84/100} & 0 (pinned ref.) & -- & 14,259 (0.00\%, 84.8\%c) & 375 (3.73) \\
+LoCoMo w/o \texttt{presentation.js} & 84/100 & 0.0 [-4.80, +4.80] (3/3, $p = 1.00$) & 86/100 & 14,465 (+1.44\%, 61.9\%c) & 294 (3.78) \\
+LoCoMo w/o P1 (evolution gate) & 83/100 & -1.0 [-6.18, +4.18] (3/4, $p = 1.00$) & 33/100 & 14,431 (+1.21\%, 69.7\%c) & 353 (3.76) \\
+LoCoMo w/o P2 (calendar math) & 87/100 & +3.0 [-1.34, +7.34] (4/1, $p = 0.375$) & 5/100 & 14,320 (+0.43\%, 85.5\%c) & 319 (3.77) \\
+LoCoMo w/o P3 (counting summary) & 84/100 & 0.0 [-3.92, +3.92] (2/2, $p = 1.00$) & 0/100 & 14,266 (+0.05\%, 85.0\%c) & 310 (3.75) \\
+LoCoMo w/o P4 (attribution guard) & 85/100 & +1.0 [-3.38, +5.38] (3/2, $p = 1.00$) & 82/100 & 14,198 (-0.43\%, 77.1\%c) & 375 (3.74) \\
+LoCoMo w/o P5 (layout directive) & 86/100 & +2.0 [-3.53, +7.53] (5/3, $p = 0.727$) & 0/100 & 14,359 (+0.70\%, 74.2\%c) & 363 (3.76) \\
+\bottomrule\end{tabular}
+\vspace{3pt}\parbox{\linewidth}{\scriptsize \emph{Note:} ARVB bypasses symmetric LoCoMo logs ($\rho < 2.0$, $0\%$ active), so \texttt{--no-arvb} on LoCoMo does not alter turn ordering or windowing. Rule triggers count reference bundles containing explicit emitted module tags; P3 counting tables did not fire on these two $100$-item structured-fact bundles because structured facts already answered counting queries prior to fallback.}
+\end{table}
+
+Three empirical findings emerge under fixed v2.0 code, with explicit statistical bounds against over-interpreting null tests:
+
+\begin{enumerate}
+\item \textbf{No detectable ARVB gain inside structured pre-extracted stores (regime boundary hypothesis).} Inside Kept R1+ on session-complete stores ($300.57$ pre-extracted facts/store, $6{,}000$-token multi-step budget), disabling ARVB scores 94/100 vs.\ 94/100 (2/2, paired diff $0.0$ pt, $95\%$ CI $[-3.92, +3.92]$ pt, exact $p = 1.00$). Even under the tight $900$-token Kept R1 tier on rebuilt structured stores ($D_{\text{dev}}$), disabling ARVB scores 85/100 vs.\ 82/100 (4/1, $+3.0$ pt, $95\%$ CI $[-1.34, +7.34]$, exact $p = 0.375$). Because $n = 100$ at $94\%$ ceiling accuracy has limited statistical power and yields a $\pm 3.9$-point confidence interval, this null result does not prove strict mathematical equivalence; a full $2 \times 2$ (pre-extracted facts on/off $\times$ ARVB on/off) factorial test is needed to prove causal absorption. Still, contrasted with $+20.50$ points on raw-turn dense retrieval (Section~\ref{sec:6.1}), the data strongly motivate an architectural regime hypothesis: once session-complete pre-extraction compresses turns into $20\text{--}40$-token facts, read-side turn-skew pressure drops below detectable levels at $n = 100$.
+\item \textbf{Exploratory formatting rules (P1--P5) yield no statistically verified gain.} Across all $12$ formatting ablations in Table~\ref{tab:8}, exact two-sided $p$-values stay $\ge 0.250$, with paired-difference intervals spanning $-7.34$ to $+7.53$ points. P3 and P5 also triggered rarely ($0\text{--}2/100$) inside structured-fact bundles, explaining why their removal cannot establish equivalence. We therefore classify \texttt{presentation.js} strictly as an exploratory negative result.
+\item \textbf{Input-token stability exposes a prefix-cache billing artifact.} Relative to each pinned reference, mean input tokens vary within $\pm 1.5\%$ across all $15$ same-version rows ($-0.80\%$ to $+1.18\%$ on LME; $-0.43\%$ to $+1.44\%$ on LoCoMo) at $3.71\text{--}3.78$ API calls/Q. Apparent monetary swings across sequential runs reflected server-side prefix-cache warm-up ($36.6\%$ cold to $85.5\%$ warm), not prompt inflation. (Cross-version v1.1 vs.\ v2.0 LoCoMo input tokens in Appendix Table~\ref{tab:a3} shifted $+3.86\%$, $13{,}633$ to $14{,}159$, reflecting code differences between versions rather than same-SHA ablations.)
+\end{enumerate}
+
+\subsection{RQ3: Industrial Case Study: Dual-Tier Trade-Offs, Cluster Inference, and Reconciled Costs}\label{sec:6.3}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures_v2/F6_main_results_ci.pdf}
+\caption{Industrial case study retrospective $D_{\text{test}}$ accuracy under unified frozen v2.0 across LongMemEval\_S ($n = 400$) and LoCoMo ($n = 1{,}886$, $k = 10$ independent conversations). Horizontal bars show $95\%$ Wilson confidence intervals (post-hoc $2$-of-$3$ stability for $3$-run rows); hollow circles show individual run outcomes ($k = 3$).}
+\label{fig:f6}
+\end{figure}
+
+Table~\ref{tab:9} and Figure~\ref{fig:f6} report retrospective held-out $D_{\text{test}}$ ($n = 2{,}286$) scores for Kept under unified frozen v2.0 (SHA-256 prefix \texttt{83b8d9be}), paired with conversation-level cluster inference ($k = 10$ independent conversations) on LoCoMo.
+
+\begin{table}[t]
+\centering
+\caption{Industrial case study $D_{\text{test}}$ scores under unified v2.0 (Kept R1 vs.\ Kept R1+) with LoCoMo $k = 10$ cluster inference}
+\label{tab:9}
+\scriptsize
+\begin{tabular}{p{0.187\linewidth} p{0.199\linewidth} p{0.111\linewidth} p{0.423\linewidth}}\toprule
+Benchmark \& Tier (Runs) & Full $D_{\text{test}}$ ($95\%$ Wilson CI) & $D_{\text{test}}^{\text{audit\_named}}$ & Paired Item-Level \& Conversation-Cluster Inference \\ \midrule
+\textbf{LME ($n = 400$) $\cdot$ Kept R1+ (v2.0, 3 runs)} & \textbf{89.58\% $\pm$ 0.52\%} (89.00 / 89.75 / 90.00\%; post-hoc Maj 90.0\%) & 90.54\% $\pm$ 0.44\% ($n = 391$) & vs.\ Kept R1: 3-run mean $+5.83$ pt; indiv. runs $p = 0.0029, 0.00053, 0.00061$; Maj-2/3 33/8 ($p = 0.00018$) \\
+\textbf{LME ($n = 400$) $\cdot$ Kept R1 (v2.0, 1 run)} & \textbf{83.75\%} (335/400, [79.8, 87.0]) & 84.65\% (331/391) & Tight single-pass config ($\le 900$ tok, \nolinkurl{steps_effective = 0}) \\
+LME ($n = 400$) $\cdot$ Kept 4.0 legacy (3 runs, unpatched) & 85.83\% $\pm$ 0.38\% (85.75 / 85.50 / 86.25\%) & 87.38\% $\pm$ 0.39\% ($n = 391$) & Joint write-path + engine anchor: $+3.75 \pm 0.50$ pt (Maj 29/14, $p = 0.0328$; indiv. $p = 0.093, 0.022, 0.041$) \\
+\textbf{LoCoMo ($n = 1{,}886$, $k = 10$ convs) $\cdot$ Kept R1+ (v2.0, 1 run)} & \textbf{85.84\%} (1,619/1,886, [84.2, 87.3]; Cat 1--4 85.24\%, Cat 5 87.94\%) & 85.83\% (1,617/1,884) & Item McNemar vs.\ R1: All $+2.97$ pt (129/73, $p = 0.00011$); Cat 1--4 $+4.92$ pt (121/49, $p < 10^{-7}$). \textbf{$k = 10$ clusters:} All 9/10 wins (1 tie, perm $p = 0.0039$, boot CI [+1.88, +3.96]); \textbf{Cat 1--4 10/10 wins (macro +4.82 $\pm$ 2.41 pt, perm $p = 0.0020$, boot CI [+3.43, +6.32])} \\
+\textbf{LoCoMo ($n = 1{,}886$, $k = 10$ convs) $\cdot$ Kept R1 (v2.0, 1 run)} & \textbf{82.87\%} (1,563/1,886, [81.1, 84.5]; Cat 1--4 80.31\%, \textbf{Cat 5 91.73\%}) & 82.86\% (1,561/1,884) & \textbf{Cat 5 adversarial ($n = 423$):} R1 beats R1+ by \textbf{+3.78 pt (24/8, $p = 0.0080$)}. \textbf{$k = 10$ clusters: R1 wins 8/10 convs, 0 losses, 2 ties (macro +4.23 $\pm$ 3.43 pt, exact perm $p = 0.0078$, cluster boot CI [+1.95, +5.96])} \\
+LoCoMo ($n = 1{,}886$) $\cdot$ Kept R1+ (v1.1 check, 1 run) & 85.84\% (1,619/1,886, [84.2, 87.3]) & 85.83\% (1,617/1,884) & Symmetric flips vs.\ v2.0 (b = c = 59, exact $p = 1.00$; Table~\ref{tab:a3}) \\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{Configuration Trade-Offs and Cluster-Level Adversarial Flip.} On LongMemEval\_S ($n = 400$), moving from tight single-pass Kept R1 ($83.75\%$) to wider multi-step Kept R1+ ($89.58\% \pm 0.52\%$ single-run mean; post-hoc 2-of-3 correctness stability $90.0\%$, reported solely as a stability summary and not a deployable $3\times$ ensemble) adds $+5.83$ points on single-run mean (every individual run passes $p \le 0.0029$). Against legacy Kept 4.0 ($85.83\% \pm 0.38\%$ on unpatched stores), Kept R1+ yields $+3.75 \pm 0.50$ points (indiv. run $p = 0.0929, 0.0223, 0.0411$); this delta is a joint historical anchor combining ingest fixes and engine changes, not an isolated conditioning effect.
+
+Because LoCoMo's $1{,}886$ questions nest inside $k = 10$ simulated conversations, item-level McNemar tests overstate effective sample size. Appendix Table~\ref{tab:a4} reports all ten per-conversation paired deltas. Across the $k = 10$ independent clusters, Kept R1+ outperforms Kept R1 on \textbf{all $10/10$ conversations} for answerable Categories 1--4 (macro $+4.82 \pm 2.41$ points, exact $2^{10}$ paired permutation $p = 0.0020$, $10{,}000$-resample cluster bootstrap $95\%$ CI $[+3.43, +6.32]$ points), driven by 1\_multi-hop ($+11.20$ points, Table~\ref{tab:a2}). On the $423$ unanswerable adversarial questions (Category 5), the direction reverses consistently across clusters: tight single-pass Kept R1 reaches $91.73\%$ ($388/423$, cluster macro $91.99\%$) against $87.94\%$ ($372/423$, macro $87.76\%$) for Kept R1+, winning \textbf{$8/10$ conversations with $0$ losses and $2$ ties} (macro edge $+4.23 \pm 3.43$ points, exact paired permutation \textbf{$p = 0.0078$}, cluster bootstrap $95\%$ CI $[+1.95, +5.96]$ points micro / $[+2.24, +6.22]$ macro). Because Kept R1 and Kept R1+ alter budget ($\le 900$ vs.\ $\le 6{,}000$) and multi-step loops ($0$ vs.\ $\le 3$) simultaneously, we report this as a \textbf{configuration-level trade-off} and hypothesize (pending a $2 \times 2$ budget-by-controller split) that wider multi-step context pulls topically close distractors into unanswerable prompts. Post-hoc tier unions ($93.0\%$ LME; $89.71\%$ LoCoMo) are oracle upper bounds only, never system outputs.
+
+\textbf{Reconciled Token Volume and Dual-Tariff USD Breakdown.} Table~\ref{tab:10} leads with pricing-invariant token counts and reconciles every USD figure explicitly under \textbf{both} published DeepSeek-Flash RMB tariffs converted at $7.25\text{ RMB/USD}$ (off-peak 0.02 / 1.00 / 4.00 RMB/1M = \$0.0028 / \$0.1379 / \$0.5517 USD/1M; daytime peak 0.04 / 2.00 / 8.00 RMB/1M = \$0.0055 / \$0.2759 / \$1.1034 USD/1M), explicitly separating chat inference from background consolidation and embedding calls in Stage 3 synthetic desktop workloads.
+
+\begin{table}[t]
+\centering
+\caption{Full-stage token volume and mathematically reconciled off-peak / peak USD breakdown (7.25 RMB/USD)}
+\label{tab:10}
+\scriptsize
+\begin{tabular}{p{0.140\linewidth} p{0.078\linewidth} p{0.098\linewidth} p{0.078\linewidth} p{0.106\linewidth} p{0.381\linewidth}}\toprule
+Stage \& Workload & Calls / Unit & Mean In Tok (Cache \%) & Mean Out Tok & Off-Peak / Peak USD & Exact Cost Composition \& Scope \\ \midrule
+\textbf{Stage 1: Ingest (500 LME stores)} & 24,366 (23,867 sess) & 2,200 / call (15.2\%c) & 538 / call & \$0.0271 / \$0.0542 per store & One-time write (499 summary/retry calls above sessions); reused across runs (\$13.53 / \$27.06 total) \\
+\textbf{Stage 2: Kept R1 (LME 400 / LoCoMo 1,886)} & 1.00 / Q & 1,256 (20.4\%c) / 1,278 (31.0\%c) & 174 / 170 & \$0.000235 / \$0.000470 (LME); \$0.000216 / \$0.000432 (Loco) & Answer stage only (total prompt incl. system); local CPU recall $\le 11\text{ ms}$ (no API charge) \\
+\textbf{Stage 2: Kept R1+ (LME 400, 3 runs)} & 3.66 / Q & 13,443 (35.7\% $\rightarrow$ 78.5\%c) & 398 & \$0.000937 / \$0.001874 per Q & $10.7\times$ input \& $2.3\times$ output vs.\ R1; cache warm-up cuts off-peak run bill \$0.58 $\rightarrow$ \$0.25 \\
+\textbf{Stage 2: Kept R1+ (LoCoMo 1,886, v2.0)} & 3.70 / Q & 14,159 (61.3\%c) & 351 & \$0.000973 / \$0.001946 per Q & $11.1\times$ input \& $2.1\times$ output vs.\ R1 (\$1.83 off-peak / \$3.67 peak total) \\
+\textbf{Stage 2: Open Dense (DeepSeek, $n = 400$)} & 1.00 / Q & 3,214 (33.7\%c avg) & 167 & \$0.000389 / \$0.000778 per Q & Standalone ARVB $p_{50} = 2.53\text{ ms}$ CPU; zero controller calls \\
+\textbf{Stage 2: Open Dense (GLM-4.5-Air, $n = 400$)} & 1.00 / Q & 3,230 (5.7\%c) & 301 & \$0.000686 / Q (SiliconFlow) & Fixed SiliconFlow tariff (1.00 in / 6.00 out RMB/1M); \nolinkurl{enable_thinking = true} \\
+\textbf{Stage 3: Desktop Sim. (Companion, 30d)}* & 7,200 chat + bg & 832 / turn (39.1\%c) & 85 / turn & \textbf{$1.02` / `$2.01 per mo} & Synthetic 14,400-turn store (2.12 MB disk, 7.72 ms mean / 15.87 ms $p_{95}$ CPU). Off-peak: \$0.85 chat + \$0.16 bg consol + \$0.01 embed = \$1.02. Peak: \$1.69 chat + \$0.31 bg + \$0.01 embed = \$2.01. \\
+\textbf{Stage 3: Desktop Sim. (Roleplay, 30d)}* & 7,200 chat + bg & 1,675 / turn (51.3\%c) & 185 / turn & \textbf{$1.74` / `$3.45 per mo} & Synthetic 50k-char persona (4.22 MB disk, 10.56 ms mean / 27.11 ms $p_{95}$ CPU). Off-peak: \$1.56 chat + \$0.16 bg consol + \$0.02 embed = \$1.74. Peak: \$3.12 chat + \$0.31 bg + \$0.02 embed = \$3.45. \\
+\bottomrule\end{tabular}
+\vspace{3pt}\parbox{\linewidth}{\scriptsize \emph{Note:} Every Stage 3 chat component reproduces directly from $C_{\text{chat}} = 7{,}200 \times [T_{\text{in}}(h \cdot r_{\text{hit}} + (1-h) r_{\text{miss}}) + T_{\text{out}} r_{\text{out}}]/10^6$ (\$0.85 / \$1.69 Companion; \$1.56 / \$3.12 Roleplay), plus separately itemized background sleep consolidation (1.18 / 2.24 RMB) and embedding calls (0.05 / 0.12 RMB). Stage 3 models synthetic 30-day workloads assuming $100\%$ static-prefix alignment, not live end-user telemetry. Widening from Kept R1 to Kept R1+ multiplies input tokens $10.7\times\text{--}11.1\times$ and output tokens $2.1\times\text{--}2.3\times$ ($4.0\times\text{--}4.5\times$ USD at observed cache rates).}
+\end{table}
+
+\subsection{Prospective Unseen External Validation (PersonaMem-v2 and CodeMemo SE Logs)}\label{sec:6.4}
+To address retrospective development-contact history (Section~\ref{sec:5.1}) and test domain transfer across both intermediate-to-high forward skew and real software-engineering logs, we evaluated \textbf{locked Algorithm~\ref{alg:arvb}} (zero parameter or regex edits) prospectively on two never-previously-inspected public benchmarks (Table~\ref{tab:11}).
+
+\begin{table}[t]
+\centering
+\caption{Prospective unseen external validation of locked ARVB (zero post-lock tuning, Okapi BM25, $B = 3{,}600$, DeepSeek-Flash)}
+\label{tab:11}
+\scriptsize
+\begin{tabular}{p{0.142\linewidth} p{0.141\linewidth} p{0.120\linewidth} p{0.110\linewidth} p{0.125\linewidth} p{0.241\linewidth}}\toprule
+Prospective Unseen Benchmark & Corpus Skew $\rho$ (Gate Active) & Raw BM25 & Sym. Q-Window & Locked ARVB & Diagnostic Variant \& Paired Significance \\ \midrule
+\textbf{UPenn PersonaMem-v2 32k} (200 distinct personas, \textbf{exact 4-way MCQ, 0 LLM judge}) & 3.17--8.86x med $4.97\times$; (144/200 post-guard; 199/200 skew) & 42.50\% (85/200, [35.9, 49.4]); Gold snippet in ctx: 31.0\% & 44.00\% (88/200, [37.3, 50.9]); Gold snippet: 35.5\% & \textbf{44.50\%} (89/200, [37.8, 51.4]); \textbf{Gold snippet: 48.0\% (+17.0 pt)} & ARVB w/o IsAsstRecall guard: 43.50\% (87/200, gold snippet 51.5\%). Raw vs.\ Locked ARVB: 19/15 ($+2.00$ pt, exact $p = 0.608$, n.s.). Native API max prompt 3,672 tok (0 over cap). \\
+\textbf{CodeMemo SE Logs (All 3 Projects)} (66 Claude Code sessions, 153 SE Qs) & Mixed (0.34x, 0.45x, 3.05x); (0/153 active; \textbf{153/153 byte-identical to raw}) & 62.75\% (96/153, [54.9, 70.0]) & \textbf{66.01\%} (101/153, [58.2, 73.0]) & \textbf{62.75\%} (exact safe bypass) & Forced ARVB (gate disabled): 63.40\% (97/153, 12/11, $p = 1.00$). Raw vs.\ Sym. Q-Window: 11/6 ($+3.27$ pt, exact $p = 0.332$). \\
+Sub-project project\_01\_cli\_tool ($n = 50$, forward SE skew) & $3.05\times$ (aAvg = 447c < 550) & 84.00\% (42/50) & 90.00\% (45/50, +6.0 pt) & 84.00\% (bypassed) & Forced ARVB: \textbf{92.00\% (46/50, +8.00 pt over raw)} \\
+Sub-project project\_02\_multi\_repo\_tool ($n = 53$, reverse SE skew) & \textbf{$0.34\times$} (tool\_result in user) & 56.60\% (30/53) & \textbf{62.26\%} (33/53, +5.7 pt) & 56.60\% (safe bypass) & Forced ARVB: \textbf{54.72\% (29/53, -1.89 pt degradation)} \\
+Sub-project project\_03\_memory\_system ($n = 50$, reverse SE skew) & \textbf{$0.45\times$} (tool\_result in user) & \textbf{48.00\%} (24/50) & 46.00\% (23/50, -2.0 pt) & 48.00\% (safe bypass) & Forced ARVB: \textbf{44.00\% (22/50, -4.00 pt degradation)} \\
+\bottomrule\end{tabular}
+\end{table}
+
+Both prospective evaluations reveal clear, non-trivial external boundaries that no retrospective split could expose:
+
+\begin{enumerate}
+\item \textbf{Upstream retrieval ceilings and forget-constraints on PersonaMem-v2.} On $200$ completely independent unseen personas graded without an LLM judge, locked ARVB immediately lifts gold preference-snippet survival inside the $3{,}600$-token pack by \textbf{$+17.0$ percentage points} (31.0\% to 48.0\%; 51.5\% without the \texttt{IsAsstRecall} guard, confirming that the lexical recommend/suggest regex over-triggers on $55/200$ implicit personalization queries). Yet end-to-end 4-way MCQ accuracy moves by only $+2.00$ points (42.50\% to 44.50\%, exact $p = 0.608$, n.s.). Category breakdown exposes two structural causes: first, turn-level BM25 misses \textasciitilde{}48\% of implicit semantic preference turns before conditioning even runs (capping downstream accuracy regardless of packing); second, on the 50 ask\_to\_forget queries (where the system is penalized for acting on superseded habits), surfacing additional historical user turns slightly lowers accuracy (19/50 to 17/50), offsetting gains on factual traits (health\_and\_medical\_conditions 3/23 to 6/23, anti\_stereotypical\_pref 11/30 to 13/30). Post-retrieval budgeting therefore amplifies recall only when upstream search retrieves relevant evidence and task semantics reward surfacing user history.
+\item \textbf{Reverse-skew safety in real software-engineering agent logs (CodeMemo).} Across $66$ real Claude Code multi-session transcripts, project\_01\_cli\_tool shows forward assistant skew ($\rho = 3.05\times$, $\mu_{\text{asst}} = 447\text{ c}$), where forcing ARVB raises SE QA accuracy by $+8.00$ points (84.0\% to 92.0\%). By contrast, the two large repositories (project\_02 and project\_03, $66{,}740$ turns) exhibit \textbf{real-world reverse skew} ($\rho = 0.34\times$ and $0.45\times$) because verbose tool\_result file reads and grep outputs serialize under role = "user". Disabling the corpus-adaptive gate degrades \emph{both} reverse-skew repositories (-1.89 pt on P2 and -4.00 pt on P3; combined $52.43\%$ down to $49.51\%$), whereas locked Algorithm~\ref{alg:arvb} produces \textbf{$153/153$ byte-identical safe bypass}. In contrast, Sym. Q-Window (which trims long tool\_result user payloads to focused $460$-character spans) lifts project\_02 by $+5.66$ points (56.60\% to 62.26\%, overall $66.01\%$). This yields an actionable software-engineering design rule: \textbf{post-retrieval compression must target whichever message role carries the verbose payload (assistant replies in chat assistants, vs.\ tool-result payloads in coding agents), and corpus-adaptive gating is mandatory to prevent reverse-skew regressions.}
+\end{enumerate}
+
+\section{Discussion, Error Analysis, and Engineering Implications}\label{sec:7}
+\subsection{Post-Hoc Residual Error Analysis}\label{sec:7.1}
+All residual checks ran post-hoc on frozen $D_{\text{test}}$ logs with zero follow-up code edits. Across three Kept R1+ runs on LongMemEval\_S ($n = 400$), $338$ items ($84.50\%$) pass all three runs, $22$ ($5.50\%$) pass two, $17$ ($4.25\%$) pass one, and \textbf{$23$ items ($5.75\%$) miss all three runs} (Table~\ref{tab:12}). Nineteen of those $23$ persistent misses ($82.6\%$) concentrate in multi-part synthesis categories: multi-session ($11$) and temporal-reasoning ($8$), while the other four categories record one persistent miss each. Inspecting prompt bundles across the $21$ answerable persistent misses shows that \textbf{$12 / 21$ ($57.1\%$) already contained key answer terms inside the prompt}, whereas $9 / 21$ ($42.9\%$) missed cross-session retrieval altogether. Because keyword presence alone does not guarantee complete relational or temporal sufficiency without an oracle-evidence intervention, we classify these $12$ cases conservatively as \emph{key-term-delivered residual misses} instead of assuming pure reader failure. On LoCoMo ($n = 1{,}886$), the $267$ v2.0 misses distribute across 1\_multi-hop ($77$), 4\_single-hop ($67$), 5\_adversarial ($51$), 2\_temporal ($42$), and 3\_open-domain ($30$).
+
+\begin{table}[t]
+\centering
+\caption{Post-hoc frozen $D_{\text{test}}$ stability bands and residual miss breakdown}
+\label{tab:12}
+\scriptsize
+\begin{tabular}{p{0.152\linewidth} p{0.136\linewidth} p{0.097\linewidth} p{0.111\linewidth} p{0.404\linewidth}}\toprule
+Benchmark \& Tier & Band & Count & Share (\%) & Dominant Categories \& Evidence Presence \\ \midrule
+LME $D_{\text{test}}$ (400, 3 runs) & Pass 3/3 / 2/3 / 1/3 & 338 / 22 / 17 & 84.5 / 5.5 / 4.3 & Post-hoc 2-of-3 stability 90.0\% (360/400); 39 stochastic edge items \\
+LME $D_{\text{test}}$ (400, 3 runs) & \textbf{Persistent 0/3 misses} & \textbf{23} & \textbf{5.75} & multi-session (11) + temporal-reasoning (8) = 82.6\%; 12/21 (57.1\%) key terms in prompt vs.\ 9/21 (42.9\%) missed recall \\
+LoCoMo $D_{\text{test}}$ (1,886, 1 run) & Residual misses (v2.0) & 267 & 14.16 & 1\_multi-hop (77), 4\_single-hop (67), 5\_adversarial (51), 2\_temporal (42), 3\_open-domain (30) \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Synthesis of Negative and Boundary Findings}\label{sec:7.2}
+Following empirical software engineering reporting standards \citep{ralph2021}, Table~\ref{tab:13} catalogs six negative, null, or boundary outcomes from this study. Taken together, these negative results converge on a single engineering principle: \textbf{preserving complete, accurately attributed source evidence under clean budget contracts outperforms complex downstream heuristics or secondary LLM arbitration.} Both the bicameral arbiter (extra LLM call yielding $\le 0$ net gain) and the \texttt{presentation.js} rule set (P1--P5, all exact $p \ge 0.250$ on structured stores) added code complexity without delivering verified lift once write-path truncation was repaired. Conversely, small silent truncation bugs (clipping timeline spines to $48$ characters, dropping $87\%$ to $81\%$; batching sessions at write time, losing $61.5\%$ of sessions; or forcing role-asymmetric compression onto reverse-skew coding-agent logs, losing $-1.89$ to $-4.00$ points on CodeMemo) caused immediate, measurable accuracy loss. Reporting these failures alongside positive results defines clear deployment boundaries for practitioners.
+
+\begin{table}[t]
+\centering
+\caption{Negative findings, retired designs, and empirical scope boundaries}
+\label{tab:13}
+\scriptsize
+\begin{tabular}{p{0.179\linewidth} p{0.430\linewidth} p{0.311\linewidth}}\toprule
+Finding & Observed Outcome & Engineering \& Reporting Action \\ \midrule
+1. Bicameral Arbiter (R1 + R1+ $\rightarrow$ Arbiter) & Disagreement net gain $\le 0$ on $D_{\text{dev}}$ (0 on legacy A/B; Tight 76\%, Deep 84\%, Arbiter 83\% on rebuilt LoCoMo) at $1.5\times\text{--}2\times$ spend & Retired prior to $D_{\text{test}}$; report the two tiers directly \\
+2. Silent Spine Stub Regression & Clipping timeline spines to $48$ chars dropped LoCoMo $D_{\text{dev}}$ from 87\% to 81\% (1\_multi-hop fell to 28.6\%) across 81/100 items & Resolved via \texttt{strictNoTruncate} on spines (restored 88.0\% pre-fix $D_{\text{dev}}$) \\
+3. Non-Reasoning Dev Check (Qwen2.5-72B) & LME BM25 $D_{\text{dev}}$ (68\% raw, 66\% ARVB, 67\% Full Layer A, $p = 1.00$); no improvement observed on this configuration & Removed overbroad "proven capacity boundary" claim; kept scoped to observed dev check \\
+4. Exploratory Formatting Rules (P1--P5) & No single rule or full \texttt{presentation.js} reached $p < 0.05$ in same-SHA ablations (exact $p \ge 0.250$, CIs up to $\pm 7.5$ pt) or open-retriever steps ($p = 0.137\text{--}0.424$) & Demoted \texttt{presentation.js} to negative-result exploratory module; centered paper on ARVB \\
+5. Prospective Retrieval \& Forget Limits (PersonaMem-v2) & Locked ARVB raised gold-snippet retention +17.0 pt (31.0\% $\rightarrow$ 48.0\%), yet BM25 4-way MCQ accuracy rose only +2.00 pt (42.5\% $\rightarrow$ 44.5\%, $p = 0.608$) due to \textasciitilde{}48\% lexical recall ceiling and ask\_to\_forget penalties & Reported full unconditional prospective result; scoped ARVB to retrieval-sufficient factual recall \\
+6. Reverse-Skew SE Logs \& Adversarial Flip & Forcing ARVB without gating hurt reverse-skew CodeMemo SE logs (-1.89 / -4.00 pt); wider Kept R1+ lost -3.78 pt (8/10 LoCoMo convs, perm $p = 0.0078$) on adversarial abstention & Retained corpus-adaptive gate (153/153 safe bypass on CodeMemo); documented tight-budget abstention edge \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Practical Implications for Software and Systems Builders}\label{sec:7.3}
+Four concrete software engineering practices follow directly from our controlled experiments, prospective external tests, and 16-module engine audit:
+
+\begin{enumerate}
+\item \textbf{Audit ingest completeness and glue-layer invariants before upgrading models.} Across $510$ stores, multi-session batching silently lost $61.5\%$ of sessions and misbound $29.47\%$ of facts, coinciding with a $+10$-point downstream gap on $D_{\text{dev}}$ ($p = 0.0525$), while our static audit caught over $60$ edge-case defects (UTF-8 chunk slicing, unaligned binary vectors, leap-day calendar rollovers, and HTTP 402 retry loops; Table~\ref{tab:3}). Shipping a fast deterministic regression harness (39 offline checks in $< 0.4\text{ s}$) catches silent data corruption far more reliably than end-to-end benchmark averages.
+\item \textbf{Match post-retrieval compression direction to measured corpus skew.} On raw-turn user-assistant pipelines where $\rho \ge 2.0$ and $\mu_{\text{asst}} \ge 550$, role-priority re-ranking ($\alpha = 1.15$) is the dominant causal mechanism, driving $+7.00$ points by itself over symmetric focused windowing, while user non-truncation protects preference queries and \texttt{IsAsstRecall} protects assistant-recall queries (Section~\ref{sec:6.1}). Conversely, in developer-assistant logs where tool\_result outputs invert skew ($\rho = 0.34\times\text{--}0.45\times$), teams must gate off assistant-only compression or apply query-focused windowing to verbose tool payloads instead.
+\item \textbf{Enforce strict budget contracts and account for BPE variance.} Subtracting fixed headers and auxiliary blocks before turn packing, guarding item-0 overflow, and using sign-safe score boosts eliminates algorithmic budget leaks (0/400 estimated violations). Where hard API token ceilings cannot tolerate a $0.50\%\text{--}0.75\%$ symbol-heavy BPE tail, builders should inject a native tokenizer callback into Algorithm~\ref{alg:arvb}.
+\item \textbf{Right-size multi-step search to query risk and budget for cache physics.} Widening single-pass recall ($\le$ 900 tokens) to multi-step search ($\le$ 6,000 tokens) multiplies input tokens $11\times$ and degrades adversarial abstention across $8/10$ LoCoMo conversations (perm $p = 0.0078$). Desktop assistants should default to tight single-pass retrieval with byte-stable prefixes (exploiting prefix caching instead of chasing brittle prompt heuristics) and escalate to multi-step search selectively on multi-session or multi-hop queries.
+\end{enumerate}
+
+\section{Threats to Validity}\label{sec:8}
+We organize study threats under the four validity classes of \citet{wohlin2012}.
+
+\textbf{Construct Validity.} Open-ended LongMemEval\_S, LoCoMo, and CodeMemo scores rely on one automated judge (Qwen/Qwen2.5-72B-Instruct) because commercial GPT-4o API access was unavailable; prospective PersonaMem-v2 mitigates this with exact 4-way MCQ matching (zero judge). Cross-family LLM agreement (deepseek-chat vs.\ Qwen2.5-72B) was high ($\kappa = 0.8979$), and a single-author blinded check ($n = 100$) found $-2.0$ points delta ($p = 0.724$). Because a single author scored that check, 13 unanswerable items were re-blinded after fixing an HTML trap-label rendering bug, LoCoMo agreement was moderate ($\kappa = 0.4318$), and a non-significant $p = 0.724$ does not prove absence of bias, independent two-annotator human verification remains essential future work. In CodeMemo and PersonaMem-v2, our \texttt{IsAsstRecall} regex over-triggered on $55/200$ implicit preference queries; tightening advice vs.\ recall phrasing is left for future versions. Stage 3 desktop totals (\$1.02--\$3.45/mo) model synthetic 30-day loads assuming $100\%$ static-prefix alignment and exclude model weights and OS runtime RAM.
+
+\textbf{Internal Validity.} Pre-split debugging inspected legacy Kept 4.0 failures across all $2{,}486$ LongMemEval\_S and LoCoMo items. Excluding the $11$ named items ($D_{\text{test}}^{\text{audit\_named}}$) leaves scores stable (+0.96 pt LME, -0.01 pt LoCoMo), yet cannot erase prior contact; we therefore classify those two benchmarks as retrospective evaluations and supplement them with unseen prospective validation (PersonaMem-v2 and CodeMemo). Comparing Kept R1 vs.\ Kept R1+ changes budget and multi-step loops jointly, and legacy Kept 4.0 used unpatched stores; both are reported strictly as joint configuration effects. On balanced LoCoMo $D_{\text{dev}}$, bm25\_raw and bm25\_arvb generated byte-identical prompts, so small score shifts (73 $\rightarrow$ 69, 63 $\rightarrow$ 64) reflect single-run generation stochasticity rather than code divergence.
+
+\textbf{External Validity.} Positive end-to-end ARVB gains were replicated on DeepSeek-Flash and zai-org/GLM-4.5-Air over session-level dense retrieval on LongMemEval\_S, whereas non-reasoning Qwen2.5-72B showed no lift on BM25 $D_{\text{dev}}$ (68\% to 66\%/67\%, $p = 1.00$), PersonaMem-v2 turn-level BM25 hit an upstream lexical recall ceiling (+2.00 pt, $p = 0.608$), and reverse-skew CodeMemo SE logs required corpus-adaptive gating to avoid degradation. Open-retriever baselines include uniform clipping, symmetric focused windowing, sentence-BM25, equal per-session quota, and skip-to-fit, while GPU neural prompt compressors (LLMLingua-2, RECOMP) remain future matched-resource comparisons. Layer B storage/index code remains closed-source and is evaluated as an auditable industrial case rather than third-party rebuildable ingest code.
+
+\textbf{Conclusion Validity.} On LongMemEval\_S, Sym. Q-Window ($76.17\% \pm 1.13\%$), Kept R1+ ($89.58\% \pm 0.52\%$), and legacy Kept 4.0 ($85.83\% \pm 0.38\%$) ran across three full repeated runs (mean $\pm$ SD), whereas ARVB w/o lex bonus (partial second repeat $192/232 = 82.76\%$ prior to DeepSeek API balance exhaustion), Full ARVB, F1--F4 factor splits, and LoCoMo $D_{\text{test}}$ ($n = 1{,}886$) are single-run evaluations bounded by API credit. Because LoCoMo nests inside $k = 10$ simulated conversations, we supplement item-level tests with $k = 10$ exact paired permutation tests and cluster bootstrap intervals, while noting that $k = 10$ remains a small cluster sample. Single-variable ablations ($n = 100$) carry wide paired-difference CIs ($\pm 3.9\text{--}7.5$ pt) and lack family-wise Holm correction; secondary comparisons (such as Sent-BM25 vs.\ Full ARVB at $p = 0.0212$) should be interpreted alongside the larger primary effects ($p \le 0.0014$).
+
+\section{Conclusion}\label{sec:9}
+This study examined how post-retrieval turn selection and budget contracts govern accuracy in long-horizon conversational QA across raw-turn open retrievers, a serverless desktop memory engine, and prospective unseen benchmarks. When assistant replies run $4.97\times\text{--}8.4\times$ longer than user turns, role-blind packing drops $28.3\%$ of retrieved gold turns before decoding, while uniform clipping breaks assistant recall by $> 33$ points. Formalizing Adaptive Role-Asymmetric Verbosity Budgeting (ARVB) under a strict hard-budget contract ($p_{50} = 2.53\text{ ms}$ pure CPU, $0.50\%$ real-BPE overflow) recovers $+4.50$ to $+20.50$ points on LongMemEval\_S, with 4-arm factor splitting isolating role-priority re-ranking ($\alpha = 1.15$) as the primary causal driver ($+7.00$ points alone over symmetric focused windowing). Across same-version desktop ablations and two prospective external datasets (PersonaMem-v2 and real CodeMemo Claude Code logs), we establish sharp operational boundaries: session-complete pre-extracted fact stores reduce observable turn-skew pressure on wide budgets, exploratory P1--P5 formatting rules remain unverified (exact $p \ge 0.250$), upstream lexical recall ceilings bound turn-level BM25 on implicit personas, and reverse-skew coding-agent logs ($\rho = 0.34\times\text{--}0.45\times$) require corpus-adaptive gating to prevent regression. Future work should add independent multi-annotator human grading, matched-latency neural compressor baselines, and a $2 \times 2$ budget-by-controller decomposition.
+
+\section*{Declarations}
+\textbf{Funding.} No funding was received for conducting this study.
+
+\textbf{Competing Interests.} The author develops the commercial Kept desktop software evaluated as an auditable industrial case (Layer B). Its storage and index core remains closed-source and is audited here as a falsifiable system without claiming third-party write-path rebuildability. All post-retrieval conditioning code (ARVB and \texttt{presentation.js}), open-retriever harnesses, split indices, prospective manifests, and per-item graded predictions are publicly released for non-commercial academic research and reproduction under CC BY-NC 4.0 (Layer A).
+
+\textbf{Data and Code Availability.} The complete Layer A replication bundle (198 SHA-256-indexed artifacts under r1\_v2\_release/, CC BY-NC 4.0 non-commercial license, zero proprietary files) is published at \url{https://github.com/YanXue54/kept-eval} under fixed release tag v2.0-sci-submission (prior legacy Kept 2.5 and 4.0 verification materials remain archived on the same repository for historical auditability). Source dialogue corpora are publicly distributed by the authors of LongMemEval \citep{wu2025}, LoCoMo \citep{maharana2024}, PersonaMem-v2 \citep{jiang2025personamem}, and CodeMemo \citep{codememo2026}.
+
+\textbf{Author Contributions.} Guangjin Zhang conceived the study, implemented the conditioning layer, engine repairs, and evaluation harnesses, executed all experiments and statistical audits, and wrote the manuscript.
+
+\textbf{Use of AI-Assisted Technologies.} Generative AI tools were used during manuscript preparation for English language editing, LaTeX formatting, plotting scripts, and structured pre-submission critical review checks. All algorithm implementations, statistical tests, raw execution logs, and scientific claims were independently verified against disk artifacts by the author, who assumes full responsibility for the work.
+
+\bibliographystyle{plainnat}
+\bibliography{references_v2}
+
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+\section{Appendix}\label{sec:appendix}
+\subsection{Contamination Stress Test ($D_{\text{test}}^{\text{clean\_strict}}$, Not Used for Claims)}\label{sec:a.1}
+\emph{Relative to full $D_{\text{test}}$ ($n = 2{,}286$), $D_{\text{test}}^{\text{audit\_named}}$ drops the $11$ explicitly inspected items ($9$ LME, $2$ LoCoMo; $n = 2{,}275$), and $D_{\text{test}}^{\text{clean\_strict}}$ drops an additional $366$ legacy-missed items ($11 + 366 = 377$ total removed: $58$ LME leaving $342$, and $319$ LoCoMo leaving $1{,}567$). Its higher score measures upward selection bias from failure filtering and supports no system claims.}
+
+On $D_{\text{test}}^{\text{clean\_strict}}$, LongMemEval\_S ($n = 342$) reaches $94.44\%$, $94.74\%$, and $95.03\%$ across Kept R1+ Runs 1--3 ($90.06\%$ for Kept R1). LoCoMo ($n = 1{,}567$) reaches $95.41\%$ for Kept R1+ v2.0 ($95.72\%$ for v1.1 check, $92.02\%$ for Kept R1 v2.0), showing $+5$ to $+10$ points of artificial upward bias over full $D_{\text{test}}$.
+
+\subsection{Per-Category, Per-Conversation Cluster, and Regex Specifications}\label{sec:a.2}
+\begin{table}[t]
+\centering
+\caption{LongMemEval\_S $D_{\text{test}}$ ($n = 400$, unified v2.0) category breakdown}
+\label{tab:a1}
+\scriptsize
+\begin{tabular}{p{0.199\linewidth} p{0.130\linewidth} p{0.130\linewidth} p{0.130\linewidth} p{0.130\linewidth} p{0.161\linewidth}}\toprule
+Category ($n$) & Kept R1 (1 run) & Kept R1+ Run 1 & Kept R1+ Run 2 & Kept R1+ Run 3 & Kept R1+ 3-Run Mean $\pm$ SD \\ \midrule
+single-session-assistant (45) & 77.78\% (35/45) & 97.78\% (44/45) & 95.56\% (43/45) & 97.78\% (44/45) & 97.04\% $\pm$ 1.28\% \\
+single-session-user (56) & 98.21\% (55/56) & 96.43\% (54/56) & 96.43\% (54/56) & 96.43\% (54/56) & 96.43\% $\pm$ 0.00\% \\
+knowledge-update (62) & 96.77\% (60/62) & 93.55\% (58/62) & 93.55\% (58/62) & 95.16\% (59/62) & 94.09\% $\pm$ 0.93\% \\
+temporal-reasoning (107) & 83.18\% (89/107) & 87.85\% (94/107) & 88.79\% (95/107) & 86.92\% (93/107) & 87.85\% $\pm$ 0.94\% \\
+single-session-preference (24) & 75.00\% (18/24) & 83.33\% (20/24) & 91.67\% (22/24) & 79.17\% (19/24) & 84.72\% $\pm$ 6.37\% \\
+multi-session (106) & 73.58\% (78/106) & 81.13\% (86/106) & 82.08\% (87/106) & 85.85\% (91/106) & 83.02\% $\pm$ 2.50\% \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{LoCoMo $D_{\text{test}}$ ($n = 1{,}886$, unified v2.0) category breakdown across tiers}
+\label{tab:a2}
+\scriptsize
+\begin{tabular}{p{0.223\linewidth} p{0.206\linewidth} p{0.212\linewidth} p{0.280\linewidth}}\toprule
+Category ($n$) & Kept R1 (v2.0, 1 run) & Kept R1+ (v2.0, 1 run) & Kept R1+ minus Kept R1 \\ \midrule
+1\_multi-hop (268) & 60.07\% (161/268) & 71.27\% (191/268) & +11.20 pt \\
+2\_temporal (305) & 84.26\% (257/305) & 86.23\% (263/305) & +1.97 pt \\
+3\_open-domain (91) & 57.14\% (52/91) & 67.03\% (61/91) & +9.89 pt \\
+4\_single-hop (799) & 88.24\% (705/799) & 91.61\% (732/799) & +3.37 pt \\
+5\_adversarial (423) & \textbf{91.73\%} (388/423) & 87.94\% (372/423) & \textbf{-3.78 pt (8/24, $p = 0.0080$)} \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{LoCoMo Kept R1+ version sensitivity (v1.1 vs.\ v2.0, $n = 1{,}886$)}
+\label{tab:a3}
+\scriptsize
+\begin{tabular}{p{0.235\linewidth} p{0.198\linewidth} p{0.198\linewidth} p{0.290\linewidth}}\toprule
+Metric / Category ($n$) & v1.1 (\texttt{7ed14c86}) & v2.0 (\texttt{83b8d9be}) & v2.0 minus v1.1 \\ \midrule
+Overall $D_{\text{test}}$ (1,886) & 85.84\% (1,619/1,886) & 85.84\% (1,619/1,886) & 0.00 pt (b = c = 59, exact $p = 1.00$) \\
+Cat 1--4 Answerable (1,463) & 85.17\% (1,246/1,463) & 85.24\% (1,247/1,463) & +0.07 pt (+1 item) \\
+1\_multi-hop (268) & 75.75\% (203/268) & 71.27\% (191/268) & -4.48 pt (-12 items) \\
+2\_temporal (305) & 84.92\% (259/305) & 86.23\% (263/305) & +1.31 pt (+4 items) \\
+3\_open-domain (91) & 67.03\% (61/91) & 67.03\% (61/91) & 0.00 pt \\
+4\_single-hop (799) & 90.49\% (723/799) & 91.61\% (732/799) & +1.12 pt (+9 items) \\
+5\_adversarial (423) & 88.18\% (373/423) & 87.94\% (372/423) & -0.24 pt (-1 item) \\
+Mean input tokens / Q (cache \%) & 13,633 (42.3\%) & 14,159 (61.3\%) & +3.86\% input tok; -24.5\% realized USD via higher cache hit \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{LoCoMo per-conversation ($k = 10$ independent clusters) paired comparison under unified v2.0 (Kept R1 vs.\ Kept R1+)}
+\label{tab:a4}
+\scriptsize
+\begin{tabular}{p{0.181\linewidth} p{0.248\linewidth} p{0.248\linewidth} p{0.242\linewidth}}\toprule
+Conversation Cluster & All (n) R1 / R1+ ($\Delta$) & Cat 1--4 (n) R1 / R1+ ($\Delta$) & Cat 5 Adv. (n) R1 / R1+ ($\Delta$) \\ \midrule
+conv-26 & 191: 84.82 / 88.48 (+3.66) & 146: 82.88 / 90.41 (+7.53) & 45: 91.11 / 82.22 (-8.89) \\
+conv-30 & 101: 85.15 / 85.15 (0.00) & 77: 84.42 / 87.01 (+2.60) & 24: 87.50 / 79.17 (-8.33) \\
+conv-41 & 182: 88.46 / 90.66 (+2.20) & 143: 86.71 / 90.21 (+3.50) & 39: 94.87 / 92.31 (-2.56) \\
+conv-42 & 248: 78.63 / 82.26 (+3.63) & 191: 75.39 / 80.10 (+4.71) & 57: 89.47 / 89.47 (0.00) \\
+conv-43 & 228: 78.51 / 82.89 (+4.39) & 167: 75.45 / 82.04 (+6.59) & 61: 86.89 / 85.25 (-1.64) \\
+conv-44 & 152: 84.21 / 84.87 (+0.66) & 118: 79.66 / 82.20 (+2.54) & 34: 100.00 / 94.12 (-5.88) \\
+conv-47 & 181: 84.53 / 88.40 (+3.87) & 142: 85.21 / 90.14 (+4.93) & 39: 82.05 / 82.05 (0.00) \\
+conv-48 & 224: 84.82 / 85.27 (+0.45) & 180: 81.67 / 82.78 (+1.11) & 44: 97.73 / 95.45 (-2.27) \\
+conv-49 & 185: 83.24 / 86.49 (+3.24) & 148: 79.73 / 85.81 (+6.08) & 37: 97.30 / 89.19 (-8.11) \\
+conv-50 & 194: 79.90 / 85.57 (+5.67) & 151: 76.16 / 84.77 (+8.61) & 43: 93.02 / 88.37 (-4.65) \\
+\textbf{Cluster Macro ($k = 10$)} & \textbf{83.23 / 86.00 (+2.78 $\pm$ 1.88; 9/10, perm $p = 0.0039$)} & \textbf{80.73 / 85.55 (+4.82 $\pm$ 2.41; 10/10, perm $p = 0.0020$)} & \textbf{91.99 / 87.76 (-4.23 $\pm$ 3.43; 0/10 R1+, 8/10 R1, perm $p = 0.0078$)} \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact deterministic regular-expression guards in Layer A (ARVB and exploratory \texttt{presentation.js})}
+\label{tab:a5}
+\scriptsize
+\begin{tabular}{p{0.17\linewidth} p{0.55\linewidth} p{0.20\linewidth}}\toprule
+Identifier & Pattern (Case-Insensitive; English core; CJK branches in \texttt{presentation.js}) & Scope \& Disclosure \\ \midrule
+\texttt{IsAsstRecall} (ARVB) & {\scriptsize\nolinkurl{/(assistant|recommend|suggest|advice|tips\b|recipe|wrote|explained|you\s+(?:said|told|gave|recommended|suggested|listed|mentioned)|list\s+of|what\s+did\s+you)/i}} & Bypasses ARVB on assistant-content queries (Section~\ref{sec:6.4} notes over-trigger on $55/200$ implicit preference prompts) \\
+\nolinkurl{TEMPORAL_INTERVAL_RE} (P2, exploratory) & {\scriptsize\nolinkurl{/\b(how\s+many\s+(?:days?|weeks?|months?|years?)|how\s+long|(?:days?|weeks?|months?|years?|time|passed|elapsed|long|interval|gap|span|period|duration)\s+between\s+.+\s+and\s+|days?\s+ago|weeks?\s+ago|months?\s+ago|days?\s+passed|days?\s+after|days?\s+before|since\s+when|before\s+or\s+after|which\s+.+\s+(?:first|earlier|later|before|after)|order\s+of|chronological|earliest\s+to\s+latest|latest\s+to\s+earliest|from\s+first\s+to\s+last|how\s+old|take\s+(?:for\s+me\s+)?to\b)\b/i}} & Exploratory P2 calendar table (negative result, Section~\ref{sec:4.2}) \\
+\texttt{COUNTING\_ENUM\_RE} (P3, exploratory) & {\scriptsize\nolinkurl{/\b(how\s+many|how\s+much|in\s+total|altogether|combined|sum\s+of|total\s+(?:number|days?|hours?|amount|cost|spent|distance|miles?|books?|plants?|items?|times?)|count\s+of|list\s+all|all\s+the\s+\w+s\b|what\s+is\s+the\s+order|chronological|earliest\s+to\s+latest|latest\s+to\s+earliest|how\s+often|compare|other\s+than|besides|what\s+else)\b/i}} & Exploratory P3 counting summary (negative result; contains dev-error-motivated nouns such as books?/plants?, unused by ARVB) \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Replication Artifact and Experiment Tag Mapping}\label{sec:a.3}
+Table~\ref{tab:a6} maps study components to frozen files, run tags, and full SHA-256 verification metadata in the published Layer A replication package (\nolinkurl{r1_v2_release/MANIFEST_SHA256.json}, tag v2.0-sci-submission). Proprietary Layer B core files and API credentials are excluded by automated export guards.
+
+\begin{table}[t]
+\centering
+\caption{Mapping of study components to verification artifacts and cryptographic digests}
+\label{tab:a6}
+\scriptsize
+\begin{tabular}{p{0.225\linewidth} p{0.428\linewidth} p{0.267\linewidth}}\toprule
+Study Component & Artifact / Run Tag in Published Release (r1\_v2\_release/) & Verification Digest / Notes \\ \midrule
+Retrospective split \& protocol docs & \nolinkurl{preregistration/PREREGISTRATION_PROTOCOL_V1.md}, \nolinkurl{PREREGISTRATION_ADDENDUM_V1.1.md}, \nolinkurl{splits/disjoint_split_seed20261202.json} & Full file SHA-256 digests archived in \nolinkurl{MANIFEST_SHA256.json} \\
+Unified Kept engine snapshot (v2.0) & \nolinkurl{git commit 163c5b7} (16-file bundle hash logged in every \texttt{run\_summary.json}) & {\ttfamily\seqsplit{83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed}} \\
+Layer A strict-budget source \& harnesses & \texttt{presentation.js}, \nolinkurl{layer_a_scripts/eval_open_retriever_plugin.js}, \nolinkurl{layer_a_scripts/eval_open_dense_plugin.js} & CC BY-NC 4.0 (non-commercial); zero proprietary imports; strict budget \\
+Offline forensic \& BPE tokenizer audit (Tables 4, 8--10) & \nolinkurl{audit_metrics/p0_p1_forensic_audit_v5.json}, \nolinkurl{audit_metrics/arvb_sensitivity_cpu_400.json} & cl100k\_base/o200k\_base BPE audit, separate latencies, $k = 10$ clusters \\
+Write-path 510-store audit \& regression check (Tables 2--3) & \nolinkurl{audit_metrics/writepath_ab_510.json}, \nolinkurl{toy_verify_presentation.js} (Layer A); 39 internal Layer B regression checks & 510 stores (24,139 sessions); 39/39 Layer B + Layer A offline tests pass ($< 0.4\text{ s}$) \\
+Open-retriever transfer, factor split \& repeats (Table~\ref{tab:7}) & \nolinkurl{open_bm25_deepseek_test_lme}, \nolinkurl{open_dense_bge_m3_deepseek_test_lme}, tier2\_causal\_split\_and\_repeats, \nolinkurl{open_dense_bge_m3_glm45_test_lme}, \nolinkurl{open_bm25_qwen72b_dev} & Identical top-10 BAAI/bge-m3 sessions; F1--F4 split + Sym 3-run + GLM 4-arm \\
+Same-SHA post-fix ablations (Table~\ref{tab:8}) & \nolinkurl{audit_metrics/table6_ablations.json} (\nolinkurl{dev_v2_postfix_lme}, \texttt{abl\_\allowbreak{}pf\_\allowbreak{}no\_\allowbreak{}\{arvb,\allowbreak{}pres,\allowbreak{}p1..p5\}\_\allowbreak{}lme}, \texttt{abl\_pf\_full\_loco}, \texttt{abl\_\allowbreak{}v2\_\allowbreak{}no\_\allowbreak{}\{pres,\allowbreak{}p1,\allowbreak{}p4,\allowbreak{}p5\}\_\allowbreak{}loco}, \texttt{abl\_\allowbreak{}pf\_\allowbreak{}no\_\allowbreak{}\{p2,\allowbreak{}p3\}\_\allowbreak{}loco}) & All verified SHA 83b8d9be + \nolinkurl{stores_lossless_postfix} \\
+Industrial $D_{\text{test}}$ runs (Table~\ref{tab:9}) & \texttt{test\_\allowbreak{}v2\_\allowbreak{}r1plus\_\allowbreak{}lme\_\allowbreak{}run\{1,\allowbreak{}2,\allowbreak{}3\}}, \nolinkurl{test_v2_r1_lme_run1}, \nolinkurl{test_v2_r1plus_locomo_run1}, \nolinkurl{test_v2_r1_locomo_run1}, \nolinkurl{baseline_kept40_lme_multirun}, \nolinkurl{test_r1plus_locomo_run1} (v1.1) & Per-item \texttt{graded.jsonl} + \texttt{UsageLedger} archived \\
+Prospective unseen validation (Table~\ref{tab:11}) & \nolinkurl{open_benchmarks/prospective_personamem_v2_200/summary.json} (HF \texttt{ed956dea}, manifest SHA \texttt{376b8029e34c36a0}), \nolinkurl{open_benchmarks/prospective_codememo_se_153/summary.json} (HF \texttt{ff2f5600}) & Zero post-lock tuning; exact 4-way MCQ on PersonaMem-v2 + 153 SE Qs \\
+Dual-judge \& blinded human checks (Table~\ref{tab:6}) & \nolinkurl{open_benchmarks/dual_judge_kappa_200/report.json}, \nolinkurl{audit_metrics/p0_p1_forensic_audit_v5.json}, \nolinkurl{preregistration/human_gold_100_worksheet.csv} & $n = 200$ dual-judge; $n = 100$ blinded single-author check \\
+\bottomrule\end{tabular}
+\end{table}
+
+\end{document}

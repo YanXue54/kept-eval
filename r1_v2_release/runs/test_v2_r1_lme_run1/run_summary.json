@@ -1,0 +1,243 @@
+{
+  "tag": "test_v2_r1_lme_run1",
+  "run_id": 1,
+  "finished_at": "2026-12-02T07:25:31.997Z",
+  "engine_bundle_sha256": "83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed",
+  "config": {
+    "split": "test",
+    "dataset": "lme",
+    "tier": "r1",
+    "store_dir": "eval/results_r1/stores_lossless_postfix",
+    "store_provenance": "postfix_lossless",
+    "presentation_enabled": true,
+    "presentation_modules": {
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "p4": true,
+      "p5": true
+    },
+    "spine_enabled": true,
+    "neighborhood_enabled": false,
+    "pruner_enabled": false,
+    "reader_model": "deepseek-flash",
+    "reader_effort": "max",
+    "max_tokens": 900,
+    "steps": 3
+  },
+  "longmemeval_s": {
+    "n": 400,
+    "overall_ok": 335,
+    "overall_acc": 0.8375,
+    "overall_wilson_ci95": [
+      0.7982,
+      0.8704
+    ],
+    "answerable_ok": 314,
+    "answerable_n": 376,
+    "answerable_acc": 0.8351,
+    "answerable_wilson_ci95": [
+      0.7942,
+      0.8692
+    ],
+    "unanswerable_ok": 21,
+    "unanswerable_n": 24,
+    "unanswerable_acc": 0.875,
+    "unanswerable_wilson_ci95": [
+      0.69,
+      0.9566
+    ],
+    "avg_f1_answerable": 0.2216,
+    "by_category": {
+      "knowledge-update": {
+        "acc": 0.9677,
+        "ok": 60,
+        "n": 62
+      },
+      "multi-session": {
+        "acc": 0.7358,
+        "ok": 78,
+        "n": 106
+      },
+      "single-session-assistant": {
+        "acc": 0.7778,
+        "ok": 35,
+        "n": 45
+      },
+      "single-session-preference": {
+        "acc": 0.75,
+        "ok": 18,
+        "n": 24
+      },
+      "single-session-user": {
+        "acc": 0.9821,
+        "ok": 55,
+        "n": 56
+      },
+      "temporal-reasoning": {
+        "acc": 0.8318,
+        "ok": 89,
+        "n": 107
+      }
+    }
+  },
+  "locomo": null,
+  "d_test_clean_subsets": {
+    "source_sha256": {
+      "D_test_clean_named_all": "200c0cef92d80846da32bb380c02bcdb5a33311a2e886c8c0650e7b7f5b53924",
+      "D_test_clean_named_lme": "d02517bec18b522f237c8e6f1b907de0ea41b6ac60312caccedae556a97a161c",
+      "D_test_clean_named_locomo": "bd1422186b9542309bb33d2bb69628a04a1755c238006fe6aef71eb7a7231ed0",
+      "D_test_clean_strict_all": "e1e95f77c76780c7ce5206c3d2543a367561062588c37a682771628056d25b94",
+      "D_test_clean_strict_lme": "cfbee267baf5a4773d5641ea46e0dbbf1627a54fb391de71ddb944dcb262ce06",
+      "D_test_clean_strict_locomo": "b6061118e96eb6aa125318a7a710ef2ea6323c46bd9732193ad5ba77cde1dfbf"
+    },
+    "D_test_clean_named": {
+      "longmemeval_s": {
+        "n": 391,
+        "overall_ok": 331,
+        "overall_acc": 0.8465,
+        "overall_wilson_ci95": [
+          0.8075,
+          0.8789
+        ],
+        "answerable_ok": 310,
+        "answerable_n": 367,
+        "answerable_acc": 0.8447,
+        "answerable_wilson_ci95": [
+          0.8041,
+          0.8782
+        ],
+        "unanswerable_ok": 21,
+        "unanswerable_n": 24,
+        "unanswerable_acc": 0.875,
+        "unanswerable_wilson_ci95": [
+          0.69,
+          0.9566
+        ],
+        "avg_f1_answerable": 0.2241,
+        "by_category": {
+          "knowledge-update": {
+            "acc": 0.9831,
+            "ok": 58,
+            "n": 59
+          },
+          "multi-session": {
+            "acc": 0.7476,
+            "ok": 77,
+            "n": 103
+          },
+          "single-session-assistant": {
+            "acc": 0.7778,
+            "ok": 35,
+            "n": 45
+          },
+          "single-session-preference": {
+            "acc": 0.75,
+            "ok": 18,
+            "n": 24
+          },
+          "single-session-user": {
+            "acc": 0.9821,
+            "ok": 55,
+            "n": 56
+          },
+          "temporal-reasoning": {
+            "acc": 0.8462,
+            "ok": 88,
+            "n": 104
+          }
+        }
+      },
+      "locomo": null
+    },
+    "D_test_clean_strict": {
+      "longmemeval_s": {
+        "n": 342,
+        "overall_ok": 308,
+        "overall_acc": 0.9006,
+        "overall_wilson_ci95": [
+          0.8643,
+          0.928
+        ],
+        "answerable_ok": 287,
+        "answerable_n": 321,
+        "answerable_acc": 0.8941,
+        "answerable_wilson_ci95": [
+          0.8556,
+          0.9232
+        ],
+        "unanswerable_ok": 21,
+        "unanswerable_n": 21,
+        "unanswerable_acc": 1,
+        "unanswerable_wilson_ci95": [
+          0.8454,
+          1
+        ],
+        "avg_f1_answerable": 0.2351,
+        "by_category": {
+          "knowledge-update": {
+            "acc": 1,
+            "ok": 57,
+            "n": 57
+          },
+          "multi-session": {
+            "acc": 0.8642,
+            "ok": 70,
+            "n": 81
+          },
+          "single-session-assistant": {
+            "acc": 0.8095,
+            "ok": 34,
+            "n": 42
+          },
+          "single-session-preference": {
+            "acc": 0.7619,
+            "ok": 16,
+            "n": 21
+          },
+          "single-session-user": {
+            "acc": 1,
+            "ok": 55,
+            "n": 55
+          },
+          "temporal-reasoning": {
+            "acc": 0.8837,
+            "ok": 76,
+            "n": 86
+          }
+        }
+      },
+      "locomo": null
+    }
+  },
+  "delta_vs_kept40_same_ids": {
+    "rescued": 26,
+    "regressed": 34,
+    "net_gain": -8,
+    "both_ok": 309,
+    "both_fail": 31
+  },
+  "channels": null,
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 400,
+      "cached_input": 102400,
+      "uncached_input": 399944,
+      "output": 69608,
+      "rmb": 0.6804,
+      "usd": 0.0939,
+      "usd_per_question": 0.000235
+    },
+    "by_stage": {
+      "answering_tight": {
+        "calls": 400,
+        "cached_input": 102400,
+        "uncached_input": 399944,
+        "output": 69608,
+        "rmb": 0.6804,
+        "usd": 0.0939
+      }
+    }
+  }
+}

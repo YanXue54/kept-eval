@@ -1,0 +1,49 @@
+{
+  "updated_at": "2026-12-02T08:42:58.186Z",
+  "stages": {
+    "controller": {
+      "calls": 276,
+      "cached_input": 748778,
+      "uncached_input": 88339,
+      "output": 13161,
+      "rmb": 0.15595856000000002
+    },
+    "answering_deep": {
+      "calls": 100,
+      "cached_input": 256384,
+      "uncached_input": 349641,
+      "output": 22159,
+      "rmb": 0.44340468
+    }
+  },
+  "summary": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 376,
+      "cached_input": 1005162,
+      "uncached_input": 437980,
+      "output": 35320,
+      "rmb": 0.5994,
+      "usd": 0.0827,
+      "usd_per_question": 0.000827
+    },
+    "by_stage": {
+      "controller": {
+        "calls": 276,
+        "cached_input": 748778,
+        "uncached_input": 88339,
+        "output": 13161,
+        "rmb": 0.156,
+        "usd": 0.0215
+      },
+      "answering_deep": {
+        "calls": 100,
+        "cached_input": 256384,
+        "uncached_input": 349641,
+        "output": 22159,
+        "rmb": 0.4434,
+        "usd": 0.0612
+      }
+    }
+  }
+}

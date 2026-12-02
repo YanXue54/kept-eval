@@ -1,0 +1,128 @@
+{
+  "finished_at": "2026-12-02T08:48:41.912Z",
+  "prereg_rule": "PREREGISTRATION_ADDENDUM_V1.1.md :: Rule A5",
+  "provenance": {
+    "baseline": "Kept 4.0 (cached eval/results_v9_full/kept40_bundles_2486.jsonl from legacy eval/results_v7/quad_stores)",
+    "treatment": "Kept R1+ v2.0 (SHA=83b8d9be, stores_lossless_postfix)",
+    "judge": "Qwen/Qwen2.5-72B-Instruct",
+    "n": 400,
+    "attribution_note": "End-to-end system delta includes write-path repair (legacy v7 vs postfix); NOT attributed to conditioning layer alone."
+  },
+  "kept40_runs": [
+    {
+      "run": 1,
+      "ok": 343,
+      "n": 400,
+      "acc": 0.8575,
+      "ci95": [
+        0.8198,
+        0.8884
+      ]
+    },
+    {
+      "run": 2,
+      "ok": 342,
+      "n": 400,
+      "acc": 0.855,
+      "ci95": [
+        0.8171,
+        0.8861
+      ]
+    },
+    {
+      "run": 3,
+      "ok": 345,
+      "n": 400,
+      "acc": 0.8625,
+      "ci95": [
+        0.8253,
+        0.8928
+      ]
+    }
+  ],
+  "kept40_3run": {
+    "mean": 0.8583,
+    "sd": 0.0038,
+    "mean_pct": 85.83,
+    "sd_pct": 0.38
+  },
+  "kept_r1plus_3run": {
+    "mean": 0.8958,
+    "sd": 0.0052,
+    "mean_pct": 89.58,
+    "sd_pct": 0.52
+  },
+  "pairing_1_run_indexed": [
+    {
+      "run": 1,
+      "n": 400,
+      "treat_ok": 356,
+      "base_ok": 343,
+      "delta_pt": 3.25,
+      "b_rescued": 32,
+      "c_regressed": 19,
+      "net": 13,
+      "both_ok": 324,
+      "both_fail": 25,
+      "chi2_cc": 2.8235,
+      "p_two_sided": 0.09289
+    },
+    {
+      "run": 2,
+      "n": 400,
+      "treat_ok": 359,
+      "base_ok": 342,
+      "delta_pt": 4.25,
+      "b_rescued": 33,
+      "c_regressed": 16,
+      "net": 17,
+      "both_ok": 326,
+      "both_fail": 25,
+      "chi2_cc": 5.2245,
+      "p_two_sided": 0.02227
+    },
+    {
+      "run": 3,
+      "n": 400,
+      "treat_ok": 360,
+      "base_ok": 345,
+      "delta_pt": 3.75,
+      "b_rescued": 31,
+      "c_regressed": 16,
+      "net": 15,
+      "both_ok": 329,
+      "both_fail": 24,
+      "chi2_cc": 4.1702,
+      "p_two_sided": 0.04114
+    }
+  ],
+  "pairing_2_mean_diff_propagated_se": {
+    "diff_pct": 3.75,
+    "propagated_se_pct": 0.37,
+    "ci95_approx_pct": [
+      3.02,
+      4.48
+    ]
+  },
+  "pairing_3_majority_vote_2of3": {
+    "n": 400,
+    "treat_ok": 360,
+    "base_ok": 345,
+    "delta_pt": 3.75,
+    "b_rescued": 29,
+    "c_regressed": 14,
+    "net": 15,
+    "both_ok": 331,
+    "both_fail": 26,
+    "chi2_cc": 4.5581,
+    "p_two_sided": 0.03276
+  },
+  "run2_run3_ledger": {
+    "hit": 3817508,
+    "miss": 163636,
+    "out": 179617,
+    "calls": 800,
+    "rmb": 0.9585,
+    "usd": 0.1322
+  }
+}

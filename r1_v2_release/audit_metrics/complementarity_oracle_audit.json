@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-02T09:49:30.469Z",
+  "note": "Oracle union is NOT a system output; reported strictly with intersection/exclusive counts to measure tight-vs-wide complementarity.",
+  "lme_r1_vs_r1plus_run3": {
+    "comparison": "Kept R1 (900t) -> Kept R1+ Run 3 (6000t)",
+    "n": 400,
+    "a_ok": 335,
+    "b_ok": 360,
+    "delta_pt": 6.25,
+    "b_rescued": 37,
+    "c_regressed": 12,
+    "net": 25,
+    "both_ok": 323,
+    "both_fail": 28,
+    "union_ok": 372,
+    "union_pct": 93,
+    "chi2_cc": 11.7551,
+    "p_two_sided": 0.000607
+  },
+  "locomo_r1_vs_r1plus_v20": {
+    "comparison": "Kept R1 (900t) -> Kept R1+ v2.0 (6000t)",
+    "n": 1886,
+    "a_ok": 1554,
+    "b_ok": 1619,
+    "delta_pt": 3.45,
+    "b_rescued": 139,
+    "c_regressed": 74,
+    "net": 65,
+    "both_ok": 1480,
+    "both_fail": 193,
+    "union_ok": 1693,
+    "union_pct": 89.77,
+    "chi2_cc": 19.23,
+    "p_two_sided": 0.000012
+  },
+  "locomo_r1_vs_r1plus_v11": {
+    "comparison": "Kept R1 (900t) -> Kept R1+ v1.1 (6000t)",
+    "n": 1886,
+    "a_ok": 1554,
+    "b_ok": 1619,
+    "delta_pt": 3.45,
+    "b_rescued": 131,
+    "c_regressed": 66,
+    "net": 65,
+    "both_ok": 1488,
+    "both_fail": 201,
+    "union_ok": 1685,
+    "union_pct": 89.34,
+    "chi2_cc": 20.7919,
+    "p_two_sided": 0.000005
+  }
+}

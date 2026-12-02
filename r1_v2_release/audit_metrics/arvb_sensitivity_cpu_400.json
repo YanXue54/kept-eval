@@ -1,0 +1,405 @@
+{
+  "corpus_skew_distributions": {
+    "lme_500": {
+      "min_ratio": 3.1,
+      "median_ratio": 7.02,
+      "max_ratio": 9.88,
+      "gate_pass_by_rho0": [
+        {
+          "rho0": 1.2,
+          "lme_pass_pct": 100,
+          "loco_pass_pct": 0
+        },
+        {
+          "rho0": 1.5,
+          "lme_pass_pct": 100,
+          "loco_pass_pct": 0
+        },
+        {
+          "rho0": 2,
+          "lme_pass_pct": 100,
+          "loco_pass_pct": 0
+        },
+        {
+          "rho0": 3,
+          "lme_pass_pct": 100,
+          "loco_pass_pct": 0
+        },
+        {
+          "rho0": 5,
+          "lme_pass_pct": 96.4,
+          "loco_pass_pct": 0
+        },
+        {
+          "rho0": 6,
+          "lme_pass_pct": 82,
+          "loco_pass_pct": 0
+        }
+      ]
+    },
+    "locomo_10": {
+      "min_ratio": 0.8,
+      "median_ratio": 0.97,
+      "max_ratio": 1.14
+    }
+  },
+  "baselines_dense_400": {
+    "raw": {
+      "n": 400,
+      "gate_active_pct": 0,
+      "mean_packed_turns": 16.4,
+      "user_turn_share_pct": 52.6,
+      "mean_distinct_sess": 2.07,
+      "gold_sess_survival_pct": 92.93,
+      "gold_turn_survival_pct": 71.74
+    },
+    "uniform_trunc_460": {
+      "n": 400,
+      "gate_active_pct": 0,
+      "mean_packed_turns": 35.7,
+      "user_turn_share_pct": 50.7,
+      "mean_distinct_sess": 3.62,
+      "gold_sess_survival_pct": 95.2,
+      "gold_turn_survival_pct": 88.52
+    },
+    "sym_qwindow_460": {
+      "n": 400,
+      "gate_active_pct": 0,
+      "mean_packed_turns": 35.8,
+      "user_turn_share_pct": 50.7,
+      "mean_distinct_sess": 3.63,
+      "gold_sess_survival_pct": 95.2,
+      "gold_turn_survival_pct": 88.52
+    },
+    "pure_arvb_460": {
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 37.8,
+      "user_turn_share_pct": 74.5,
+      "mean_distinct_sess": 5.25,
+      "gold_sess_survival_pct": 98.48,
+      "gold_turn_survival_pct": 95.27
+    },
+    "full_arvb_460": {
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 35.2,
+      "user_turn_share_pct": 67.5,
+      "mean_distinct_sess": 5.15,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 97.13
+    }
+  },
+  "sweep_window_L": [
+    {
+      "L": 200,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 45.2,
+      "user_turn_share_pct": 67.5,
+      "mean_distinct_sess": 6.51,
+      "gold_sess_survival_pct": 98.99,
+      "gold_turn_survival_pct": 98.85
+    },
+    {
+      "L": 300,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 40.6,
+      "user_turn_share_pct": 67.5,
+      "mean_distinct_sess": 5.89,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 98.28
+    },
+    {
+      "L": 380,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 37.8,
+      "user_turn_share_pct": 67.5,
+      "mean_distinct_sess": 5.53,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 97.7
+    },
+    {
+      "L": 460,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 35.2,
+      "user_turn_share_pct": 67.5,
+      "mean_distinct_sess": 5.15,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 97.13
+    },
+    {
+      "L": 600,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 31.7,
+      "user_turn_share_pct": 67.9,
+      "mean_distinct_sess": 4.66,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 96.41
+    },
+    {
+      "L": 800,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 27.8,
+      "user_turn_share_pct": 67.8,
+      "mean_distinct_sess": 4.06,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 95.7
+    },
+    {
+      "L": 1200,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 23.3,
+      "user_turn_share_pct": 69.5,
+      "mean_distinct_sess": 3.46,
+      "gold_sess_survival_pct": 98.48,
+      "gold_turn_survival_pct": 94.55
+    },
+    {
+      "L": 1500,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 21.3,
+      "user_turn_share_pct": 70.5,
+      "mean_distinct_sess": 3.23,
+      "gold_sess_survival_pct": 97.98,
+      "gold_turn_survival_pct": 93.4
+    }
+  ],
+  "sweep_alpha": [
+    {
+      "alpha": 1,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 31.1,
+      "user_turn_share_pct": 44.7,
+      "mean_distinct_sess": 4.49,
+      "gold_sess_survival_pct": 98.48,
+      "gold_turn_survival_pct": 92.4
+    },
+    {
+      "alpha": 1.05,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 32.4,
+      "user_turn_share_pct": 52.7,
+      "mean_distinct_sess": 4.51,
+      "gold_sess_survival_pct": 98.48,
+      "gold_turn_survival_pct": 93.54
+    },
+    {
+      "alpha": 1.1,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 34,
+      "user_turn_share_pct": 61.6,
+      "mean_distinct_sess": 4.77,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 96.27
+    },
+    {
+      "alpha": 1.15,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 35.2,
+      "user_turn_share_pct": 67.5,
+      "mean_distinct_sess": 5.15,
+      "gold_sess_survival_pct": 98.74,
+      "gold_turn_survival_pct": 97.13
+    },
+    {
+      "alpha": 1.25,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 37,
+      "user_turn_share_pct": 75.9,
+      "mean_distinct_sess": 5.92,
+      "gold_sess_survival_pct": 98.99,
+      "gold_turn_survival_pct": 97.85
+    },
+    {
+      "alpha": 1.4,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 39.1,
+      "user_turn_share_pct": 84,
+      "mean_distinct_sess": 6.69,
+      "gold_sess_survival_pct": 98.99,
+      "gold_turn_survival_pct": 98.57
+    },
+    {
+      "alpha": 1.6,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 40.8,
+      "user_turn_share_pct": 89.9,
+      "mean_distinct_sess": 7.29,
+      "gold_sess_survival_pct": 98.99,
+      "gold_turn_survival_pct": 98.57
+    }
+  ],
+  "sweep_alpha_pure_no_qhit": [
+    {
+      "alpha": 1,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 32.8,
+      "user_turn_share_pct": 50.9,
+      "mean_distinct_sess": 3.33,
+      "gold_sess_survival_pct": 95.2,
+      "gold_turn_survival_pct": 88.24
+    },
+    {
+      "alpha": 1.05,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 34.8,
+      "user_turn_share_pct": 61.4,
+      "mean_distinct_sess": 4,
+      "gold_sess_survival_pct": 97.73,
+      "gold_turn_survival_pct": 92.68
+    },
+    {
+      "alpha": 1.1,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 36.5,
+      "user_turn_share_pct": 69,
+      "mean_distinct_sess": 4.71,
+      "gold_sess_survival_pct": 97.98,
+      "gold_turn_survival_pct": 94.4
+    },
+    {
+      "alpha": 1.15,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 37.8,
+      "user_turn_share_pct": 74.5,
+      "mean_distinct_sess": 5.25,
+      "gold_sess_survival_pct": 98.48,
+      "gold_turn_survival_pct": 95.27
+    },
+    {
+      "alpha": 1.25,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 39.5,
+      "user_turn_share_pct": 81.5,
+      "mean_distinct_sess": 6.01,
+      "gold_sess_survival_pct": 98.99,
+      "gold_turn_survival_pct": 96.99
+    },
+    {
+      "alpha": 1.4,
+      "n": 400,
+      "gate_active_pct": 89.5,
+      "mean_packed_turns": 41.3,
+      "user_turn_share_pct": 88.2,
+      "mean_distinct_sess": 6.8,
+      "gold_sess_survival_pct": 98.99,
+      "gold_turn_survival_pct": 97.7
+    }
+  ],
+  "bm25_sensitivity_400": {
+    "bm25_raw": {
+      "mean_packed_turns": 17.5,
+      "user_turn_share_pct": 56.7,
+      "mean_distinct_sess": 7.41,
+      "gold_turn_survival_pct": 95.74
+    },
+    "sweep_delta_at_L460": [
+      {
+        "delta": 0,
+        "mean_packed_turns": 29.2,
+        "user_turn_share_pct": 46.7,
+        "mean_distinct_sess": 12.04,
+        "gold_turn_survival_pct": 99.24
+      },
+      {
+        "delta": 0.5,
+        "mean_packed_turns": 29.3,
+        "user_turn_share_pct": 49.4,
+        "mean_distinct_sess": 12.05,
+        "gold_turn_survival_pct": 99.85
+      },
+      {
+        "delta": 1,
+        "mean_packed_turns": 29.3,
+        "user_turn_share_pct": 50.2,
+        "mean_distinct_sess": 12.1,
+        "gold_turn_survival_pct": 99.85
+      },
+      {
+        "delta": 2.5,
+        "mean_packed_turns": 29.2,
+        "user_turn_share_pct": 50.7,
+        "mean_distinct_sess": 12.06,
+        "gold_turn_survival_pct": 99.85
+      },
+      {
+        "delta": 4,
+        "mean_packed_turns": 29.1,
+        "user_turn_share_pct": 50.8,
+        "mean_distinct_sess": 12.04,
+        "gold_turn_survival_pct": 99.85
+      },
+      {
+        "delta": 6,
+        "mean_packed_turns": 29.1,
+        "user_turn_share_pct": 50.9,
+        "mean_distinct_sess": 12.05,
+        "gold_turn_survival_pct": 99.85
+      }
+    ],
+    "sweep_L_at_delta25": [
+      {
+        "L": 200,
+        "mean_packed_turns": 34.1,
+        "user_turn_share_pct": 43.4,
+        "mean_distinct_sess": 13.86,
+        "gold_turn_survival_pct": 100
+      },
+      {
+        "L": 300,
+        "mean_packed_turns": 33.4,
+        "user_turn_share_pct": 44.3,
+        "mean_distinct_sess": 13.64,
+        "gold_turn_survival_pct": 100
+      },
+      {
+        "L": 460,
+        "mean_packed_turns": 29.2,
+        "user_turn_share_pct": 50.7,
+        "mean_distinct_sess": 12.06,
+        "gold_turn_survival_pct": 99.85
+      },
+      {
+        "L": 600,
+        "mean_packed_turns": 26.7,
+        "user_turn_share_pct": 55.3,
+        "mean_distinct_sess": 11.21,
+        "gold_turn_survival_pct": 99.85
+      },
+      {
+        "L": 800,
+        "mean_packed_turns": 24.3,
+        "user_turn_share_pct": 60.4,
+        "mean_distinct_sess": 10.36,
+        "gold_turn_survival_pct": 99.85
+      },
+      {
+        "L": 1500,
+        "mean_packed_turns": 20.6,
+        "user_turn_share_pct": 68.9,
+        "mean_distinct_sess": 8.95,
+        "gold_turn_survival_pct": 99.85
+      }
+    ]
+  }
+}

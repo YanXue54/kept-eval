@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" width="920" height="468">
+  <defs><style>
+  .sec { font: 700 9.2px "Segoe UI", Arial, sans-serif; fill: #465056; letter-spacing: 0.4px; }
+  .hd  { font: 700 10.6px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .lbl { font: 600 9.8px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .val { font: 700 9.4px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .mut { font: 400 8.9px "Segoe UI", Arial, sans-serif; fill: #70787E; }
+  .ax  { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #465056; }
+  .math{ font: italic 600 9.6px "Georgia", "Times New Roman", serif; fill: #1A2024; }
+</style></defs>
+  <rect width="920" height="468" fill="#FFFFFF"/>
+  <!-- Top section tag + Legend -->
+  <text x="20" y="23" class="sec" fill="#144D48">RETROSPECTIVE D_test (n = 400 · LME)</text>
+  <circle cx="268" cy="20" r="4" fill="#6C757D"/><text x="278" y="23" class="mut">Raw</text>
+  <circle cx="322" cy="20" r="4" fill="#A8641E"/><text x="332" y="23" class="mut">External Controls</text>
+  <circle cx="448" cy="20" r="4" fill="#2E5278"/><text x="458" y="23" class="mut">ARVB / Factor</text>
+  <circle cx="558" cy="20" r="4" fill="#1F6F68"/><text x="568" y="23" class="mut">+ARVB + pres.</text>
+  <circle cx="678" cy="20" r="4" fill="#B23A48"/><text x="688" y="23" class="mut">Non-Reasoning</text>
+  <line x1="258.0" y1="42" x2="258.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="258.0" y="444" text-anchor="middle" class="mut">50%</text><line x1="313.0" y1="42" x2="313.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="313.0" y="444" text-anchor="middle" class="mut">55%</text><line x1="368.0" y1="42" x2="368.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="368.0" y="444" text-anchor="middle" class="mut">60%</text><line x1="423.0" y1="42" x2="423.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="423.0" y="444" text-anchor="middle" class="mut">65%</text><line x1="478.0" y1="42" x2="478.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="478.0" y="444" text-anchor="middle" class="mut">70%</text><line x1="533.0" y1="42" x2="533.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="533.0" y="444" text-anchor="middle" class="mut">75%</text><line x1="588.0" y1="42" x2="588.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="588.0" y="444" text-anchor="middle" class="mut">80%</text><line x1="643.0" y1="42" x2="643.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="643.0" y="444" text-anchor="middle" class="mut">85%</text><line x1="698.0" y1="42" x2="698.0" y2="428" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="698.0" y="444" text-anchor="middle" class="mut">90%</text>
+  <line x1="258" y1="42" x2="258" y2="428" stroke="#465056" stroke-width="1"/>
+  <text x="20" y="54" class="hd" fill="#144D48">Dense BAAI/bge-m3 · DeepSeek-Flash (causal ladder &amp; 4-arm factor split)</text>
+      <text x="26" y="75" class="lbl" style="font-size:9.3px">1. Raw Packing</text>
+      <line x1="345.0" y1="71" x2="448.8" y2="71" stroke="#6C757D" stroke-width="2" opacity="0.78"/>
+      <line x1="345.0" y1="67.5" x2="345.0" y2="74.5" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="448.8" y1="67.5" x2="448.8" y2="74.5" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="398.2" cy="71" r="4.3" fill="#6C757D"/>
+      
+      <text x="456.8" y="75" class="val" style="font-size:9px" fill="#6C757D">62.75%</text>
+      <text x="26" y="92" class="lbl" style="font-size:9.3px">2. Uniform Clip (460c)</text>
+      <line x1="452.4" y1="88" x2="548.5" y2="88" stroke="#A8641E" stroke-width="2" opacity="0.78"/>
+      <line x1="452.4" y1="84.5" x2="452.4" y2="91.5" stroke="#A8641E" stroke-width="1.3"/>
+      <line x1="548.5" y1="84.5" x2="548.5" y2="91.5" stroke="#A8641E" stroke-width="1.3"/>
+      <circle cx="502.8" cy="88" r="4.3" fill="#A8641E"/>
+      
+      <text x="556.5" y="92" class="val" style="font-size:9px" fill="#A8641E">72.25% (asst −33.3 pt)</text>
+      <text x="26" y="109" class="lbl" style="font-size:9.3px">3. Sym. Q-Window (3-run)</text>
+      <line x1="498.2" y1="105" x2="589.8" y2="105" stroke="#A8641E" stroke-width="2" opacity="0.78"/>
+      <line x1="498.2" y1="101.5" x2="498.2" y2="108.5" stroke="#A8641E" stroke-width="1.3"/>
+      <line x1="589.8" y1="101.5" x2="589.8" y2="108.5" stroke="#A8641E" stroke-width="1.3"/>
+      <circle cx="545.9" cy="105" r="4.3" fill="#A8641E"/>
+      <circle cx="533.0" cy="105" r="2.8" fill="#FFFFFF" stroke="#A8641E" stroke-width="1.4"/><circle cx="546.8" cy="105" r="2.8" fill="#FFFFFF" stroke="#A8641E" stroke-width="1.4"/><circle cx="557.8" cy="105" r="2.8" fill="#FFFFFF" stroke="#A8641E" stroke-width="1.4"/>
+      <text x="597.8" y="109" class="val" style="font-size:9px" fill="#A8641E">76.17% (±1.13%; +4.0 vs clip)</text>
+      <text x="26" y="126" class="lbl" style="font-size:9.3px">4. Sent-BM25 Extractive</text>
+      <line x1="524.3" y1="122" x2="612.6" y2="122" stroke="#A8641E" stroke-width="2" opacity="0.78"/>
+      <line x1="524.3" y1="118.5" x2="524.3" y2="125.5" stroke="#A8641E" stroke-width="1.3"/>
+      <line x1="612.6" y1="118.5" x2="612.6" y2="125.5" stroke="#A8641E" stroke-width="1.3"/>
+      <circle cx="571.5" cy="122" r="4.3" fill="#A8641E"/>
+      
+      <text x="620.6" y="126" class="val" style="font-size:9px" fill="#A8641E">78.50%</text>
+      <text x="26" y="143" class="lbl" style="font-size:9.3px">5. F3: Role Boost Only (α=1.15)</text>
+      <line x1="580.1" y1="139" x2="660.5" y2="139" stroke="#2E5278" stroke-width="2" opacity="0.78"/>
+      <line x1="580.1" y1="135.5" x2="580.1" y2="142.5" stroke="#2E5278" stroke-width="1.3"/>
+      <line x1="660.5" y1="135.5" x2="660.5" y2="142.5" stroke="#2E5278" stroke-width="1.3"/>
+      <circle cx="623.8" cy="139" r="4.3" fill="#2E5278"/>
+      
+      <text x="668.5" y="143" class="val" style="font-size:9px" fill="#2E5278">83.25% (+7.00 vs sym, p=4e-5)</text>
+      <text x="26" y="160" class="lbl" style="font-size:9.3px">6. ARVB w/o lex bonus (γ=0)</text>
+      <line x1="568.2" y1="156" x2="650.5" y2="156" stroke="#2E5278" stroke-width="2" opacity="0.78"/>
+      <line x1="568.2" y1="152.5" x2="568.2" y2="159.5" stroke="#2E5278" stroke-width="1.3"/>
+      <line x1="650.5" y1="152.5" x2="650.5" y2="159.5" stroke="#2E5278" stroke-width="1.3"/>
+      <circle cx="612.8" cy="156" r="4.3" fill="#2E5278"/>
+      
+      <text x="658.5" y="160" class="val" style="font-size:9px" fill="#2E5278">82.25% (+6.00 vs sym, p=0.0014)</text>
+      <text x="26" y="177" class="lbl" style="font-size:9.3px">7. Full ARVB (γ=0.03)</text>
+      <line x1="580.1" y1="173" x2="660.5" y2="173" stroke="#2E5278" stroke-width="2" opacity="0.78"/>
+      <line x1="580.1" y1="169.5" x2="580.1" y2="176.5" stroke="#2E5278" stroke-width="1.3"/>
+      <line x1="660.5" y1="169.5" x2="660.5" y2="176.5" stroke="#2E5278" stroke-width="1.3"/>
+      <circle cx="623.8" cy="173" r="4.3" fill="#2E5278"/>
+      
+      <text x="668.5" y="177" class="val" style="font-size:9px" fill="#2E5278">83.25% (+4.75 vs Sent, p=0.021)</text>
+      <text x="26" y="194" class="lbl" style="font-size:9.3px">8. +ARVB + pres. (Layer A)</text>
+      <line x1="606.8" y1="190" x2="682.7" y2="190" stroke="#1F6F68" stroke-width="2" opacity="0.78"/>
+      <line x1="606.8" y1="186.5" x2="606.8" y2="193.5" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="682.7" y1="186.5" x2="682.7" y2="193.5" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="648.5" cy="190" r="4.3" fill="#1F6F68"/>
+      
+      <text x="690.7" y="194" class="val" style="font-size:9px" fill="#1F6F68">85.50% (+22.75 vs raw)</text><text x="20" y="214" class="hd" fill="#1A2024">Okapi BM25 · DeepSeek-Flash &amp; Dense BAAI/bge-m3 · GLM-4.5-Air (2nd reasoning family)</text>
+      <text x="26" y="235" class="lbl" style="font-size:9.3px">BM25 Raw</text>
+      <line x1="506.9" y1="231" x2="597.5" y2="231" stroke="#6C757D" stroke-width="2" opacity="0.78"/>
+      <line x1="506.9" y1="227.5" x2="506.9" y2="234.5" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="597.5" y1="227.5" x2="597.5" y2="234.5" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="555.0" cy="231" r="4.3" fill="#6C757D"/>
+      
+      <text x="605.5" y="235" class="val" style="font-size:9px" fill="#6C757D">77.00%</text>
+      <text x="26" y="252" class="lbl" style="font-size:9.3px">BM25 +ARVB (Core)</text>
+      <line x1="559.4" y1="248" x2="643.0" y2="248" stroke="#2E5278" stroke-width="2" opacity="0.78"/>
+      <line x1="559.4" y1="244.5" x2="559.4" y2="251.5" stroke="#2E5278" stroke-width="1.3"/>
+      <line x1="643.0" y1="244.5" x2="643.0" y2="251.5" stroke="#2E5278" stroke-width="1.3"/>
+      <circle cx="604.5" cy="248" r="4.3" fill="#2E5278"/>
+      
+      <text x="651.0" y="252" class="val" style="font-size:9px" fill="#2E5278">81.50% (+4.50, p=0.0027)</text>
+      <text x="26" y="269" class="lbl" style="font-size:9.3px">BM25 +ARVB + pres.</text>
+      <line x1="574.1" y1="265" x2="655.5" y2="265" stroke="#1F6F68" stroke-width="2" opacity="0.78"/>
+      <line x1="574.1" y1="261.5" x2="574.1" y2="268.5" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="655.5" y1="261.5" x2="655.5" y2="268.5" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="618.3" cy="265" r="4.3" fill="#1F6F68"/>
+      
+      <text x="663.5" y="269" class="val" style="font-size:9px" fill="#1F6F68">82.75% (+5.75, p=0.0008)</text>
+      <text x="26" y="288" class="lbl" style="font-size:9.3px">GLM-4.5-Air Raw</text>
+      <line x1="292.2" y1="284" x2="398.1" y2="284" stroke="#6C757D" stroke-width="2" opacity="0.78"/>
+      <line x1="292.2" y1="280.5" x2="292.2" y2="287.5" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="398.1" y1="280.5" x2="398.1" y2="287.5" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="346.0" cy="284" r="4.3" fill="#6C757D"/>
+      
+      <text x="406.1" y="288" class="val" style="font-size:9px" fill="#6C757D">58.00%</text>
+      <text x="26" y="305" class="lbl" style="font-size:9.3px">GLM-4.5-Air Uniform Clip (460c)</text>
+      <line x1="353.4" y1="301" x2="456.8" y2="301" stroke="#A8641E" stroke-width="2" opacity="0.78"/>
+      <line x1="353.4" y1="297.5" x2="353.4" y2="304.5" stroke="#A8641E" stroke-width="1.3"/>
+      <line x1="456.8" y1="297.5" x2="456.8" y2="304.5" stroke="#A8641E" stroke-width="1.3"/>
+      <circle cx="406.5" cy="301" r="4.3" fill="#A8641E"/>
+      
+      <text x="464.8" y="305" class="val" style="font-size:9px" fill="#A8641E">63.50% (asst −35.6 pt)</text>
+      <text x="26" y="322" class="lbl" style="font-size:9.3px">GLM-4.5-Air +ARVB (Standalone)</text>
+      <line x1="483.8" y1="318" x2="576.9" y2="318" stroke="#2E5278" stroke-width="2" opacity="0.78"/>
+      <line x1="483.8" y1="314.5" x2="483.8" y2="321.5" stroke="#2E5278" stroke-width="1.3"/>
+      <line x1="576.9" y1="314.5" x2="576.9" y2="321.5" stroke="#2E5278" stroke-width="1.3"/>
+      <circle cx="533.0" cy="318" r="4.3" fill="#2E5278"/>
+      
+      <text x="584.9" y="322" class="val" style="font-size:9px" fill="#2E5278">75.00% (+17.00 vs raw)</text>
+      <text x="26" y="339" class="lbl" style="font-size:9.3px">GLM-4.5-Air +ARVB + pres.</text>
+      <line x1="492.5" y1="335" x2="584.6" y2="335" stroke="#1F6F68" stroke-width="2" opacity="0.78"/>
+      <line x1="492.5" y1="331.5" x2="492.5" y2="338.5" stroke="#1F6F68" stroke-width="1.3"/>
+      <line x1="584.6" y1="331.5" x2="584.6" y2="338.5" stroke="#1F6F68" stroke-width="1.3"/>
+      <circle cx="541.3" cy="335" r="4.3" fill="#1F6F68"/>
+      
+      <text x="592.6" y="339" class="val" style="font-size:9px" fill="#1F6F68">75.75% (+17.75 vs raw, p&lt;1e-10)</text><line x1="18" y1="358" x2="902" y2="358" stroke="#465056" stroke-width="1.2" stroke-dasharray="5,4"/>
+               <text x="20" y="373" class="sec" fill="#B23A48">NON-REASONING DEV CHECK · D_dev (n = 100 · LME)</text>
+      <text x="26" y="390" class="lbl" style="font-size:9.3px">BM25 · Qwen2.5-72B Raw</text>
+      <line x1="349.7" y1="386" x2="547.6" y2="386" stroke="#6C757D" stroke-width="2" opacity="0.78"/>
+      <line x1="349.7" y1="382.5" x2="349.7" y2="389.5" stroke="#6C757D" stroke-width="1.3"/>
+      <line x1="547.6" y1="382.5" x2="547.6" y2="389.5" stroke="#6C757D" stroke-width="1.3"/>
+      <circle cx="456.0" cy="386" r="4.3" fill="#6C757D"/>
+      
+      <text x="555.6" y="390" class="val" style="font-size:9px" fill="#6C757D">68.00%</text>
+      <text x="26" y="408" class="lbl" style="font-size:9.3px">BM25 · Qwen2.5-72B +ARVB+pres.</text>
+      <line x1="338.4" y1="404" x2="537.8" y2="404" stroke="#B23A48" stroke-width="2" opacity="0.78"/>
+      <line x1="338.4" y1="400.5" x2="338.4" y2="407.5" stroke="#B23A48" stroke-width="1.3"/>
+      <line x1="537.8" y1="400.5" x2="537.8" y2="407.5" stroke="#B23A48" stroke-width="1.3"/>
+      <circle cx="445.0" cy="404" r="4.3" fill="#B23A48"/>
+      
+      <text x="545.8" y="408" class="val" style="font-size:9px" fill="#B23A48">67.00% (−1.00 pt, p=1.00)</text>
+  <text x="489.0" y="460" text-anchor="middle" class="ax">Accuracy with 95% Wilson Confidence Intervals (%)</text>
+</svg>

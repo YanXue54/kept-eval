@@ -1,0 +1,200 @@
+{
+  "tag": "open_dense_bge_m3_deepseek_test_lme",
+  "finished_at": "2026-12-02T09:07:32.631Z",
+  "retriever": "Dense Session RAG (BAAI/bge-m3, topK=10)",
+  "reader": "deepseek:deepseek-flash (effort=max)",
+  "judge": "Qwen/Qwen2.5-72B-Instruct",
+  "n": 400,
+  "arms": {
+    "dense_raw": {
+      "ok": 251,
+      "n": 400,
+      "acc": 0.6275,
+      "ci95": [
+        0.5791,
+        0.6735
+      ],
+      "by_category": {
+        "single-session-user": {
+          "ok": 47,
+          "n": 56,
+          "acc": 0.8393
+        },
+        "multi-session": {
+          "ok": 41,
+          "n": 106,
+          "acc": 0.3868
+        },
+        "single-session-preference": {
+          "ok": 14,
+          "n": 24,
+          "acc": 0.5833
+        },
+        "temporal-reasoning": {
+          "ok": 69,
+          "n": 107,
+          "acc": 0.6449
+        },
+        "knowledge-update": {
+          "ok": 41,
+          "n": 62,
+          "acc": 0.6613
+        },
+        "single-session-assistant": {
+          "ok": 39,
+          "n": 45,
+          "acc": 0.8667
+        }
+      }
+    },
+    "dense_arvb": {
+      "ok": 333,
+      "n": 400,
+      "acc": 0.8325,
+      "ci95": [
+        0.7928,
+        0.8659
+      ],
+      "by_category": {
+        "single-session-user": {
+          "ok": 53,
+          "n": 56,
+          "acc": 0.9464
+        },
+        "multi-session": {
+          "ok": 87,
+          "n": 106,
+          "acc": 0.8208
+        },
+        "single-session-preference": {
+          "ok": 15,
+          "n": 24,
+          "acc": 0.625
+        },
+        "temporal-reasoning": {
+          "ok": 91,
+          "n": 107,
+          "acc": 0.8505
+        },
+        "knowledge-update": {
+          "ok": 48,
+          "n": 62,
+          "acc": 0.7742
+        },
+        "single-session-assistant": {
+          "ok": 39,
+          "n": 45,
+          "acc": 0.8667
+        }
+      }
+    },
+    "dense_arvb_pres": {
+      "ok": 342,
+      "n": 400,
+      "acc": 0.855,
+      "ci95": [
+        0.8171,
+        0.8861
+      ],
+      "by_category": {
+        "single-session-user": {
+          "ok": 53,
+          "n": 56,
+          "acc": 0.9464
+        },
+        "multi-session": {
+          "ok": 88,
+          "n": 106,
+          "acc": 0.8302
+        },
+        "single-session-preference": {
+          "ok": 18,
+          "n": 24,
+          "acc": 0.75
+        },
+        "temporal-reasoning": {
+          "ok": 95,
+          "n": 107,
+          "acc": 0.8879
+        },
+        "knowledge-update": {
+          "ok": 48,
+          "n": 62,
+          "acc": 0.7742
+        },
+        "single-session-assistant": {
+          "ok": 40,
+          "n": 45,
+          "acc": 0.8889
+        }
+      }
+    }
+  },
+  "mcnemar": {
+    "raw_vs_arvb": {
+      "b_rescued": 94,
+      "c_regressed": 12,
+      "net": 82,
+      "both_ok": 239,
+      "both_fail": 55,
+      "chi2_cc": 61.8962,
+      "p_approx": 0
+    },
+    "raw_vs_arvb_pres": {
+      "b_rescued": 105,
+      "c_regressed": 14,
+      "net": 91,
+      "both_ok": 237,
+      "both_fail": 44,
+      "chi2_cc": 68.0672,
+      "p_approx": 0
+    },
+    "arvb_vs_arvb_pres": {
+      "b_rescued": 19,
+      "c_regressed": 10,
+      "net": 9,
+      "both_ok": 323,
+      "both_fail": 48,
+      "chi2_cc": 2.2069,
+      "p_approx": 0.137395
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 1200,
+      "cached_input": 1298156,
+      "uncached_input": 2558647,
+      "output": 200888,
+      "rmb": 3.3882,
+      "usd": 0.4673,
+      "usd_per_question": 0.000389
+    },
+    "by_stage": {
+      "dense_raw": {
+        "calls": 400,
+        "cached_input": 15488,
+        "uncached_input": 1235644,
+        "output": 59651,
+        "rmb": 1.4746,
+        "usd": 0.2034
+      },
+      "dense_arvb": {
+        "calls": 400,
+        "cached_input": 138488,
+        "uncached_input": 1154093,
+        "output": 68216,
+        "rmb": 1.4297,
+        "usd": 0.1972
+      },
+      "dense_arvb_pres": {
+        "calls": 400,
+        "cached_input": 1144180,
+        "uncached_input": 168910,
+        "output": 73021,
+        "rmb": 0.4839,
+        "usd": 0.0667
+      }
+    }
+  }
+}

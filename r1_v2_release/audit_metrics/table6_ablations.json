@@ -1,0 +1,919 @@
+{
+  "generated_at": "2026-12-02T15:54:36.108Z",
+  "protocol": "100% same-SHA (83b8d9be), 100% post-fix lossless stores (eval/results_r1/stores_lossless_postfix), D_dev n=100 per benchmark",
+  "lme_ref_tag": "dev_v2_postfix_lme",
+  "locomo_ref_tag": "abl_pf_full_loco",
+  "lme_ablations": [
+    {
+      "tag": "dev_v2_postfix_lme",
+      "label": "Full Kept R1+ (Pinned Reference)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 94,
+      "n": 100,
+      "acc_pct": 94,
+      "ci95_pct": [
+        87.52,
+        97.22
+      ],
+      "delta_items_vs_ref": 0,
+      "mcnemar_vs_ref": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "both_ok": 94,
+        "both_fail": 6,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 13701,
+      "cached_pct": 36.6,
+      "out_tok_per_q": 326,
+      "calls_per_q": 3.73,
+      "rmb": 1.0087,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8889,
+          "ok": 24,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 1,
+          "ok": 6,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.9231,
+          "ok": 24,
+          "n": 26
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_arvb_lme",
+      "label": "w/o ARVB (--no-arvb)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 94,
+      "n": 100,
+      "acc_pct": 94,
+      "ci95_pct": [
+        87.52,
+        97.22
+      ],
+      "delta_items_vs_ref": 0,
+      "mcnemar_vs_ref": {
+        "gained": 2,
+        "lost": 2,
+        "net": 0,
+        "both_ok": 92,
+        "both_fail": 4,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 13762,
+      "cached_pct": 60.8,
+      "out_tok_per_q": 382,
+      "calls_per_q": 3.75,
+      "rmb": 0.7091,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8889,
+          "ok": 24,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 1,
+          "ok": 6,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.9231,
+          "ok": 24,
+          "n": 26
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_pres_lme",
+      "label": "w/o presentation.js (--no-presentation)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 91,
+      "n": 100,
+      "acc_pct": 91,
+      "ci95_pct": [
+        83.77,
+        95.19
+      ],
+      "delta_items_vs_ref": -3,
+      "mcnemar_vs_ref": {
+        "gained": 0,
+        "lost": 3,
+        "net": -3,
+        "both_ok": 91,
+        "both_fail": 6,
+        "chi2_cc": 1.3333,
+        "p_approx": 0.248213
+      },
+      "in_tok_per_q": 13604,
+      "cached_pct": 52.2,
+      "out_tok_per_q": 308,
+      "calls_per_q": 3.72,
+      "rmb": 0.7874,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8519,
+          "ok": 23,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 0.6667,
+          "ok": 4,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.9231,
+          "ok": 24,
+          "n": 26
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_p1_lme",
+      "label": "w/o P1 evolution gate (--no-p1)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 93,
+      "n": 100,
+      "acc_pct": 93,
+      "ci95_pct": [
+        86.25,
+        96.57
+      ],
+      "delta_items_vs_ref": -1,
+      "mcnemar_vs_ref": {
+        "gained": 0,
+        "lost": 1,
+        "net": -1,
+        "both_ok": 93,
+        "both_fail": 6,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 13727,
+      "cached_pct": 64.2,
+      "out_tok_per_q": 346,
+      "calls_per_q": 3.71,
+      "rmb": 0.6471,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8889,
+          "ok": 24,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 1,
+          "ok": 6,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.8846,
+          "ok": 23,
+          "n": 26
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_p2_lme",
+      "label": "w/o P2 calendar math (--no-p2)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 95,
+      "n": 100,
+      "acc_pct": 95,
+      "ci95_pct": [
+        88.82,
+        97.85
+      ],
+      "delta_items_vs_ref": 1,
+      "mcnemar_vs_ref": {
+        "gained": 2,
+        "lost": 1,
+        "net": 1,
+        "both_ok": 93,
+        "both_fail": 4,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 13622,
+      "cached_pct": 72.5,
+      "out_tok_per_q": 418,
+      "calls_per_q": 3.72,
+      "rmb": 0.5609,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8889,
+          "ok": 24,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 1,
+          "ok": 6,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.9615,
+          "ok": 25,
+          "n": 26
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_p3_lme",
+      "label": "w/o P3 counting ledger (--no-p3)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 94,
+      "n": 100,
+      "acc_pct": 94,
+      "ci95_pct": [
+        87.52,
+        97.22
+      ],
+      "delta_items_vs_ref": 0,
+      "mcnemar_vs_ref": {
+        "gained": 2,
+        "lost": 2,
+        "net": 0,
+        "both_ok": 92,
+        "both_fail": 4,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 13591,
+      "cached_pct": 73.6,
+      "out_tok_per_q": 338,
+      "calls_per_q": 3.71,
+      "rmb": 0.5132,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8519,
+          "ok": 23,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 1,
+          "ok": 6,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.9615,
+          "ok": 25,
+          "n": 26
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_p4_lme",
+      "label": "w/o P4 attribution guard (--no-p4)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 91,
+      "n": 100,
+      "acc_pct": 91,
+      "ci95_pct": [
+        83.77,
+        95.19
+      ],
+      "delta_items_vs_ref": -3,
+      "mcnemar_vs_ref": {
+        "gained": 1,
+        "lost": 4,
+        "net": -3,
+        "both_ok": 90,
+        "both_fail": 5,
+        "chi2_cc": 0.8,
+        "p_approx": 0.371093
+      },
+      "in_tok_per_q": 13657,
+      "cached_pct": 80.4,
+      "out_tok_per_q": 358,
+      "calls_per_q": 3.71,
+      "rmb": 0.4328,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8519,
+          "ok": 23,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 0.5,
+          "ok": 3,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.9615,
+          "ok": 25,
+          "n": 26
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_p5_lme",
+      "label": "w/o P5 recency/U-shape (--no-p5)",
+      "dataset": "lme",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 95,
+      "n": 100,
+      "acc_pct": 95,
+      "ci95_pct": [
+        88.82,
+        97.85
+      ],
+      "delta_items_vs_ref": 1,
+      "mcnemar_vs_ref": {
+        "gained": 1,
+        "lost": 0,
+        "net": 1,
+        "both_ok": 94,
+        "both_fail": 5,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 13863,
+      "cached_pct": 59.4,
+      "out_tok_per_q": 386,
+      "calls_per_q": 3.75,
+      "rmb": 0.734,
+      "by_category": {
+        "knowledge-update": {
+          "acc": 0.9375,
+          "ok": 15,
+          "n": 16
+        },
+        "multi-session": {
+          "acc": 0.8889,
+          "ok": 24,
+          "n": 27
+        },
+        "single-session-assistant": {
+          "acc": 1,
+          "ok": 11,
+          "n": 11
+        },
+        "single-session-preference": {
+          "acc": 1,
+          "ok": 6,
+          "n": 6
+        },
+        "single-session-user": {
+          "acc": 1,
+          "ok": 14,
+          "n": 14
+        },
+        "temporal-reasoning": {
+          "acc": 0.9615,
+          "ok": 25,
+          "n": 26
+        }
+      }
+    }
+  ],
+  "locomo_ablations": [
+    {
+      "tag": "abl_pf_full_loco",
+      "label": "Full Kept R1+ (Pinned Reference)",
+      "dataset": "locomo",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 84,
+      "n": 100,
+      "acc_pct": 84,
+      "ci95_pct": [
+        75.58,
+        89.9
+      ],
+      "delta_items_vs_ref": 0,
+      "mcnemar_vs_ref": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "both_ok": 84,
+        "both_fail": 16,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 14259,
+      "cached_pct": 84.8,
+      "out_tok_per_q": 375,
+      "calls_per_q": 3.73,
+      "rmb": 0.3917,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.4286,
+          "ok": 6,
+          "n": 14
+        },
+        "2_temporal": {
+          "acc": 0.875,
+          "ok": 14,
+          "n": 16
+        },
+        "3_open-domain": {
+          "acc": 0.8,
+          "ok": 4,
+          "n": 5
+        },
+        "4_single-hop": {
+          "acc": 0.9286,
+          "ok": 39,
+          "n": 42
+        },
+        "5_adversarial": {
+          "acc": 0.913,
+          "ok": 21,
+          "n": 23
+        }
+      }
+    },
+    {
+      "tag": "abl_v2_no_pres_loco",
+      "label": "w/o presentation.js (--no-presentation)",
+      "dataset": "locomo",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 84,
+      "n": 100,
+      "acc_pct": 84,
+      "ci95_pct": [
+        75.58,
+        89.9
+      ],
+      "delta_items_vs_ref": 0,
+      "mcnemar_vs_ref": {
+        "gained": 3,
+        "lost": 3,
+        "net": 0,
+        "both_ok": 81,
+        "both_fail": 13,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 14465,
+      "cached_pct": 61.9,
+      "out_tok_per_q": 294,
+      "calls_per_q": 3.78,
+      "rmb": 0.686,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.5,
+          "ok": 7,
+          "n": 14
+        },
+        "2_temporal": {
+          "acc": 0.875,
+          "ok": 14,
+          "n": 16
+        },
+        "3_open-domain": {
+          "acc": 0.4,
+          "ok": 2,
+          "n": 5
+        },
+        "4_single-hop": {
+          "acc": 0.9286,
+          "ok": 39,
+          "n": 42
+        },
+        "5_adversarial": {
+          "acc": 0.9565,
+          "ok": 22,
+          "n": 23
+        }
+      }
+    },
+    {
+      "tag": "abl_v2_no_p1_loco",
+      "label": "w/o P1 evolution gate (--no-p1)",
+      "dataset": "locomo",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 83,
+      "n": 100,
+      "acc_pct": 83,
+      "ci95_pct": [
+        74.45,
+        89.11
+      ],
+      "delta_items_vs_ref": -1,
+      "mcnemar_vs_ref": {
+        "gained": 3,
+        "lost": 4,
+        "net": -1,
+        "both_ok": 80,
+        "both_fail": 13,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 14431,
+      "cached_pct": 69.7,
+      "out_tok_per_q": 353,
+      "calls_per_q": 3.76,
+      "rmb": 0.5994,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.5,
+          "ok": 7,
+          "n": 14
+        },
+        "2_temporal": {
+          "acc": 0.8125,
+          "ok": 13,
+          "n": 16
+        },
+        "3_open-domain": {
+          "acc": 0.8,
+          "ok": 4,
+          "n": 5
+        },
+        "4_single-hop": {
+          "acc": 0.9286,
+          "ok": 39,
+          "n": 42
+        },
+        "5_adversarial": {
+          "acc": 0.8696,
+          "ok": 20,
+          "n": 23
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_p2_loco",
+      "label": "w/o P2 calendar math (--no-p2)",
+      "dataset": "locomo",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 87,
+      "n": 100,
+      "acc_pct": 87,
+      "ci95_pct": [
+        79.02,
+        92.24
+      ],
+      "delta_items_vs_ref": 3,
+      "mcnemar_vs_ref": {
+        "gained": 4,
+        "lost": 1,
+        "net": 3,
+        "both_ok": 83,
+        "both_fail": 12,
+        "chi2_cc": 0.8,
+        "p_approx": 0.371093
+      },
+      "in_tok_per_q": 14320,
+      "cached_pct": 85.5,
+      "out_tok_per_q": 319,
+      "calls_per_q": 3.77,
+      "rmb": 0.3593,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.5714,
+          "ok": 8,
+          "n": 14
+        },
+        "2_temporal": {
+          "acc": 0.875,
+          "ok": 14,
+          "n": 16
+        },
+        "3_open-domain": {
+          "acc": 0.8,
+          "ok": 4,
+          "n": 5
+        },
+        "4_single-hop": {
+          "acc": 0.9286,
+          "ok": 39,
+          "n": 42
+        },
+        "5_adversarial": {
+          "acc": 0.9565,
+          "ok": 22,
+          "n": 23
+        }
+      }
+    },
+    {
+      "tag": "abl_pf_no_p3_loco",
+      "label": "w/o P3 counting ledger (--no-p3)",
+      "dataset": "locomo",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 84,
+      "n": 100,
+      "acc_pct": 84,
+      "ci95_pct": [
+        75.58,
+        89.9
+      ],
+      "delta_items_vs_ref": 0,
+      "mcnemar_vs_ref": {
+        "gained": 2,
+        "lost": 2,
+        "net": 0,
+        "both_ok": 82,
+        "both_fail": 14,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 14266,
+      "cached_pct": 85,
+      "out_tok_per_q": 310,
+      "calls_per_q": 3.75,
+      "rmb": 0.3618,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.5714,
+          "ok": 8,
+          "n": 14
+        },
+        "2_temporal": {
+          "acc": 0.875,
+          "ok": 14,
+          "n": 16
+        },
+        "3_open-domain": {
+          "acc": 0.6,
+          "ok": 3,
+          "n": 5
+        },
+        "4_single-hop": {
+          "acc": 0.9286,
+          "ok": 39,
+          "n": 42
+        },
+        "5_adversarial": {
+          "acc": 0.8696,
+          "ok": 20,
+          "n": 23
+        }
+      }
+    },
+    {
+      "tag": "abl_v2_no_p4_loco",
+      "label": "w/o P4 attribution guard (--no-p4)",
+      "dataset": "locomo",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 85,
+      "n": 100,
+      "acc_pct": 85,
+      "ci95_pct": [
+        76.72,
+        90.69
+      ],
+      "delta_items_vs_ref": 1,
+      "mcnemar_vs_ref": {
+        "gained": 3,
+        "lost": 2,
+        "net": 1,
+        "both_ok": 82,
+        "both_fail": 13,
+        "chi2_cc": 0,
+        "p_approx": 1
+      },
+      "in_tok_per_q": 14198,
+      "cached_pct": 77.1,
+      "out_tok_per_q": 375,
+      "calls_per_q": 3.74,
+      "rmb": 0.4977,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.5714,
+          "ok": 8,
+          "n": 14
+        },
+        "2_temporal": {
+          "acc": 0.875,
+          "ok": 14,
+          "n": 16
+        },
+        "3_open-domain": {
+          "acc": 0.8,
+          "ok": 4,
+          "n": 5
+        },
+        "4_single-hop": {
+          "acc": 0.9286,
+          "ok": 39,
+          "n": 42
+        },
+        "5_adversarial": {
+          "acc": 0.8696,
+          "ok": 20,
+          "n": 23
+        }
+      }
+    },
+    {
+      "tag": "abl_v2_no_p5_loco",
+      "label": "w/o P5 recency/U-shape (--no-p5)",
+      "dataset": "locomo",
+      "sha8": "83b8d9be",
+      "store_dir": "eval/results_r1/stores_lossless_postfix",
+      "store_provenance": "postfix_lossless",
+      "ok": 86,
+      "n": 100,
+      "acc_pct": 86,
+      "ci95_pct": [
+        77.86,
+        91.47
+      ],
+      "delta_items_vs_ref": 2,
+      "mcnemar_vs_ref": {
+        "gained": 5,
+        "lost": 3,
+        "net": 2,
+        "both_ok": 81,
+        "both_fail": 11,
+        "chi2_cc": 0.125,
+        "p_approx": 0.723674
+      },
+      "in_tok_per_q": 14359,
+      "cached_pct": 74.2,
+      "out_tok_per_q": 363,
+      "calls_per_q": 3.76,
+      "rmb": 0.5368,
+      "by_category": {
+        "1_multi-hop": {
+          "acc": 0.5714,
+          "ok": 8,
+          "n": 14
+        },
+        "2_temporal": {
+          "acc": 0.8125,
+          "ok": 13,
+          "n": 16
+        },
+        "3_open-domain": {
+          "acc": 0.8,
+          "ok": 4,
+          "n": 5
+        },
+        "4_single-hop": {
+          "acc": 0.9286,
+          "ok": 39,
+          "n": 42
+        },
+        "5_adversarial": {
+          "acc": 0.9565,
+          "ok": 22,
+          "n": 23
+        }
+      }
+    }
+  ],
+  "diagnostic_truncated_store_arvb": {
+    "ref_ok": 90,
+    "no_arvb_ok": 85,
+    "delta": -5,
+    "mcnemar": {
+      "gained": 6,
+      "lost": 11,
+      "net": -5,
+      "both_ok": 79,
+      "both_fail": 4,
+      "chi2_cc": 0.9412,
+      "p_approx": 0.331975
+    }
+  }
+}

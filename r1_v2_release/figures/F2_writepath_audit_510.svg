@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342">
+  <defs><style>
+  .sec { font: 700 9.2px "Segoe UI", Arial, sans-serif; fill: #465056; letter-spacing: 0.4px; }
+  .hd  { font: 700 10.6px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .lbl { font: 600 9.8px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .val { font: 700 9.4px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .mut { font: 400 8.9px "Segoe UI", Arial, sans-serif; fill: #70787E; }
+  .ax  { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #465056; }
+  .math{ font: italic 600 9.6px "Georgia", "Times New Roman", serif; fill: #1A2024; }
+</style></defs>
+  <rect width="880" height="342" fill="#FFFFFF"/>
+  <!-- Top Legend -->
+  <rect x="16" y="10" width="11" height="9" rx="2" fill="#6C757D"/><text x="32" y="18" class="mut">Legacy Batch (n = 510)</text>
+  <rect x="172" y="10" width="11" height="9" rx="2" fill="#A8641E"/><text x="188" y="18" class="mut">Transitional (n = 110)</text>
+  <rect x="328" y="10" width="11" height="9" rx="2" fill="#1F6F68"/><text x="344" y="18" class="mut">Session-Complete (n = 510)</text>
+  <rect x="506" y="10" width="11" height="9" rx="2" fill="#B23A48"/><text x="522" y="18" class="mut">Defect rate (lower is better)</text>
+  
+      <rect x="16" y="36" width="416" height="132" rx="5" fill="#F8F9FA" stroke="#D5D9DC"/>
+      <text x="28" y="54" class="hd">A. Mean Sessions / Store</text>
+      <text x="420" y="54" text-anchor="end" class="val" fill="#144D48">2.60× (100% retained)</text>
+      <line x1="108.0" y1="66" x2="108.0" y2="140" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="108.0" y="152" text-anchor="middle" class="mut">0</text><line x1="229.8" y1="66" x2="229.8" y2="140" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="229.8" y="152" text-anchor="middle" class="mut">25</text><line x1="351.6" y1="66" x2="351.6" y2="140" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="351.6" y="152" text-anchor="middle" class="mut">50</text>
+      <line x1="108" y1="66" x2="108" y2="140" stroke="#465056" stroke-width="1"/>
+      
+        <text x="100" y="84" text-anchor="end" class="mut">Legacy (510)</text>
+        <rect x="108" y="72" width="88.8" height="16" rx="2.5" fill="#6C757D"/>
+        <text x="202.8" y="84" class="val" fill="#465056">18.22</text>
+        <text x="100" y="107" text-anchor="end" class="mut">Trans. (110)</text>
+        <rect x="108" y="95" width="107.1" height="16" rx="2.5" fill="#A8641E"/>
+        <text x="221.1" y="107" class="val" fill="#465056">21.98</text>
+        <text x="100" y="130" text-anchor="end" class="mut">Rebuilt (510)</text>
+        <rect x="108" y="118" width="230.6" height="16" rx="2.5" fill="#1F6F68"/>
+        <text x="344.6" y="130" class="val" fill="#144D48">47.33</text>
+      <rect x="446" y="36" width="416" height="132" rx="5" fill="#F8F9FA" stroke="#D5D9DC"/>
+      <text x="458" y="54" class="hd">B. Mean Bi-Temporal Facts / Store</text>
+      <text x="850" y="54" text-anchor="end" class="val" fill="#144D48">3.00× (153,291 total)</text>
+      <line x1="538.0" y1="66" x2="538.0" y2="140" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="538.0" y="152" text-anchor="middle" class="mut">0</text><line x1="652.9" y1="66" x2="652.9" y2="140" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="652.9" y="152" text-anchor="middle" class="mut">150</text><line x1="767.7" y1="66" x2="767.7" y2="140" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="767.7" y="152" text-anchor="middle" class="mut">300</text>
+      <line x1="538" y1="66" x2="538" y2="140" stroke="#465056" stroke-width="1"/>
+      
+        <text x="530" y="84" text-anchor="end" class="mut">Legacy (510)</text>
+        <rect x="538" y="72" width="76.8" height="16" rx="2.5" fill="#6C757D"/>
+        <text x="620.8" y="84" class="val" fill="#465056">100.27</text>
+        <text x="530" y="107" text-anchor="end" class="mut">Trans. (110)</text>
+        <rect x="538" y="95" width="99.6" height="16" rx="2.5" fill="#A8641E"/>
+        <text x="643.6" y="107" class="val" fill="#465056">130.01</text>
+        <text x="530" y="130" text-anchor="end" class="mut">Rebuilt (510)</text>
+        <rect x="538" y="118" width="230.2" height="16" rx="2.5" fill="#1F6F68"/>
+        <text x="774.2" y="130" class="val" fill="#144D48">300.57</text>
+      <rect x="16" y="180" width="416" height="132" rx="5" fill="#F8F9FA" stroke="#D5D9DC"/>
+      <text x="28" y="198" class="hd">C. Unique source_ids / Store</text>
+      <text x="420" y="198" text-anchor="end" class="val" fill="#144D48">5.55× provenance links</text>
+      <line x1="108.0" y1="210" x2="108.0" y2="284" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="108.0" y="296" text-anchor="middle" class="mut">0</text><line x1="224.5" y1="210" x2="224.5" y2="284" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="224.5" y="296" text-anchor="middle" class="mut">200</text><line x1="341.0" y1="210" x2="341.0" y2="284" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="341.0" y="296" text-anchor="middle" class="mut">400</text>
+      <line x1="108" y1="210" x2="108" y2="284" stroke="#465056" stroke-width="1"/>
+      
+        <text x="100" y="228" text-anchor="end" class="mut">Legacy (510)</text>
+        <rect x="108" y="216" width="42.3" height="16" rx="2.5" fill="#6C757D"/>
+        <text x="156.3" y="228" class="val" fill="#465056">72.69</text>
+        <text x="100" y="251" text-anchor="end" class="mut">Trans. (110)</text>
+        <rect x="108" y="239" width="47.3" height="16" rx="2.5" fill="#A8641E"/>
+        <text x="161.3" y="251" class="val" fill="#465056">81.25</text>
+        <text x="100" y="274" text-anchor="end" class="mut">Rebuilt (510)</text>
+        <rect x="108" y="262" width="235.1" height="16" rx="2.5" fill="#1F6F68"/>
+        <text x="349.1" y="274" class="val" fill="#144D48">403.48</text>
+      <rect x="446" y="180" width="416" height="132" rx="5" fill="#F8F9FA" stroke="#D5D9DC"/>
+      <text x="458" y="198" class="hd">D. Greeting-Clone Defect Rate (%)</text>
+      <text x="850" y="198" text-anchor="end" class="val" fill="#144D48">−99.7% defect drop</text>
+      <line x1="538.0" y1="210" x2="538.0" y2="284" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="538.0" y="296" text-anchor="middle" class="mut">0%</text><line x1="652.9" y1="210" x2="652.9" y2="284" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="652.9" y="296" text-anchor="middle" class="mut">15%</text><line x1="767.7" y1="210" x2="767.7" y2="284" stroke="#ECEFF1" stroke-width="1"/>
+                   <text x="767.7" y="296" text-anchor="middle" class="mut">30%</text>
+      <line x1="538" y1="210" x2="538" y2="284" stroke="#465056" stroke-width="1"/>
+      
+        <text x="530" y="228" text-anchor="end" class="mut">Legacy (510)</text>
+        <rect x="538" y="216" width="225.7" height="16" rx="2.5" fill="#B23A48"/>
+        <text x="769.7" y="228" class="val" fill="#465056">29.47%</text>
+        <text x="530" y="251" text-anchor="end" class="mut">Trans. (110)</text>
+        <rect x="538" y="239" width="182.5" height="16" rx="2.5" fill="#A8641E"/>
+        <text x="726.5" y="251" class="val" fill="#465056">23.84%</text>
+        <text x="530" y="274" text-anchor="end" class="mut">Rebuilt (510)</text>
+        <rect x="538" y="262" width="3.0" height="16" rx="2.5" fill="#1F6F68"/>
+        <text x="547.0" y="274" class="val" fill="#144D48">0.08%</text>
+  <text x="16" y="331" class="mut">Downstream same-engine A/B (Kept R1 v2.0 on LME D_dev, n = 100): Legacy 72.00% → Rebuilt 82.00% (+10.00 pt, 16/6, exact p = 0.0525; observed confound).</text>
+</svg>

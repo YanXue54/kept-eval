@@ -1,0 +1,353 @@
+{
+  "finished_at": "2026-12-02T08:40:26.337Z",
+  "prereg_rule": "PREREGISTRATION_ADDENDUM_V1.1.md :: Rule A1",
+  "judge_a_primary": "Qwen/Qwen2.5-72B-Instruct (official rubric, primary metric unchanged)",
+  "judge_b_cross": "deepseek-chat (independent audit rubric, cross-check only)",
+  "bias_direction": "DeepSeek cross-judge MORE LENIENT than primary Qwen (+1.00 pt)",
+  "overall_200": {
+    "n": 200,
+    "judge_a_ok": 177,
+    "judge_a_acc": 0.885,
+    "judge_a_wilson_ci95": [
+      0.8334,
+      0.9221
+    ],
+    "judge_b_ok": 179,
+    "judge_b_acc": 0.895,
+    "judge_b_wilson_ci95": [
+      0.8448,
+      0.9303
+    ],
+    "acc_delta_a_minus_b": -0.01,
+    "confusion_matrix": {
+      "both_yes": 176,
+      "a_yes_b_no": 1,
+      "a_no_b_yes": 3,
+      "both_no": 20
+    },
+    "agreement_count": 196,
+    "disagreement_count": 4,
+    "agreement_rate": 0.98,
+    "cohens_kappa": 0.8979,
+    "cohens_kappa_ci95": [
+      0.7988,
+      0.997
+    ],
+    "kappa_interpretation": "almost_perfect",
+    "mcnemar_chi2": 0.25,
+    "mcnemar_p_value": 0.617075,
+    "by_category": {
+      "lme:knowledge-update": {
+        "n": 16,
+        "judge_a_acc": 1,
+        "judge_b_acc": 1,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:multi-session": {
+        "n": 26,
+        "judge_a_acc": 0.8077,
+        "judge_b_acc": 0.8077,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:single-session-assistant": {
+        "n": 11,
+        "judge_a_acc": 1,
+        "judge_b_acc": 1,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:single-session-preference": {
+        "n": 6,
+        "judge_a_acc": 0.8333,
+        "judge_b_acc": 1,
+        "disagreements": 1,
+        "agreement_rate": 0.8333,
+        "cohens_kappa": 0
+      },
+      "lme:single-session-user": {
+        "n": 14,
+        "judge_a_acc": 0.9286,
+        "judge_b_acc": 0.9286,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:temporal-reasoning": {
+        "n": 27,
+        "judge_a_acc": 0.7778,
+        "judge_b_acc": 0.7778,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "locomo:1_multi-hop": {
+        "n": 14,
+        "judge_a_acc": 0.6429,
+        "judge_b_acc": 0.6429,
+        "disagreements": 2,
+        "agreement_rate": 0.8571,
+        "cohens_kappa": 0.6889
+      },
+      "locomo:2_temporal": {
+        "n": 16,
+        "judge_a_acc": 0.9375,
+        "judge_b_acc": 0.9375,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "locomo:3_open-domain": {
+        "n": 5,
+        "judge_a_acc": 0.6,
+        "judge_b_acc": 0.6,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "locomo:4_single-hop": {
+        "n": 42,
+        "judge_a_acc": 0.9762,
+        "judge_b_acc": 1,
+        "disagreements": 1,
+        "agreement_rate": 0.9762,
+        "cohens_kappa": 0
+      },
+      "locomo:5_adversarial": {
+        "n": 23,
+        "judge_a_acc": 0.9565,
+        "judge_b_acc": 0.9565,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      }
+    },
+    "disagreement_ids": [
+      {
+        "question_id": "57f827a0",
+        "judge_a": false,
+        "judge_b": true,
+        "category": "lme:single-session-preference"
+      },
+      {
+        "question_id": "conv-50::q58",
+        "judge_a": true,
+        "judge_b": false,
+        "category": "locomo:1_multi-hop"
+      },
+      {
+        "question_id": "conv-26::q37",
+        "judge_a": false,
+        "judge_b": true,
+        "category": "locomo:1_multi-hop"
+      },
+      {
+        "question_id": "conv-47::q88",
+        "judge_a": false,
+        "judge_b": true,
+        "category": "locomo:4_single-hop"
+      }
+    ]
+  },
+  "lme_100": {
+    "n": 100,
+    "judge_a_ok": 87,
+    "judge_a_acc": 0.87,
+    "judge_a_wilson_ci95": [
+      0.7902,
+      0.9224
+    ],
+    "judge_b_ok": 88,
+    "judge_b_acc": 0.88,
+    "judge_b_wilson_ci95": [
+      0.8019,
+      0.93
+    ],
+    "acc_delta_a_minus_b": -0.01,
+    "confusion_matrix": {
+      "both_yes": 87,
+      "a_yes_b_no": 0,
+      "a_no_b_yes": 1,
+      "both_no": 12
+    },
+    "agreement_count": 99,
+    "disagreement_count": 1,
+    "agreement_rate": 0.99,
+    "cohens_kappa": 0.9543,
+    "cohens_kappa_ci95": [
+      0.8652,
+      1
+    ],
+    "kappa_interpretation": "almost_perfect",
+    "mcnemar_chi2": 0,
+    "mcnemar_p_value": 1,
+    "by_category": {
+      "lme:knowledge-update": {
+        "n": 16,
+        "judge_a_acc": 1,
+        "judge_b_acc": 1,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:multi-session": {
+        "n": 26,
+        "judge_a_acc": 0.8077,
+        "judge_b_acc": 0.8077,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:single-session-assistant": {
+        "n": 11,
+        "judge_a_acc": 1,
+        "judge_b_acc": 1,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:single-session-preference": {
+        "n": 6,
+        "judge_a_acc": 0.8333,
+        "judge_b_acc": 1,
+        "disagreements": 1,
+        "agreement_rate": 0.8333,
+        "cohens_kappa": 0
+      },
+      "lme:single-session-user": {
+        "n": 14,
+        "judge_a_acc": 0.9286,
+        "judge_b_acc": 0.9286,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "lme:temporal-reasoning": {
+        "n": 27,
+        "judge_a_acc": 0.7778,
+        "judge_b_acc": 0.7778,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      }
+    },
+    "disagreement_ids": [
+      {
+        "question_id": "57f827a0",
+        "judge_a": false,
+        "judge_b": true,
+        "category": "lme:single-session-preference"
+      }
+    ]
+  },
+  "locomo_100": {
+    "n": 100,
+    "judge_a_ok": 90,
+    "judge_a_acc": 0.9,
+    "judge_a_wilson_ci95": [
+      0.8256,
+      0.9448
+    ],
+    "judge_b_ok": 91,
+    "judge_b_acc": 0.91,
+    "judge_b_wilson_ci95": [
+      0.8377,
+      0.9519
+    ],
+    "acc_delta_a_minus_b": -0.01,
+    "confusion_matrix": {
+      "both_yes": 89,
+      "a_yes_b_no": 1,
+      "a_no_b_yes": 2,
+      "both_no": 8
+    },
+    "agreement_count": 97,
+    "disagreement_count": 3,
+    "agreement_rate": 0.97,
+    "cohens_kappa": 0.8256,
+    "cohens_kappa_ci95": [
+      0.6312,
+      1
+    ],
+    "kappa_interpretation": "almost_perfect",
+    "mcnemar_chi2": 0,
+    "mcnemar_p_value": 1,
+    "by_category": {
+      "locomo:1_multi-hop": {
+        "n": 14,
+        "judge_a_acc": 0.6429,
+        "judge_b_acc": 0.6429,
+        "disagreements": 2,
+        "agreement_rate": 0.8571,
+        "cohens_kappa": 0.6889
+      },
+      "locomo:2_temporal": {
+        "n": 16,
+        "judge_a_acc": 0.9375,
+        "judge_b_acc": 0.9375,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "locomo:3_open-domain": {
+        "n": 5,
+        "judge_a_acc": 0.6,
+        "judge_b_acc": 0.6,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      },
+      "locomo:4_single-hop": {
+        "n": 42,
+        "judge_a_acc": 0.9762,
+        "judge_b_acc": 1,
+        "disagreements": 1,
+        "agreement_rate": 0.9762,
+        "cohens_kappa": 0
+      },
+      "locomo:5_adversarial": {
+        "n": 23,
+        "judge_a_acc": 0.9565,
+        "judge_b_acc": 0.9565,
+        "disagreements": 0,
+        "agreement_rate": 1,
+        "cohens_kappa": 1
+      }
+    },
+    "disagreement_ids": [
+      {
+        "question_id": "conv-50::q58",
+        "judge_a": true,
+        "judge_b": false,
+        "category": "locomo:1_multi-hop"
+      },
+      {
+        "question_id": "conv-26::q37",
+        "judge_a": false,
+        "judge_b": true,
+        "category": "locomo:1_multi-hop"
+      },
+      {
+        "question_id": "conv-47::q88",
+        "judge_a": false,
+        "judge_b": true,
+        "category": "locomo:4_single-hop"
+      }
+    ]
+  },
+  "human_gold_worksheet": {
+    "path": "paper/review_board/human_gold_100_worksheet.csv",
+    "n": 100,
+    "includes_all_judge_disagreements": 4
+  },
+  "cross_judge_cost": {
+    "hit": 0,
+    "miss": 27696,
+    "out": 379,
+    "rmb": 0.0292
+  }
+}

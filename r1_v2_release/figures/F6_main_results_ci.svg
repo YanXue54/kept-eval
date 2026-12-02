@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 348" width="900" height="348">
+  <defs><style>
+  .sec { font: 700 9.2px "Segoe UI", Arial, sans-serif; fill: #465056; letter-spacing: 0.4px; }
+  .hd  { font: 700 10.6px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .lbl { font: 600 9.8px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .val { font: 700 9.4px "Segoe UI", Arial, sans-serif; fill: #1A2024; }
+  .mut { font: 400 8.9px "Segoe UI", Arial, sans-serif; fill: #70787E; }
+  .ax  { font: 600 9.5px "Segoe UI", Arial, sans-serif; fill: #465056; }
+  .math{ font: italic 600 9.6px "Georgia", "Times New Roman", serif; fill: #1A2024; }
+</style></defs>
+  <rect width="900" height="348" fill="#FFFFFF"/>
+  <!-- Explicit Legend distinguishing Wilson CI bars vs 3-run dots -->
+  <line x1="330" y1="20" x2="360" y2="20" stroke="#465056" stroke-width="2.2"/>
+  <circle cx="345" cy="20" r="4" fill="#465056"/>
+  <text x="368" y="23" class="mut">Point / 3-run mean + 95% Wilson CI (Maj-2/3 for 3-run rows)</text>
+  <circle cx="678" cy="20" r="3.1" fill="#FFFFFF" stroke="#1F6F68" stroke-width="1.6"/>
+  <text x="687" y="23" class="mut">Individual runs (k = 3)</text>
+  <line x1="349.5" y1="44" x2="349.5" y2="306" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="349.5" y="323" text-anchor="middle" class="mut">75%</text><line x1="446.7" y1="44" x2="446.7" y2="306" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="446.7" y="323" text-anchor="middle" class="mut">80%</text><line x1="544.0" y1="44" x2="544.0" y2="306" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="544.0" y="323" text-anchor="middle" class="mut">85%</text><line x1="641.3" y1="44" x2="641.3" y2="306" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="641.3" y="323" text-anchor="middle" class="mut">90%</text><line x1="738.5" y1="44" x2="738.5" y2="306" stroke="#ECEFF1" stroke-width="1"/>
+             <text x="738.5" y="323" text-anchor="middle" class="mut">95%</text>
+  <line x1="330" y1="44" x2="330" y2="306" stroke="#465056" stroke-width="1"/>
+  
+      <text x="16" y="66" class="lbl">LME D_test · Kept R1+ (v2.0, 3 runs)</text>
+      <text x="16" y="79" class="mut">n = 400 · post-hoc Maj-2/3 = 90.00% [86.67, 92.57]</text>
+      <line x1="576.5" y1="64" x2="691.3" y2="64" stroke="#144D48" stroke-width="2.2"/>
+      <line x1="576.5" y1="59.5" x2="576.5" y2="68.5" stroke="#144D48" stroke-width="1.5"/>
+      <line x1="691.3" y1="59.5" x2="691.3" y2="68.5" stroke="#144D48" stroke-width="1.5"/>
+      <circle cx="633.1" cy="64" r="4.6" fill="#144D48"/>
+      <circle cx="621.8" cy="64" r="3.1" fill="#FFFFFF" stroke="#144D48" stroke-width="1.6"/><circle cx="636.4" cy="64" r="3.1" fill="#FFFFFF" stroke="#144D48" stroke-width="1.6"/><circle cx="641.3" cy="64" r="3.1" fill="#FFFFFF" stroke="#144D48" stroke-width="1.6"/>
+      <text x="699.3" y="68" class="val" fill="#144D48">89.58% ± 0.52%</text>
+      <text x="16" y="102" class="lbl">LME D_test^audit_named · Kept R1+ (v2.0)</text>
+      <text x="16" y="115" class="mut">n = 391 · excludes 9 named items (3 runs)</text>
+      <line x1="593.0" y1="100" x2="705.1" y2="100" stroke="#1F6F68" stroke-width="2.2"/>
+      <line x1="593.0" y1="95.5" x2="593.0" y2="104.5" stroke="#1F6F68" stroke-width="1.5"/>
+      <line x1="705.1" y1="95.5" x2="705.1" y2="104.5" stroke="#1F6F68" stroke-width="1.5"/>
+      <circle cx="651.8" cy="100" r="4.6" fill="#1F6F68"/>
+      <circle cx="641.9" cy="100" r="3.1" fill="#FFFFFF" stroke="#1F6F68" stroke-width="1.6"/><circle cx="656.6" cy="100" r="3.1" fill="#FFFFFF" stroke="#1F6F68" stroke-width="1.6"/><circle cx="656.6" cy="100" r="3.1" fill="#FFFFFF" stroke="#1F6F68" stroke-width="1.6"/>
+      <text x="713.1" y="104" class="val" fill="#1F6F68">90.54% ± 0.44%</text>
+      <text x="16" y="138" class="lbl">LME D_test · Kept 4.0 Legacy (3 runs)</text>
+      <text x="16" y="151" class="mut">n = 400 · unpatched stores (joint anchor) · Maj 86.25%</text>
+      <line x1="495.9" y1="136" x2="627.3" y2="136" stroke="#6C757D" stroke-width="2.2"/>
+      <line x1="495.9" y1="131.5" x2="495.9" y2="140.5" stroke="#6C757D" stroke-width="1.5"/>
+      <line x1="627.3" y1="131.5" x2="627.3" y2="140.5" stroke="#6C757D" stroke-width="1.5"/>
+      <circle cx="560.1" cy="136" r="4.6" fill="#6C757D"/>
+      <circle cx="558.6" cy="136" r="3.1" fill="#FFFFFF" stroke="#6C757D" stroke-width="1.6"/><circle cx="553.7" cy="136" r="3.1" fill="#FFFFFF" stroke="#6C757D" stroke-width="1.6"/><circle cx="568.3" cy="136" r="3.1" fill="#FFFFFF" stroke="#6C757D" stroke-width="1.6"/>
+      <text x="635.3" y="140" class="val" fill="#6C757D">85.83% ± 0.38%</text>
+      <text x="16" y="174" class="lbl">LME D_test · Kept R1 Prod. (v2.0, ≤ 900t)</text>
+      <text x="16" y="187" class="mut">n = 400 · single-pass (steps = 0) · 1 run</text>
+      <line x1="443.2" y1="172" x2="583.7" y2="172" stroke="#A8641E" stroke-width="2.2"/>
+      <line x1="443.2" y1="167.5" x2="443.2" y2="176.5" stroke="#A8641E" stroke-width="1.5"/>
+      <line x1="583.7" y1="167.5" x2="583.7" y2="176.5" stroke="#A8641E" stroke-width="1.5"/>
+      <circle cx="519.7" cy="172" r="4.6" fill="#A8641E"/>
+      
+      <text x="591.7" y="176" class="val" fill="#A8641E">83.75%</text>
+      <text x="16" y="210" class="lbl">LoCoMo D_test · Kept R1+ (v2.0, k=10 convs)</text>
+      <text x="16" y="223" class="mut">n = 1,886 · Cat 1–4 85.24% (10/10 convs) · Adv 87.94%</text>
+      <line x1="528.4" y1="208" x2="589.5" y2="208" stroke="#1F6F68" stroke-width="2.2"/>
+      <line x1="528.4" y1="203.5" x2="528.4" y2="212.5" stroke="#1F6F68" stroke-width="1.5"/>
+      <line x1="589.5" y1="203.5" x2="589.5" y2="212.5" stroke="#1F6F68" stroke-width="1.5"/>
+      <circle cx="560.3" cy="208" r="4.6" fill="#1F6F68"/>
+      
+      <text x="597.5" y="212" class="val" fill="#1F6F68">85.84%</text>
+      <text x="16" y="246" class="lbl">LoCoMo D_test · Kept R1 Prod. (v2.0, ≤ 900t)</text>
+      <text x="16" y="259" class="mut">n = 1,886 · Cat 1–4 80.31% · Adv 91.73% (8/10 convs, p=0.0078)</text>
+      <line x1="468.3" y1="244" x2="534.5" y2="244" stroke="#A8641E" stroke-width="2.2"/>
+      <line x1="468.3" y1="239.5" x2="468.3" y2="248.5" stroke="#A8641E" stroke-width="1.5"/>
+      <line x1="534.5" y1="239.5" x2="534.5" y2="248.5" stroke="#A8641E" stroke-width="1.5"/>
+      <circle cx="502.6" cy="244" r="4.6" fill="#A8641E"/>
+      
+      <text x="542.5" y="248" class="val" fill="#A8641E">82.87%</text>
+      <text x="16" y="282" class="lbl">LoCoMo D_test · Kept R1+ (v1.1 Sensitivity)</text>
+      <text x="16" y="295" class="mut">n = 1,886 · exact symmetric flips (b = c = 59, p = 1.00)</text>
+      <line x1="528.4" y1="280" x2="589.5" y2="280" stroke="#2E5278" stroke-width="2.2"/>
+      <line x1="528.4" y1="275.5" x2="528.4" y2="284.5" stroke="#2E5278" stroke-width="1.5"/>
+      <line x1="589.5" y1="275.5" x2="589.5" y2="284.5" stroke="#2E5278" stroke-width="1.5"/>
+      <circle cx="560.3" cy="280" r="4.6" fill="#2E5278"/>
+      
+      <text x="597.5" y="284" class="val" fill="#2E5278">85.84%</text>
+  <text x="544.0" y="340" text-anchor="middle" class="ax">Held-Out Accuracy (%)</text>
+</svg>

@@ -1,0 +1,251 @@
+{
+  "tag": "test_v2_r1plus_lme_run1",
+  "run_id": 1,
+  "finished_at": "2026-12-02T07:22:48.864Z",
+  "engine_bundle_sha256": "83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed",
+  "config": {
+    "split": "test",
+    "dataset": "lme",
+    "tier": "r1plus",
+    "store_dir": "eval/results_r1/stores_lossless_postfix",
+    "store_provenance": "postfix_lossless",
+    "presentation_enabled": true,
+    "presentation_modules": {
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "p4": true,
+      "p5": true
+    },
+    "spine_enabled": true,
+    "neighborhood_enabled": false,
+    "pruner_enabled": false,
+    "reader_model": "deepseek-flash",
+    "reader_effort": "max",
+    "max_tokens": 6000,
+    "steps": 3
+  },
+  "longmemeval_s": {
+    "n": 400,
+    "overall_ok": 356,
+    "overall_acc": 0.89,
+    "overall_wilson_ci95": [
+      0.8555,
+      0.917
+    ],
+    "answerable_ok": 336,
+    "answerable_n": 376,
+    "answerable_acc": 0.8936,
+    "answerable_wilson_ci95": [
+      0.8584,
+      0.9209
+    ],
+    "unanswerable_ok": 20,
+    "unanswerable_n": 24,
+    "unanswerable_acc": 0.8333,
+    "unanswerable_wilson_ci95": [
+      0.6415,
+      0.9332
+    ],
+    "avg_f1_answerable": 0.2372,
+    "by_category": {
+      "knowledge-update": {
+        "acc": 0.9355,
+        "ok": 58,
+        "n": 62
+      },
+      "multi-session": {
+        "acc": 0.8113,
+        "ok": 86,
+        "n": 106
+      },
+      "single-session-assistant": {
+        "acc": 0.9778,
+        "ok": 44,
+        "n": 45
+      },
+      "single-session-preference": {
+        "acc": 0.8333,
+        "ok": 20,
+        "n": 24
+      },
+      "single-session-user": {
+        "acc": 0.9643,
+        "ok": 54,
+        "n": 56
+      },
+      "temporal-reasoning": {
+        "acc": 0.8785,
+        "ok": 94,
+        "n": 107
+      }
+    }
+  },
+  "locomo": null,
+  "d_test_clean_subsets": {
+    "source_sha256": {
+      "D_test_clean_named_all": "200c0cef92d80846da32bb380c02bcdb5a33311a2e886c8c0650e7b7f5b53924",
+      "D_test_clean_named_lme": "d02517bec18b522f237c8e6f1b907de0ea41b6ac60312caccedae556a97a161c",
+      "D_test_clean_named_locomo": "bd1422186b9542309bb33d2bb69628a04a1755c238006fe6aef71eb7a7231ed0",
+      "D_test_clean_strict_all": "e1e95f77c76780c7ce5206c3d2543a367561062588c37a682771628056d25b94",
+      "D_test_clean_strict_lme": "cfbee267baf5a4773d5641ea46e0dbbf1627a54fb391de71ddb944dcb262ce06",
+      "D_test_clean_strict_locomo": "b6061118e96eb6aa125318a7a710ef2ea6323c46bd9732193ad5ba77cde1dfbf"
+    },
+    "D_test_clean_named": {
+      "longmemeval_s": {
+        "n": 391,
+        "overall_ok": 352,
+        "overall_acc": 0.9003,
+        "overall_wilson_ci95": [
+          0.8665,
+          0.9262
+        ],
+        "answerable_ok": 332,
+        "answerable_n": 367,
+        "answerable_acc": 0.9046,
+        "answerable_wilson_ci95": [
+          0.8703,
+          0.9306
+        ],
+        "unanswerable_ok": 20,
+        "unanswerable_n": 24,
+        "unanswerable_acc": 0.8333,
+        "unanswerable_wilson_ci95": [
+          0.6415,
+          0.9332
+        ],
+        "avg_f1_answerable": 0.2381,
+        "by_category": {
+          "knowledge-update": {
+            "acc": 0.9492,
+            "ok": 56,
+            "n": 59
+          },
+          "multi-session": {
+            "acc": 0.8252,
+            "ok": 85,
+            "n": 103
+          },
+          "single-session-assistant": {
+            "acc": 0.9778,
+            "ok": 44,
+            "n": 45
+          },
+          "single-session-preference": {
+            "acc": 0.8333,
+            "ok": 20,
+            "n": 24
+          },
+          "single-session-user": {
+            "acc": 0.9643,
+            "ok": 54,
+            "n": 56
+          },
+          "temporal-reasoning": {
+            "acc": 0.8942,
+            "ok": 93,
+            "n": 104
+          }
+        }
+      },
+      "locomo": null
+    },
+    "D_test_clean_strict": {
+      "longmemeval_s": {
+        "n": 342,
+        "overall_ok": 323,
+        "overall_acc": 0.9444,
+        "overall_wilson_ci95": [
+          0.9149,
+          0.9641
+        ],
+        "answerable_ok": 303,
+        "answerable_n": 321,
+        "answerable_acc": 0.9439,
+        "answerable_wilson_ci95": [
+          0.9131,
+          0.9642
+        ],
+        "unanswerable_ok": 20,
+        "unanswerable_n": 21,
+        "unanswerable_acc": 0.9524,
+        "unanswerable_wilson_ci95": [
+          0.7733,
+          0.9915
+        ],
+        "avg_f1_answerable": 0.2452,
+        "by_category": {
+          "knowledge-update": {
+            "acc": 0.9825,
+            "ok": 56,
+            "n": 57
+          },
+          "multi-session": {
+            "acc": 0.9506,
+            "ok": 77,
+            "n": 81
+          },
+          "single-session-assistant": {
+            "acc": 0.9762,
+            "ok": 41,
+            "n": 42
+          },
+          "single-session-preference": {
+            "acc": 0.8095,
+            "ok": 17,
+            "n": 21
+          },
+          "single-session-user": {
+            "acc": 0.9818,
+            "ok": 54,
+            "n": 55
+          },
+          "temporal-reasoning": {
+            "acc": 0.907,
+            "ok": 78,
+            "n": 86
+          }
+        }
+      },
+      "locomo": null
+    }
+  },
+  "delta_vs_kept40_same_ids": {
+    "rescued": 32,
+    "regressed": 19,
+    "net_gain": 13,
+    "both_ok": 324,
+    "both_fail": 25
+  },
+  "channels": null,
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 1465,
+      "cached_input": 1924352,
+      "uncached_input": 3470548,
+      "output": 172705,
+      "rmb": 4.1999,
+      "usd": 0.5793,
+      "usd_per_question": 0.001448
+    },
+    "by_stage": {
+      "controller": {
+        "calls": 1065,
+        "cached_input": 1820672,
+        "uncached_input": 1222563,
+        "output": 51759,
+        "rmb": 1.466,
+        "usd": 0.2022
+      },
+      "answering_deep": {
+        "calls": 400,
+        "cached_input": 103680,
+        "uncached_input": 2247985,
+        "output": 120946,
+        "rmb": 2.7338,
+        "usd": 0.3771
+      }
+    }
+  }
+}

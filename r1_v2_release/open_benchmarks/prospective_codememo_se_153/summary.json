@@ -1,0 +1,181 @@
+{
+  "benchmark": "CodeMemo Real SE Coding-Assistant Logs (3 projects, 66 Claude Code sessions, 153 SE questions)",
+  "hf_sha": "ff2f56001e1bf89a0306cb85dbbfec91720ccf37",
+  "n": 153,
+  "project_role_stats": {
+    "project_01_cli_tool": {
+      "uN": 167,
+      "aN": 154,
+      "uAvg": 146,
+      "aAvg": 447,
+      "ratio": 3.05,
+      "isAsym": false
+    },
+    "project_02_multi_repo_tool": {
+      "uN": 6045,
+      "aN": 8322,
+      "uAvg": 569,
+      "aAvg": 193,
+      "ratio": 0.34,
+      "isAsym": false
+    },
+    "project_03_memory_system": {
+      "uN": 21403,
+      "aN": 30970,
+      "uAvg": 586,
+      "aAvg": 266,
+      "ratio": 0.45,
+      "isAsym": false
+    }
+  },
+  "arms": {
+    "raw_bm25": {
+      "ok": 96,
+      "n": 153,
+      "acc": 0.6275,
+      "ci95": [
+        0.5486,
+        0.7001
+      ],
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 42,
+          "n": 50,
+          "acc": 0.84
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 30,
+          "n": 53,
+          "acc": 0.566
+        },
+        "project_03_memory_system": {
+          "ok": 24,
+          "n": 50,
+          "acc": 0.48
+        }
+      }
+    },
+    "forced_arvb_no_gate": {
+      "ok": 97,
+      "n": 153,
+      "acc": 0.634,
+      "ci95": [
+        0.5552,
+        0.7062
+      ],
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 46,
+          "n": 50,
+          "acc": 0.92
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 29,
+          "n": 53,
+          "acc": 0.5472
+        },
+        "project_03_memory_system": {
+          "ok": 22,
+          "n": 50,
+          "acc": 0.44
+        }
+      }
+    },
+    "sym_qwindow": {
+      "ok": 101,
+      "n": 153,
+      "acc": 0.6601,
+      "ci95": [
+        0.582,
+        0.7304
+      ],
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 45,
+          "n": 50,
+          "acc": 0.9
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 33,
+          "n": 53,
+          "acc": 0.6226
+        },
+        "project_03_memory_system": {
+          "ok": 23,
+          "n": 50,
+          "acc": 0.46
+        }
+      }
+    }
+  },
+  "mcnemar": {
+    "raw_vs_forced_arvb": {
+      "b_rescued": 12,
+      "c_regressed": 11,
+      "net": 1,
+      "both_ok": 85,
+      "both_fail": 45,
+      "chi2_cc": 0,
+      "p_approx": 1,
+      "p_exact": 1
+    },
+    "raw_vs_sym_qwindow": {
+      "b_rescued": 11,
+      "c_regressed": 6,
+      "net": 5,
+      "both_ok": 90,
+      "both_fail": 46,
+      "chi2_cc": 0.9412,
+      "p_approx": 0.331975,
+      "p_exact": 0.332306
+    },
+    "forced_arvb_vs_sym_qwindow": {
+      "b_rescued": 15,
+      "c_regressed": 11,
+      "net": 4,
+      "both_ok": 86,
+      "both_fail": 41,
+      "chi2_cc": 0.3462,
+      "p_approx": 0.556298,
+      "p_exact": 0.557197
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 459,
+      "cached_input": 53248,
+      "uncached_input": 1623493,
+      "output": 124049,
+      "rmb": 2.1208,
+      "usd": 0.2925,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "raw_bm25": {
+        "calls": 153,
+        "cached_input": 3328,
+        "uncached_input": 560243,
+        "output": 41229,
+        "rmb": 0.7252,
+        "usd": 0.1
+      },
+      "forced_arvb_no_gate": {
+        "calls": 153,
+        "cached_input": 13312,
+        "uncached_input": 523182,
+        "output": 42468,
+        "rmb": 0.6933,
+        "usd": 0.0956
+      },
+      "sym_qwindow": {
+        "calls": 153,
+        "cached_input": 36608,
+        "uncached_input": 540068,
+        "output": 40352,
+        "rmb": 0.7022,
+        "usd": 0.0969
+      }
+    }
+  }
+}

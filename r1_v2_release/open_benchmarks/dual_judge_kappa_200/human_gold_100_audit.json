@@ -1,0 +1,303 @@
+{
+  "generated_at": "2026-12-02T12:07:07.549Z",
+  "annotator_role": "single_author_blinded_human_audit (COI disclosed; AI verdicts strictly hidden during grading)",
+  "column_used": "annotator1_correct_0_or_1",
+  "n_total": 100,
+  "n_annotated": 100,
+  "missing_items": [],
+  "overall": {
+    "human_vs_primary_qwen": {
+      "n": 100,
+      "human_acc": 0.9,
+      "judge_acc": 0.88,
+      "judge_minus_human_pt": -2,
+      "raw_agreement": 0.92,
+      "agree_count": 92,
+      "confusion_vs_human": {
+        "tp": 85,
+        "tn": 7,
+        "judge_lenient_fp": 3,
+        "judge_strict_fn": 5
+      },
+      "cohens_kappa": 0.5918,
+      "kappa_ci95": [
+        0.3205,
+        0.8631
+      ],
+      "mcnemar_chi2_cc": 0.125,
+      "mcnemar_p": 0.723674
+    },
+    "human_vs_secondary_deepseek": {
+      "n": 100,
+      "human_acc": 0.9,
+      "judge_acc": 0.9,
+      "judge_minus_human_pt": 0,
+      "raw_agreement": 0.92,
+      "agree_count": 92,
+      "confusion_vs_human": {
+        "tp": 86,
+        "tn": 6,
+        "judge_lenient_fp": 4,
+        "judge_strict_fn": 4
+      },
+      "cohens_kappa": 0.5556,
+      "kappa_ci95": [
+        0.2602,
+        0.851
+      ],
+      "mcnemar_chi2_cc": 0,
+      "mcnemar_p": 1
+    },
+    "qwen_vs_deepseek_on_this_100": {
+      "n": 100,
+      "human_acc": 0.88,
+      "judge_acc": 0.9,
+      "judge_minus_human_pt": 2,
+      "raw_agreement": 0.96,
+      "agree_count": 96,
+      "confusion_vs_human": {
+        "tp": 87,
+        "tn": 9,
+        "judge_lenient_fp": 3,
+        "judge_strict_fn": 1
+      },
+      "cohens_kappa": 0.7959,
+      "kappa_ci95": [
+        0.6,
+        0.9919
+      ],
+      "mcnemar_chi2_cc": 0.25,
+      "mcnemar_p": 0.617075
+    }
+  },
+  "by_dataset": {
+    "longmemeval_s": {
+      "human_vs_primary_qwen": {
+        "n": 50,
+        "human_acc": 0.92,
+        "judge_acc": 0.88,
+        "judge_minus_human_pt": -4,
+        "raw_agreement": 0.96,
+        "agree_count": 48,
+        "confusion_vs_human": {
+          "tp": 44,
+          "tn": 4,
+          "judge_lenient_fp": 0,
+          "judge_strict_fn": 2
+        },
+        "cohens_kappa": 0.7788,
+        "kappa_ci95": [
+          0.4783,
+          1
+        ],
+        "mcnemar_chi2_cc": 0.5,
+        "mcnemar_p": 0.4795
+      },
+      "human_vs_secondary_deepseek": {
+        "n": 50,
+        "human_acc": 0.92,
+        "judge_acc": 0.9,
+        "judge_minus_human_pt": -2,
+        "raw_agreement": 0.98,
+        "agree_count": 49,
+        "confusion_vs_human": {
+          "tp": 45,
+          "tn": 4,
+          "judge_lenient_fp": 0,
+          "judge_strict_fn": 1
+        },
+        "cohens_kappa": 0.878,
+        "kappa_ci95": [
+          0.6414,
+          1
+        ],
+        "mcnemar_chi2_cc": 0,
+        "mcnemar_p": 1
+      }
+    },
+    "locomo": {
+      "human_vs_primary_qwen": {
+        "n": 50,
+        "human_acc": 0.88,
+        "judge_acc": 0.88,
+        "judge_minus_human_pt": 0,
+        "raw_agreement": 0.88,
+        "agree_count": 44,
+        "confusion_vs_human": {
+          "tp": 41,
+          "tn": 3,
+          "judge_lenient_fp": 3,
+          "judge_strict_fn": 3
+        },
+        "cohens_kappa": 0.4318,
+        "kappa_ci95": [
+          0.0053,
+          0.8583
+        ],
+        "mcnemar_chi2_cc": 0,
+        "mcnemar_p": 1
+      },
+      "human_vs_secondary_deepseek": {
+        "n": 50,
+        "human_acc": 0.88,
+        "judge_acc": 0.9,
+        "judge_minus_human_pt": 2,
+        "raw_agreement": 0.86,
+        "agree_count": 43,
+        "confusion_vs_human": {
+          "tp": 41,
+          "tn": 2,
+          "judge_lenient_fp": 4,
+          "judge_strict_fn": 3
+        },
+        "cohens_kappa": 0.2857,
+        "kappa_ci95": [
+          -0.205,
+          0.7764
+        ],
+        "mcnemar_chi2_cc": 0,
+        "mcnemar_p": 1
+      }
+    }
+  },
+  "four_llm_disagreements_adjudicated": [
+    {
+      "blind_idx": 29,
+      "question_id": "conv-26::q37",
+      "dataset": "locomo",
+      "question_type": "1_multi-hop",
+      "human": true,
+      "qwen": false,
+      "deepseek": true,
+      "human_agreed_with": "deepseek"
+    },
+    {
+      "blind_idx": 36,
+      "question_id": "57f827a0",
+      "dataset": "lme",
+      "question_type": "single-session-preference",
+      "human": true,
+      "qwen": false,
+      "deepseek": true,
+      "human_agreed_with": "deepseek"
+    },
+    {
+      "blind_idx": 61,
+      "question_id": "conv-47::q88",
+      "dataset": "locomo",
+      "question_type": "4_single-hop",
+      "human": false,
+      "qwen": false,
+      "deepseek": true,
+      "human_agreed_with": "qwen"
+    },
+    {
+      "blind_idx": 83,
+      "question_id": "conv-50::q58",
+      "dataset": "locomo",
+      "question_type": "1_multi-hop",
+      "human": true,
+      "qwen": true,
+      "deepseek": false,
+      "human_agreed_with": "qwen"
+    }
+  ],
+  "human_vs_qwen_disagreements": [
+    {
+      "blind_idx": 6,
+      "question_id": "conv-26::q28",
+      "dataset": "locomo",
+      "question_type": "2_temporal",
+      "human": false,
+      "qwen": true,
+      "deepseek": true,
+      "question": "When did Caroline go to the adoption meeting?",
+      "gold": "The friday before 15 July 2023",
+      "pred": "Caroline went to the adoption council meeting on Friday, July 14, 2023."
+    },
+    {
+      "blind_idx": 18,
+      "question_id": "conv-48::q76",
+      "dataset": "locomo",
+      "question_type": "2_temporal",
+      "human": false,
+      "qwen": true,
+      "deepseek": true,
+      "question": "When did Jolene and her partner try scuba diving lessons?",
+      "gold": "Friday before 17 September, 2023",
+      "pred": "Jolene and her partner tried scuba diving lessons on Friday, September 15, 2023."
+    },
+    {
+      "blind_idx": 22,
+      "question_id": "conv-50::q6",
+      "dataset": "locomo",
+      "question_type": "1_multi-hop",
+      "human": false,
+      "qwen": true,
+      "deepseek": true,
+      "question": "Which types of cars does Dave like the most?",
+      "gold": "classic vintage cars",
+      "pred": "Dave likes classic cars the most—especially classic muscle cars and vintage models—loving their design, engineering, and"
+    },
+    {
+      "blind_idx": 29,
+      "question_id": "conv-26::q37",
+      "dataset": "locomo",
+      "question_type": "1_multi-hop",
+      "human": true,
+      "qwen": false,
+      "deepseek": true,
+      "question": "What did Melanie paint recently?",
+      "gold": "sunset",
+      "pred": "Melanie recently painted a calming sunset with a pink sky, inspired by sunsets; she also shared an abstract painting wit"
+    },
+    {
+      "blind_idx": 36,
+      "question_id": "57f827a0",
+      "dataset": "lme",
+      "question_type": "single-session-preference",
+      "human": true,
+      "qwen": false,
+      "deepseek": true,
+      "question": "I was thinking about rearranging the furniture in my bedroom this weekend. Any tips?",
+      "gold": "The user would prefer responses that take into account their existing plans to replace the bedroom d",
+      "pred": "Anchor the bed first, keep clear walkways, and don’t place the walnut dresser or other large furniture where it blocks t"
+    },
+    {
+      "blind_idx": 38,
+      "question_id": "conv-50::q60",
+      "dataset": "locomo",
+      "question_type": "1_multi-hop",
+      "human": true,
+      "qwen": false,
+      "deepseek": false,
+      "question": "What gifts has Calvin received from his artist friends?",
+      "gold": "gold chain, custom-made guitar with an octopus on it",
+      "pred": "Calvin received a gold necklace with a diamond pendant from another artist; he also had a custom octopus-design guitar m"
+    },
+    {
+      "blind_idx": 77,
+      "question_id": "conv-41::q186",
+      "dataset": "locomo",
+      "question_type": "5_adversarial",
+      "human": true,
+      "qwen": false,
+      "deepseek": false,
+      "question": "What cause did the 5K charity run organized by Maria support?",
+      "gold": "veterans and their families",
+      "pred": "It supported a homeless shelter."
+    },
+    {
+      "blind_idx": 92,
+      "question_id": "gpt4_d6585ce8",
+      "dataset": "lme",
+      "question_type": "temporal-reasoning",
+      "human": true,
+      "qwen": false,
+      "deepseek": false,
+      "question": "What is the order of the concerts and musical events I attended in the past two months, starting fro",
+      "gold": "The order of the concerts I attended is: 1. Billie Eilish concert at the Wells Fargo Center in Phill",
+      "pred": "Earliest was the Billie Eilish concert at the Wells Fargo Center in Philadelphia on March 18, followed by the free outdo"
+    }
+  ]
+}

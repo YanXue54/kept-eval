@@ -1,0 +1,152 @@
+{
+  "benchmark": "UPenn PersonaMem-v2 (32k, prospective unseen 200 distinct personas, exact 4-way MCQ, zero LLM judge)",
+  "hf_sha": "ed956dea41521fc4499acbc63f966e0fd3c053ba",
+  "seed": 20261203,
+  "n": 200,
+  "arms": {
+    "raw_bm25": {
+      "ok": 85,
+      "n": 200,
+      "acc": 0.425,
+      "ci95": [
+        0.3585,
+        0.4943
+      ]
+    },
+    "sym_qwindow": {
+      "ok": 88,
+      "n": 200,
+      "acc": 0.44,
+      "ci95": [
+        0.373,
+        0.5093
+      ]
+    },
+    "locked_arvb": {
+      "ok": 89,
+      "n": 200,
+      "acc": 0.445,
+      "ci95": [
+        0.3778,
+        0.5143
+      ]
+    },
+    "locked_arvb_no_guard": {
+      "ok": 87,
+      "n": 200,
+      "acc": 0.435,
+      "ci95": [
+        0.3682,
+        0.5043
+      ]
+    }
+  },
+  "mcnemar": {
+    "raw_vs_sym": {
+      "b_rescued": 18,
+      "c_regressed": 15,
+      "net": 3,
+      "both_ok": 70,
+      "both_fail": 97,
+      "chi2_cc": 0.1212,
+      "p_approx": 0.727724,
+      "p_exact": 0.728332
+    },
+    "raw_vs_locked_arvb": {
+      "b_rescued": 19,
+      "c_regressed": 15,
+      "net": 4,
+      "both_ok": 70,
+      "both_fail": 96,
+      "chi2_cc": 0.2647,
+      "p_approx": 0.606905,
+      "p_exact": 0.607591
+    },
+    "raw_vs_arvb_no_guard": {
+      "b_rescued": 19,
+      "c_regressed": 17,
+      "net": 2,
+      "both_ok": 68,
+      "both_fail": 96,
+      "chi2_cc": 0.0278,
+      "p_approx": 0.867632,
+      "p_exact": 0.867939
+    },
+    "sym_vs_locked_arvb": {
+      "b_rescued": 17,
+      "c_regressed": 16,
+      "net": 1,
+      "both_ok": 72,
+      "both_fail": 95,
+      "chi2_cc": 0,
+      "p_approx": 1,
+      "p_exact": 1
+    },
+    "sym_vs_arvb_no_guard": {
+      "b_rescued": 11,
+      "c_regressed": 12,
+      "net": -1,
+      "both_ok": 76,
+      "both_fail": 101,
+      "chi2_cc": 0,
+      "p_approx": 1,
+      "p_exact": 1
+    },
+    "locked_arvb_vs_no_guard": {
+      "b_rescued": 10,
+      "c_regressed": 12,
+      "net": -2,
+      "both_ok": 77,
+      "both_fail": 101,
+      "chi2_cc": 0.0455,
+      "p_approx": 0.83117,
+      "p_exact": 0.831812
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 800,
+      "cached_input": 636153,
+      "uncached_input": 1933513,
+      "output": 366392,
+      "rmb": 3.4118,
+      "usd": 0.4706,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "raw_bm25": {
+        "calls": 200,
+        "cached_input": 0,
+        "uncached_input": 623650,
+        "output": 101872,
+        "rmb": 1.0311,
+        "usd": 0.1422
+      },
+      "sym_qwindow": {
+        "calls": 200,
+        "cached_input": 12544,
+        "uncached_input": 639817,
+        "output": 93605,
+        "rmb": 1.0145,
+        "usd": 0.1399
+      },
+      "locked_arvb": {
+        "calls": 200,
+        "cached_input": 176506,
+        "uncached_input": 465492,
+        "output": 84493,
+        "rmb": 0.807,
+        "usd": 0.1113
+      },
+      "locked_arvb_no_guard": {
+        "calls": 200,
+        "cached_input": 447103,
+        "uncached_input": 204554,
+        "output": 86422,
+        "rmb": 0.5592,
+        "usd": 0.0771
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "experiment": "open_dense_bge_m3_sent_extractive",
+  "description": "External post-retrieval control #2: Role-agnostic Okapi BM25 sentence-level extractive selector over identical top-10 BGE-M3 sessions (3,600 tokens, chronological output, zero role weighting, zero presentation.js)",
+  "dataset": "longmemeval_s_d_test",
+  "n": 400,
+  "retriever": "BAAI/bge-m3 topK=10 sessions (cached)",
+  "reader": "deepseek-chat (reasoning_effort=max)",
+  "judge": "Qwen/Qwen2.5-72B-Instruct",
+  "result": {
+    "ok": 314,
+    "total": 400,
+    "acc": 0.785,
+    "wilson_ci95": [
+      0.7421,
+      0.8224
+    ],
+    "by_type": {
+      "single-session-user": {
+        "ok": 51,
+        "total": 56,
+        "acc": 0.9107
+      },
+      "multi-session": {
+        "ok": 66,
+        "total": 106,
+        "acc": 0.6226
+      },
+      "single-session-preference": {
+        "ok": 16,
+        "total": 24,
+        "acc": 0.6667
+      },
+      "temporal-reasoning": {
+        "ok": 87,
+        "total": 107,
+        "acc": 0.8131
+      },
+      "knowledge-update": {
+        "ok": 53,
+        "total": 62,
+        "acc": 0.8548
+      },
+      "single-session-assistant": {
+        "ok": 41,
+        "total": 45,
+        "acc": 0.9111
+      }
+    }
+  },
+  "mcnemar": {
+    "raw_vs_sent_extractive": {
+      "b_rescued": 83,
+      "c_regressed": 20,
+      "net": 63,
+      "both_ok": 231,
+      "both_fail": 66,
+      "chi2_cc": 37.3204,
+      "p_approx": 0
+    },
+    "uniform_trunc_vs_sent_extractive": {
+      "b_rescued": 57,
+      "c_regressed": 32,
+      "net": 25,
+      "both_ok": 257,
+      "both_fail": 54,
+      "chi2_cc": 6.4719,
+      "p_approx": 0.010959
+    },
+    "sent_extractive_vs_pure_arvb": {
+      "b_rescued": 44,
+      "c_regressed": 29,
+      "net": 15,
+      "both_ok": 285,
+      "both_fail": 42,
+      "chi2_cc": 2.6849,
+      "p_approx": 0.101302
+    },
+    "sent_extractive_vs_arvb": {
+      "b_rescued": 40,
+      "c_regressed": 21,
+      "net": 19,
+      "both_ok": 293,
+      "both_fail": 46,
+      "chi2_cc": 5.3115,
+      "p_approx": 0.021185
+    },
+    "sent_extractive_vs_arvb_pres": {
+      "b_rescued": 47,
+      "c_regressed": 19,
+      "net": 28,
+      "both_ok": 295,
+      "both_fail": 39,
+      "chi2_cc": 11.0455,
+      "p_approx": 0.000889
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 0,
+      "cached_input": 0,
+      "uncached_input": 0,
+      "output": 0,
+      "rmb": 0,
+      "usd": 0,
+      "usd_per_question": null
+    },
+    "by_stage": {}
+  },
+  "realized_spend_rmb": 1.6478,
+  "realized_spend_usd": 0.2273,
+  "usage_note": "Realized DeepSeek-Flash (effort=max) spend across 400 items on initial live pass: ¥1.6478 (.2273); summary regenerated from cached 400-item jsonl."
+}

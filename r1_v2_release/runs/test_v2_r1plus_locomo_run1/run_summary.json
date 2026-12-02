@@ -1,0 +1,236 @@
+{
+  "tag": "test_v2_r1plus_locomo_run1",
+  "run_id": 1,
+  "finished_at": "2026-12-02T09:12:52.630Z",
+  "engine_bundle_sha256": "83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed",
+  "config": {
+    "split": "test",
+    "dataset": "locomo",
+    "tier": "r1plus",
+    "store_dir": "eval/results_r1/stores_lossless_postfix",
+    "store_provenance": "postfix_lossless",
+    "presentation_enabled": true,
+    "presentation_modules": {
+      "p1": true,
+      "p2": true,
+      "p3": true,
+      "p4": true,
+      "p5": true
+    },
+    "spine_enabled": true,
+    "neighborhood_enabled": false,
+    "pruner_enabled": false,
+    "reader_model": "deepseek-flash",
+    "reader_effort": "max",
+    "max_tokens": 6000,
+    "steps": 3
+  },
+  "longmemeval_s": null,
+  "locomo": {
+    "n": 1886,
+    "overall_ok": 1619,
+    "overall_acc": 0.8584,
+    "overall_wilson_ci95": [
+      0.842,
+      0.8734
+    ],
+    "answerable_ok": 1247,
+    "answerable_n": 1463,
+    "answerable_acc": 0.8524,
+    "answerable_wilson_ci95": [
+      0.8333,
+      0.8696
+    ],
+    "unanswerable_ok": 372,
+    "unanswerable_n": 423,
+    "unanswerable_acc": 0.8794,
+    "unanswerable_wilson_ci95": [
+      0.8449,
+      0.9071
+    ],
+    "avg_f1_answerable": 0.288,
+    "by_category": {
+      "1_multi-hop": {
+        "acc": 0.7127,
+        "ok": 191,
+        "n": 268
+      },
+      "2_temporal": {
+        "acc": 0.8623,
+        "ok": 263,
+        "n": 305
+      },
+      "3_open-domain": {
+        "acc": 0.6703,
+        "ok": 61,
+        "n": 91
+      },
+      "4_single-hop": {
+        "acc": 0.9161,
+        "ok": 732,
+        "n": 799
+      },
+      "5_adversarial": {
+        "acc": 0.8794,
+        "ok": 372,
+        "n": 423
+      }
+    }
+  },
+  "d_test_clean_subsets": {
+    "source_sha256": {
+      "D_test_clean_named_all": "200c0cef92d80846da32bb380c02bcdb5a33311a2e886c8c0650e7b7f5b53924",
+      "D_test_clean_named_lme": "d02517bec18b522f237c8e6f1b907de0ea41b6ac60312caccedae556a97a161c",
+      "D_test_clean_named_locomo": "bd1422186b9542309bb33d2bb69628a04a1755c238006fe6aef71eb7a7231ed0",
+      "D_test_clean_strict_all": "e1e95f77c76780c7ce5206c3d2543a367561062588c37a682771628056d25b94",
+      "D_test_clean_strict_lme": "cfbee267baf5a4773d5641ea46e0dbbf1627a54fb391de71ddb944dcb262ce06",
+      "D_test_clean_strict_locomo": "b6061118e96eb6aa125318a7a710ef2ea6323c46bd9732193ad5ba77cde1dfbf"
+    },
+    "D_test_clean_named": {
+      "longmemeval_s": null,
+      "locomo": {
+        "n": 1884,
+        "overall_ok": 1617,
+        "overall_acc": 0.8583,
+        "overall_wilson_ci95": [
+          0.8418,
+          0.8733
+        ],
+        "answerable_ok": 1245,
+        "answerable_n": 1461,
+        "answerable_acc": 0.8522,
+        "answerable_wilson_ci95": [
+          0.833,
+          0.8694
+        ],
+        "unanswerable_ok": 372,
+        "unanswerable_n": 423,
+        "unanswerable_acc": 0.8794,
+        "unanswerable_wilson_ci95": [
+          0.8449,
+          0.9071
+        ],
+        "avg_f1_answerable": 0.2882,
+        "by_category": {
+          "1_multi-hop": {
+            "acc": 0.7127,
+            "ok": 191,
+            "n": 268
+          },
+          "2_temporal": {
+            "acc": 0.8618,
+            "ok": 262,
+            "n": 304
+          },
+          "3_open-domain": {
+            "acc": 0.6667,
+            "ok": 60,
+            "n": 90
+          },
+          "4_single-hop": {
+            "acc": 0.9161,
+            "ok": 732,
+            "n": 799
+          },
+          "5_adversarial": {
+            "acc": 0.8794,
+            "ok": 372,
+            "n": 423
+          }
+        }
+      }
+    },
+    "D_test_clean_strict": {
+      "longmemeval_s": null,
+      "locomo": {
+        "n": 1567,
+        "overall_ok": 1495,
+        "overall_acc": 0.9541,
+        "overall_wilson_ci95": [
+          0.9425,
+          0.9634
+        ],
+        "answerable_ok": 1144,
+        "answerable_n": 1202,
+        "answerable_acc": 0.9517,
+        "answerable_wilson_ci95": [
+          0.9381,
+          0.9625
+        ],
+        "unanswerable_ok": 351,
+        "unanswerable_n": 365,
+        "unanswerable_acc": 0.9616,
+        "unanswerable_wilson_ci95": [
+          0.9367,
+          0.977
+        ],
+        "avg_f1_answerable": 0.3103,
+        "by_category": {
+          "1_multi-hop": {
+            "acc": 0.873,
+            "ok": 165,
+            "n": 189
+          },
+          "2_temporal": {
+            "acc": 0.9582,
+            "ok": 229,
+            "n": 239
+          },
+          "3_open-domain": {
+            "acc": 0.9091,
+            "ok": 50,
+            "n": 55
+          },
+          "4_single-hop": {
+            "acc": 0.9736,
+            "ok": 700,
+            "n": 719
+          },
+          "5_adversarial": {
+            "acc": 0.9616,
+            "ok": 351,
+            "n": 365
+          }
+        }
+      }
+    }
+  },
+  "delta_vs_kept40_same_ids": {
+    "rescued": 123,
+    "regressed": 72,
+    "net_gain": 51,
+    "both_ok": 1496,
+    "both_fail": 195
+  },
+  "channels": null,
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 6984,
+      "cached_input": 16381694,
+      "uncached_input": 10322322,
+      "output": 662392,
+      "rmb": 13.2995,
+      "usd": 1.8344,
+      "usd_per_question": 0.000973
+    },
+    "by_stage": {
+      "controller": {
+        "calls": 5098,
+        "cached_input": 12302974,
+        "uncached_input": 3080934,
+        "output": 243200,
+        "rmb": 4.2998,
+        "usd": 0.5931
+      },
+      "answering_deep": {
+        "calls": 1886,
+        "cached_input": 4078720,
+        "uncached_input": 7241388,
+        "output": 419192,
+        "rmb": 8.9997,
+        "usd": 1.2413
+      }
+    }
+  }
+}
