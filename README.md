@@ -3,11 +3,30 @@
 **Author:** Guangjin Zhang (`yxue96753@gmail.com`) | **Manuscript PDF (v2.0):** [`r1_v2_release/manuscript/Kept_R1_Technical_Paper.pdf`](./r1_v2_release/manuscript/Kept_R1_Technical_Paper.pdf) | **License:** [CC BY-NC 4.0 (Non-Commercial Only)](./LICENSE)
 
 > **License Notice (Non-Commercial Research & Reproduction Only / 严禁商用):**
-> All Layer A source code, ARVB conditioning harnesses, evaluation scripts, figures, and verification logs in this repository are publicly released under **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](./LICENSE)**. Academic research, peer review, teaching, and independent reproduction are welcomed with citation; **commercial use, commercial product integration, or paid SaaS/API deployment is strictly prohibited without prior written authorization from the author** (`yxue96753@gmail.com`).
+> All Layer A source code, ARVB conditioning harnesses, evaluation scripts, figures, and verification logs in this repository are publicly released under **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](./LICENSE)**. Academic research, peer review, teaching, and personal non-commercial use are welcomed with citation; **commercial use, commercial product integration, or paid SaaS/API deployment is strictly prohibited without prior written authorization from the author** (`yxue96753@gmail.com`).
 
 ---
 
-## Latest Release: Layer A Replication Package & Industrial Audit (`r1_v2_release/`, Tag `v2.0-sci-submission`)
+## 个人用户快速选型：省钱版 vs 冲榜版（Quick Picker · Avoid Misuse）
+
+为了方便个人开发者直接接入自己的记忆引擎并**避免把高耗能冲榜配置误用于日常聊天（或把助手压缩误用于代码日志）**，本仓库将可公开的 **Layer A 后检索预算层（ARVB，0 第三方依赖，纯 CPU ~2.5 ms）** 拆成两个开箱即用的防呆版本：
+
+| 对比维度 | 省钱版（[`editions/budget/`](./editions/budget/README.md)） | 冲榜版（[`editions/benchmark/`](./editions/benchmark/README.md)） |
+| --- | --- | --- |
+| **适用场景** | **个人日常 AI 聊天 / 伴侣 / 角色扮演 / 低预算本地助手** | **LongMemEval / 跨会话复杂多跳问答 / 评测冲分** |
+| **默认硬预算** | `maxTokens = 1200`（建议 `900–1800`，单轮 `0` 步控制器） | `maxTokens = 3600`（支持至 `6000`，`skip-to-fit` 最大化多会话召回） |
+| **核心优势** | 最低 API 账单 + 更高前缀缓存命中 + 更强无解/对抗拒答（论文实证紧预算省 `11×` 输入 Token，LoCoMo 对抗拒答 `8/10` 对话反超，`p = 0.0078`） | 最大化多会话证据保留（Dense `BGE-M3` 实测 `97.42%` 金标轮存活 / `96.80%` 全证据完整保留，`DeepSeek +20.50` pt，`GLM-4.5-Air +17.00` pt） |
+| **安全护栏（防用错）** | 语料门控**强制锁开**（遇到双人平衡对话或 Claude Code `tool_result` 反向偏斜自动旁路）；关闭探索性 `presentation.js`；超宽预算自动告警 | 默认开启语料门控；默认仅启用已统计验证的纯 ARVB，探索性 `presentation.js` 需显式传 `experimentalPresentation: true` 才会开启 |
+| **快速自检** | `node editions/budget/example.js` | `node editions/benchmark/example.js` |
+
+一键跑通两套版本全部 8 项防误用测试（0 API 消耗）：
+```bash
+node editions/test_editions.js
+```
+
+---
+
+## Latest Academic Release: Layer A Replication Package & Industrial Audit (`r1_v2_release/`, Tag `v2.0-sci-submission`)
 
 This release packages **198 SHA-256-indexed artifacts** ([`MANIFEST_SHA256.json`](./r1_v2_release/MANIFEST_SHA256.json), zero proprietary core files, zero API secrets) separating generalizable post-retrieval conditioning (**Layer A**, source-available under CC BY-NC 4.0) from the closed-core serverless desktop engine (**Layer B**, `Kept` frozen binary `SHA-256 = 83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed`, git commit `163c5b7`, audited as a falsifiable industrial case).
 
