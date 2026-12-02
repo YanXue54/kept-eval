@@ -7,24 +7,23 @@
 
 ---
 
-## 个人用户快速选型：`Kept R1`（省钱日用版）vs `Kept R1+`（冲榜实验版）
+## 个人用户开箱即用：Layer A 高配纯开源本地记忆引擎（`ARVB-Lite` 省钱日用版 vs `ARVB-Max` 冲榜高配版）
 
-为了方便个人开发者直接接入自己的记忆引擎并**避免选错配置（比如把高耗能冲榜配置直接套用到日常聊天，或把助手压缩误用到编程日志）**，本仓库将可公开的 **Layer A 后检索预算层（ARVB，0 第三方依赖，纯 CPU ~2.5 ms，CC BY-NC 4.0 严禁商用）** 明确划分为两个开箱即用版本，与论文双档架构一一对应：
+本仓库为个人开发者提供**零外部数据库、零第三方 npm 依赖、开箱即跑的完整 Layer A 本地记忆引擎**（自带平铺 JSONL 落盘 + 双语 Okapi BM25 + 可插拔 `BAAI/bge-m3` / 本地 Ollama 向量会话检索与本地向量缓存 + 严格硬预算 ARVB，**CC BY-NC 4.0 严禁商用**）。为避免个人用户选错配置，直接拆成两个语义明确、自带防误用护栏的版本：
 
-- **`Kept R1`（省钱日用版 · 低成本单轮防幻觉，适合个人日常聊天 / 伴侣 / 角色扮演）** → [`editions/kept-r1/`](./editions/kept-r1/README.md)
-- **`Kept R1+`（冲榜实验版 · 宽预算多会话高召回，适合 LongMemEval / 复杂多跳评测与实验冲分）** → [`editions/kept-r1-plus/`](./editions/kept-r1-plus/README.md)
+- **`ARVB-Lite`（Layer A 省钱日用版 · 对标 `Kept R1` 省钱思路：低预算 ≤1,200 tok、单轮防幻觉、零写入开销，适合个人日常聊天 / 伴侣 / 角色扮演）** → [`editions/arvb-lite/`](./editions/arvb-lite/README.md)
+- **`ARVB-Max`（Layer A 冲榜高配版 · 对标 `Kept R1+` 高召回思路：宽预算 ≤3,600 tok、`BAAI/bge-m3` 向量会话检索 + `skip-to-fit`，实测 LongMemEval `83.25%–85.50%`，适合跨会话复杂问答与评测冲分）** → [`editions/arvb-max/`](./editions/arvb-max/README.md)
 
-| 对比维度 | `Kept R1`（省钱日用版：日常聊天与低账单优先） | `Kept R1+`（冲榜实验版：多会话高召回与实验探索优先） |
-| --- | --- | --- |
-| **适用场景** | **个人日常 AI 聊天 / 伴侣 / 角色扮演 / 低预算本地助手** | **LongMemEval / 跨会话复杂多跳问答 / 评测冲榜与消融实验** |
-| **默认硬预算** | `maxTokens = 1200`（建议 `900–1800`，单轮 `0` 步控制器） | `maxTokens = 3600`（支持至 `6000`，`skip-to-fit` 最大化跨会话召回） |
-| **核心优势** | 最低 API 账单 + 更高前缀缓存命中 + 更强无解/对抗拒答（论文实证紧预算省 `11×` 输入 Token，LoCoMo 对抗拒答 `8/10` 对话反超，`p = 0.0078`） | 最大化多会话证据保留（Dense `BGE-M3` 实测 `97.42%` 金标轮存活 / `96.80%` 全证据完整保留，`DeepSeek +20.50` pt，`GLM-4.5-Air +17.00` pt） |
-| **防用错护栏** | 语料门控**强制锁开**（平衡对话与 Claude Code `tool_result` 反向偏斜日志自动旁路）；关闭探索性 `presentation.js`；预算超 `2400` 自动提示换 `Kept R1+` | 默认开启语料门控；默认仅跑已统计验证的纯 ARVB，探索性 `presentation.js` 需显式传 `experimentalPresentation: true` 开启；误用于日常聊天自动提示换 `Kept R1` |
-| **快速演示** | `node editions/kept-r1/example.js` | `node editions/kept-r1-plus/example.js` |
+| 对比维度 | `ARVB-Lite`（Layer A 省钱日用版 · 对标 `Kept R1` 思路） | `ARVB-Max`（Layer A 冲榜高配版 · 对标 `Kept R1+` 思路） | 闭源商业内核 Layer B（`Kept R1 / R1+` 桌面端） |
+| --- | --- | --- | --- |
+| **开放状态与许可** | **完整开源（CC BY-NC 4.0 严禁商用）** | **完整开源（CC BY-NC 4.0 严禁商用）** | **闭源商业软件**（本仓库仅公开逐题日志供可证伪审计） |
+| **适用场景** | 个人日常 AI 聊天 / 伴侣 / 角色扮演 / 低预算本地助手 | LongMemEval / 多会话复杂问答 / 学术评测冲分 | 商业桌面端极致性价比（`≤900` tok 省钱档 / `89.58%` 深度档） |
+| **存储与检索** | 平铺 JSONL + 双语 BM25（`$0` 离线）/ 可选 BGE-M3 向量缓存 | 平铺 JSONL + `BAAI/bge-m3` / Ollama 向量会话 RAG（断网自动回退 BM25） | `2.1–4.2 MB` 本地双时态结构化金字塔库 + `7.7–10.6 ms` 混合检索 |
+| **实测准确率（LME `n=400`）** | 离线 BM25 **`81.50%`** / 接向量 **`83.25%`** | 接 `BAAI/bge-m3` **`83.25%`**（探索格式化 **`85.50%`**；`GLM-4.5-Air` `75.00%`） | `Kept R1`（≤900 tok）**`83.75%`** / `Kept R1+` **`89.58% ± 0.52%`** |
+| **防用错护栏** | 语料门控**强制锁开**（平衡对话与 Claude Code `tool_result` 反向日志自动旁路）；关闭探索格式化；超宽预算自动告警 | 语料门控默认开启；探索性 `presentation.js` 需显式开启；误用于日常聊天自动提醒换 `ARVB-Lite` | 见下方 `r1_v2_release/` 论文审计包 |
+| **快速体验（0 API）** | `node editions/arvb-lite/example.js` | `node editions/arvb-max/example.js` | 见 `r1_v2_release/manuscript/Kept_R1_Technical_Paper.pdf` |
 
-*(注：以上两个目录均为可直接集成到任意个人 RAG/记忆系统的 **Layer A 后检索预算层**；Kept 桌面端完整双档引擎的本地存储/索引核心 Layer B 保持闭源，其完整可证伪评测日志见下方 `r1_v2_release/`。)*
-
-一键跑通 `Kept R1` 与 `Kept R1+` 全部 8 项防误用测试（0 API 消耗）：
+一键跑通两套版本全部 12 项离线存储、向量缓存、断网回退与防误用测试（0 API 消耗）：
 ```bash
 node editions/test_editions.js
 ```
