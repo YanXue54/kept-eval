@@ -5,6 +5,12 @@
 > **License Notice (Non-Commercial Research & Reproduction Only / 严禁商用):**
 > All Layer A source code, ARVB conditioning harnesses, evaluation scripts, figures, and verification logs in this repository are publicly released under **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](./LICENSE)**. Academic research, peer review, teaching, and personal non-commercial use are welcomed with citation; **commercial use, commercial product integration, or paid SaaS/API deployment is strictly prohibited without prior written authorization from the author** (`yxue96753@gmail.com`).
 
+### For Peer Reviewers: Reproducibility & Layer A / Layer B Map
+
+1. **Exact Manuscript Snapshot (`Tag v2.0-sci-submission`):** Inspect [`r1_v2_release/`](./r1_v2_release/) (`198` SHA-256-indexed artifacts in [`MANIFEST_SHA256.json`](./r1_v2_release/MANIFEST_SHA256.json), manuscript PDF in [`r1_v2_release/manuscript/Kept_R1_Technical_Paper.pdf`](./r1_v2_release/manuscript/Kept_R1_Technical_Paper.pdf)).
+2. **100% End-to-End Runnable (Layer A — Tables 4, 7, 11):** [`r1_v2_release/layer_a_scripts/`](./r1_v2_release/layer_a_scripts/) (exact benchmark harnesses) and [`editions/arvb-lite`](./editions/arvb-lite/) / [`editions/arvb-max`](./editions/arvb-max/) (standalone Layer A BM25 + `BAAI/bge-m3` Dense RAG + ARVB SDK) reproduce **Layer A** open-retriever results (`81.50%` BM25+ARVB; `83.25%` Dense+ARVB / `85.50%` w/ exploratory `presentation.js`; `75.00%` on `GLM-4.5-Air`) with zero proprietary imports.
+3. **Closed-Core Industrial Audit Only (Layer B — Tables 2–3, 8–10):** As disclosed in the manuscript Declarations, the commercial `Kept` desktop storage/index and multi-step controller core (`Kept R1` `83.75%`, `Kept R1+` `89.58% ± 0.52%`) is **not** included in this repository (`editions/arvb-max` is Layer A only, not closed-core `Kept R1+`). Reviewers can independently verify and re-grade every Layer B output via the per-item prediction/judgment JSONLs and `UsageLedger` files archived in [`r1_v2_release/runs/`](./r1_v2_release/runs/), [`r1_v2_release/d_test_runs/`](./r1_v2_release/d_test_runs/), and [`r1_v2_release/audit_metrics/`](./r1_v2_release/audit_metrics/).
+
 ---
 
 ## 个人用户开箱即用：Layer A 高配纯开源本地记忆引擎（`ARVB-Lite` 省钱日用版 vs `ARVB-Max` 冲榜高配版）
