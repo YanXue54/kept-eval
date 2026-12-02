@@ -1,0 +1,86 @@
+{
+  "schema_version": "kept_preregistration_manifest_v1",
+  "frozen_at": "2026-12-02T00:47:07.302Z",
+  "post_fix_paid_evals_executed_before_freeze": 0,
+  "protocol_document": {
+    "path": "eval/preregistration/PREREGISTRATION_PROTOCOL_V1.md",
+    "sha256": "49bd6cb75b51f80dedf2b4b59169989239e2ff5b7e09d33a52150d35e4b77a88"
+  },
+  "engine_bundle_sha256": "452944a7feb894728f5d6a0e9497319a8705d8c6975f9e968db0ee9151b810ba",
+  "positioning": "auditable_falsifiable_closed_source_case_study",
+  "public_safe_zero_proprietary_source": true,
+  "proprietary_prompt_sha256": {
+    "consolidate_sys_sha256": "e0b35ca1f007563c7676f9e5b1b7b0a72a9a2d7eef88cc1ba759ebaf8326e776",
+    "arbiter_sys_sha256": "26bb7602958c137734b7f9362e82d58ba36823d6f847bad91fb1c4b26f34de70",
+    "agreement_gate_sha256": "0638183cc455f57dc3ed54e7f8e8cfcd43047e802b1a35929864d78a985cf9fc"
+  },
+  "core_engine_files_sha256": {
+    "app/lib/tokenize.js": "fc54db3a9a8786e8922c1d1e34961e5e919f6157410fc027665d2ec712b02cfb",
+    "app/lib/vault.js": "fc3f77f59fa91aa9bbad82c57bd5638d7a601f99b67be457c561a335ff612547",
+    "app/lib/vector.js": "1b54f0a030b412f87ce8f943daf3c9a635315347202b3c6cb76c73576942c38d",
+    "app/lib/memory.js": "5c7ffc5dadaa426db9c766d75c5565d06e897c90079996768a78483f6f0ecb8a",
+    "app/lib/presentation.js": "1360997035dc31c9c68202684843fff1a76fec255044576a233a06b75f6ae1a6",
+    "app/lib/quad_memory.js": "6ece14f478c5d460b8bf45cfe241b73c4ec6cbfe36ebe2fb440e7609e3b38f11",
+    "app/lib/ultra.js": "b9f295b0c7f0d7f8ff6efd5ef745bf44e52222e9a2e4cc3b839470cc8c61014c",
+    "app/lib/state.js": "5178108447cf84944eaafdb53130c50ecbffae3de91ec0258187818dadb7db39",
+    "app/lib/personapack.js": "faf75804ddf68d23449597410d7d4d9647234fb9ce491a791f778f9fb6c4a778",
+    "app/lib/roleplay.js": "96cc84277a34586afe090ff12ba354f8681e55db8504afa0f46cedd91b112544",
+    "app/lib/llm.js": "95a08a26fca0deea7c43634999cc9f6aebf2be291499f3d3c0f3ebcf8644f9fa",
+    "app/lib/portable.js": "3558493af00dabed44d13976c889e8dc12cf0b320b1700afb68d8c3f9013e4fa",
+    "app/lib/pipeline.js": "b3e8095c34caf3318fdcb74c61713108010106994531f96849151e521af332d4",
+    "app/server.js": "895b59fbf8a7408d0d3723a5759d85408f37c6681fdf3bb431a2e8db11087477",
+    "eval/scripts/run_kept_r1_eval.js": "3bf1271f3a43cb4479fa8db578d647732293c052a000ec3affcbba25e9063cbf",
+    "eval/scripts/export_r1_public_eval.js": "3f61f164d6fa49ec3ee48303883033010646705e0ceb19ffc2d7df5f6329300a"
+  },
+  "auxiliary_protocol_files_sha256": {
+    "eval/scripts/build_disjoint_split.js": "04702c4ea4ccdc89f381e03c80c35b9da049f394ed5afaa9299caa75768aff65",
+    "eval/scripts/build_preregistration_audit.js": "4b5638f4daa99580361565b42763110856220d88615c964f3e73aba72f081334",
+    "eval/scripts/toy_verify_presentation.js": "2d06a5aac9aae0f96327d2203c00ec564d84dd0844e4efb43e5d2d0d3d4dbfcf",
+    "eval/scripts/dual_judge_kappa.js": "124545d87c77358a2695ed3b226a21832318f995fd834d98d54028d41bc79404",
+    "eval/scripts/compare_writepath_ab.js": "6967eb0f727389df9dcbc9bb93ce7db747c45b43c25eece9c0cf2ea60de17f26",
+    "eval/scripts/run_blackbox_probe.js": "3e2d505a9395410481b170ae469f94374d7b46f5870924d09dafbe640d2f8292",
+    "eval/scripts/test_kept_r1_offline.js": "0d0004ae720f8195082e61241cf586cef4c0518ae6b322f7359d8451d8d94b29",
+    "eval/scripts/full_engine_selftest.js": "dad8b1d68e97bd14cefa96afcd86c7ad61c92a8befc1e2cab6b1383168b92dea",
+    "eval/scripts/phase1_e2e_canaries.js": "10a0da4ae0a592e3ba6257e0cd9e71d6ad5ab97c7fdc1676aa7f4fd3b730608a",
+    "eval/splits/disjoint_split_seed20261202.json": "99c79f63d1939e53804f495683da6bfa29d2a3b2c36f7f5c309f8691a0474011",
+    "eval/data/manifest.json": "668361a0ca63aca87ddcd0e448bc444e7d2e3c54f1515d52410f72d1d893dd12",
+    "eval/preregistration/design_contact_log.csv": "1a8c34cb2cdecf2db1d1a0b833cd9c72018c3394f376a5da920b83606dd3be59",
+    "eval/preregistration/d_test_clean_ids.json": "ec5d121bf7d9be22abeba7144fabcfaeae31430ef3c4669655cb7958e1638b51",
+    "eval/results_r1/stores_lossless/build_provenance.json": "eaa7aee8a99e33336a3e092c4df516a4b6f394197981a31e030269420b4e84c3",
+    "eval/preregistration/verified_citations.json": "ad86b5be2fba371ebbb2cb974a210532ae32049b8bf162c122931741b0506418"
+  },
+  "datasets": {
+    "longmemeval_s_cleaned": {
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "repo_commit": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+      "hf_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+      "downloaded_at": "2026-11-29T17:50:09.451Z"
+    },
+    "locomo10": {
+      "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+      "repo_commit": "3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376",
+      "downloaded_at": "2026-11-29T17:50:11.384Z"
+    }
+  },
+  "splits": {
+    "seed": 20261202,
+    "prng": "mulberry32",
+    "d_dev_n": 200,
+    "d_test_n": 2286,
+    "d_test_clean_named_n": 2275,
+    "d_test_clean_strict_n": 1909,
+    "d_test_clean_set_sha256": {
+      "D_test_clean_named_all": "200c0cef92d80846da32bb380c02bcdb5a33311a2e886c8c0650e7b7f5b53924",
+      "D_test_clean_named_lme": "d02517bec18b522f237c8e6f1b907de0ea41b6ac60312caccedae556a97a161c",
+      "D_test_clean_named_locomo": "bd1422186b9542309bb33d2bb69628a04a1755c238006fe6aef71eb7a7231ed0",
+      "D_test_clean_strict_all": "e1e95f77c76780c7ce5206c3d2543a367561062588c37a682771628056d25b94",
+      "D_test_clean_strict_lme": "cfbee267baf5a4773d5641ea46e0dbbf1627a54fb391de71ddb944dcb262ce06",
+      "D_test_clean_strict_locomo": "b6061118e96eb6aa125318a7a710ef2ea6323c46bd9732193ad5ba77cde1dfbf"
+    }
+  },
+  "stopping_rules": {
+    "max_dev_iterations": 3,
+    "d_test_runs_k": 3,
+    "any_post_freeze_code_change_invalidates_v1": true
+  }
+}

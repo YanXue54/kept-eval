@@ -1,0 +1,30 @@
+{
+  "schema_version": "kept_phase1_receipt_v1",
+  "verified_at": "2026-12-02T00:47:07Z",
+  "paid_api_cost_rmb": 0,
+  "positioning": "auditable_falsifiable_closed_source_case_study",
+  "public_safe_zero_proprietary_source": true,
+  "engine_bundle_sha256": "452944a7feb894728f5d6a0e9497319a8705d8c6975f9e968db0ee9151b810ba",
+  "protocol_md_sha256": "49bd6cb75b51f80dedf2b4b59169989239e2ff5b7e09d33a52150d35e4b77a88",
+  "manifest_json_sha256": "46ca5de53b95e5c264ed94de2aa325f7215a13faae66f50290d20ebe7e527fbb",
+  "note_on_git": "Workspace c:/Users/yx/projects/yanghua is not a git repository; exact code revision is locked via 16-file engine_bundle_sha256 in preregistration_manifest_v1.json.",
+  "suites": {
+    "test_kept_r1_offline.js": { "passed": 11, "failed": 0, "status": "PASS" },
+    "full_engine_selftest.js": { "passed": 28, "failed": 0, "status": "PASS" },
+    "phase1_e2e_canaries.js": { "passed": 5, "failed": 0, "status": "PASS" },
+    "toy_verify_presentation.js": { "passed": 5, "failed": 0, "status": "PASS" },
+    "dual_judge_kappa.js": { "passed": 1, "failed": 0, "status": "PASS" },
+    "run_blackbox_probe.js": { "passed": 1, "failed": 0, "status": "PASS" }
+  },
+  "total_passed": 51,
+  "total_failed": 0,
+  "legacy_store_forensics_baseline": {
+    "dir": "eval/results_r1/stores_lossless",
+    "status": "legacy_pre_fix",
+    "stores_total": 110,
+    "total_facts": 14301,
+    "identical_session_source_sig_facts": 3410,
+    "identical_session_source_sig_rate": 0.2384
+  },
+  "ready_for_paid_phase2": true
+}

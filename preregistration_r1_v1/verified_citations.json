@@ -1,0 +1,70 @@
+{
+  "verified_at": "2026-12-02T00:47:07.302Z",
+  "verification_method": "Direct live query against arxiv.org abstracts",
+  "entries": [
+    {
+      "arxiv_id": "2604.01599",
+      "short_name": "ByteRover",
+      "title": "ByteRover: Agent-Native Memory Through LLM-Curated Hierarchical Context",
+      "authors": "Andy Nguyen et al.",
+      "date": "2026-04",
+      "status": "verified_arxiv"
+    },
+    {
+      "arxiv_id": "2512.12818",
+      "short_name": "Hindsight",
+      "title": "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects",
+      "authors": "Chris Latimer, Nicoló Boschi, Andrew Neeser et al.",
+      "date": "2025-12",
+      "status": "verified_arxiv"
+    },
+    {
+      "arxiv_id": "2512.20237",
+      "short_name": "MemR3",
+      "title": "Knowing What is Missing: Efficient Conversational Memory via Explicit Evidence-Gap Tracking",
+      "authors": "Xingbo Du, Loka Li, Duzhen Zhang, Le Song",
+      "date": "2025-12",
+      "status": "verified_arxiv"
+    },
+    {
+      "arxiv_id": "2605.04897",
+      "short_name": "True Memory",
+      "title": "Storage Is Not Memory: A Retrieval-Centered Architecture for Agent Recall",
+      "authors": "Joshua Adler, Guy Zehavi (Sauron Labs)",
+      "date": "2026-05",
+      "status": "verified_arxiv"
+    },
+    {
+      "arxiv_id": "2606.29778",
+      "short_name": "Mandol",
+      "title": "Mandol: An Agglomerative Agent Memory System for Long-Term Conversations",
+      "authors": "Mandol authors",
+      "date": "2026-06",
+      "status": "verified_arxiv"
+    },
+    {
+      "arxiv_id": "2610.22668",
+      "short_name": "QEMem",
+      "title": "From Relevant Memories to Sufficient Evidence: Rethinking Memory Utilization in LLM Agents",
+      "authors": "QEMem authors",
+      "date": "2026-10",
+      "status": "verified_arxiv"
+    },
+    {
+      "arxiv_id": "2610.09348",
+      "short_name": "BFR / FCA-MS",
+      "title": "Relevance Is Not Sufficiency: What Actually Closes the Evidence Gap in Long-Term Memory QA",
+      "authors": "BFR authors",
+      "date": "2026-10",
+      "status": "verified_arxiv"
+    },
+    {
+      "arxiv_id": "2611.01718",
+      "short_name": "MemUse / Delivered Not Used",
+      "title": "Delivered, Not Used: Evaluating Agent Memory at Its Point of Use",
+      "authors": "MemUse authors",
+      "date": "2026-11",
+      "status": "verified_arxiv"
+    }
+  ]
+}

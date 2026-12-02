@@ -83,3 +83,17 @@ kept-eval/
 ```
 
 See [VERIFY.md](./VERIFY.md) for commands to re-score both LongMemEval_S files directly with the official `xiaowu0162/LongMemEval` `GPT-4o` harness.
+
+---
+
+## Kept R1 / R1+ Pre-Registration & Auditable Closed-Source Protocol (v1.0 — Frozen Before Post-Fix Evaluation)
+
+> **Timestamped Pre-Registration Notice (`2026-12-02`, zero post-fix paid LLM runs executed prior to this commit):**
+> Kept is a closed-source commercial engine; its proprietary ingestion/consolidation kernel is **not** released here. Instead, [`preregistration_r1_v1/`](./preregistration_r1_v1/) locks a complete **auditable & falsifiable** pre-registration package before running any post-fix `Kept R1` / `Kept R1+` evaluations (and before the next AML competition season):
+> - **Frozen Protocol & Cryptographic Manifest:** [`PREREGISTRATION_PROTOCOL_V1.md`](./preregistration_r1_v1/PREREGISTRATION_PROTOCOL_V1.md) & [`preregistration_manifest_v1.json`](./preregistration_r1_v1/preregistration_manifest_v1.json) (`engine_bundle_sha256 = 452944a7feb894728f5d6a0e9497319a8705d8c6975f9e968db0ee9151b810ba`).
+> - **Locked Disjoint Splits & Design-Contact Contamination Audit:** [`disjoint_split_seed20261202.json`](./preregistration_r1_v1/disjoint_split_seed20261202.json) (`D_dev = 200`, `D_test = 2,286`, zero overlap), [`design_contact_log.csv`](./preregistration_r1_v1/design_contact_log.csv) (406 rows), and [`d_test_clean_ids.json`](./preregistration_r1_v1/d_test_clean_ids.json) (`D_test^clean_named = 2,275`, `D_test^clean_strict = 1,909`).
+> - **Open, Zero-Dependency Mechanism & Artifact Verifiers (Zero Proprietary Engine Code):**
+>   - [`presentation.js`](./preregistration_r1_v1/presentation.js) — standalone deterministic `E → E'` evidence presentation layer (P1–P5).
+>   - [`toy_verify_presentation.js`](./preregistration_r1_v1/toy_verify_presentation.js) — run `node preregistration_r1_v1/toy_verify_presentation.js` to verify P1–P5 standalone, `--input <external.jsonl>` on external data, or `--audit-run <run_dir>` to audit released `audit_log.jsonl` artifacts.
+>   - [`dual_judge_kappa.js`](./preregistration_r1_v1/dual_judge_kappa.js) — run `node preregistration_r1_v1/dual_judge_kappa.js --judge-a <qwen.jsonl> --judge-b <gpt4o.jsonl>` to compute exact Cohen's κ and McNemar's test.
+> - **Historical Preservation Guarantee:** All **4,972** prior Kept 2.5 / Kept 4.0 prediction outputs in `predictions/` remain untouched and permanently archived.
