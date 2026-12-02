@@ -1,12 +1,12 @@
 {
   "schema_version": "kept_preregistration_manifest_v1",
-  "frozen_at": "2026-12-02T03:03:07.737Z",
+  "frozen_at": "2026-12-02T04:11:39.968Z",
   "post_fix_paid_evals_executed_before_freeze": 0,
   "protocol_document": {
     "path": "eval/preregistration/PREREGISTRATION_PROTOCOL_V1.md",
-    "sha256": "20fed4ff2506db393d112262b3852be17ca883431403e07edfbcba587fbce87d"
+    "sha256": "1afee21e84ca814de453bd9c212e29284a6aabfcac628c0b1122a5e01268c8f6"
   },
-  "engine_bundle_sha256": "7ed14c86b637322384778753179d842f2fc328efaee013dce6d49da49c248b2c",
+  "engine_bundle_sha256": "83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed",
   "positioning": "auditable_falsifiable_closed_source_case_study",
   "public_safe_zero_proprietary_source": true,
   "proprietary_prompt_sha256": {
@@ -16,12 +16,12 @@
   },
   "core_engine_files_sha256": {
     "app/lib/tokenize.js": "fc54db3a9a8786e8922c1d1e34961e5e919f6157410fc027665d2ec712b02cfb",
-    "app/lib/vault.js": "fc3f77f59fa91aa9bbad82c57bd5638d7a601f99b67be457c561a335ff612547",
+    "app/lib/vault.js": "5598c6ac5e74f4a5c6ea24ae59267b579dd72b2e3fa832899d5eb50774c6d3ca",
     "app/lib/vector.js": "1b54f0a030b412f87ce8f943daf3c9a635315347202b3c6cb76c73576942c38d",
     "app/lib/memory.js": "5c7ffc5dadaa426db9c766d75c5565d06e897c90079996768a78483f6f0ecb8a",
-    "app/lib/presentation.js": "c44a26d98dd60b6d2ee64a5efaa4b77f332bd1bcd8400752c1ff91efdc845542",
-    "app/lib/quad_memory.js": "577714390260b55e0cb669c1fe96223f41a30aeab78118c7884c652edf4cd847",
-    "app/lib/ultra.js": "8ee62b30d24fced0936ba0efe19dc6e4ac23ecb4d7663a2186d5496ef8c00815",
+    "app/lib/presentation.js": "975bfe1aa68326939cc00d907e3e34d375ec9d2c5c85ad6543c0d9945cfe09c2",
+    "app/lib/quad_memory.js": "29a8f37ae0be5e993498c36dfb6b21d3e4e05bfded16697fa605b7136f6a9beb",
+    "app/lib/ultra.js": "ce36321075f639153da3e60d595f26584b19bf6e496d222c3aaee0f82a93ea82",
     "app/lib/state.js": "5178108447cf84944eaafdb53130c50ecbffae3de91ec0258187818dadb7db39",
     "app/lib/personapack.js": "faf75804ddf68d23449597410d7d4d9647234fb9ce491a791f778f9fb6c4a778",
     "app/lib/roleplay.js": "96cc84277a34586afe090ff12ba354f8681e55db8504afa0f46cedd91b112544",
@@ -29,7 +29,7 @@
     "app/lib/portable.js": "3558493af00dabed44d13976c889e8dc12cf0b320b1700afb68d8c3f9013e4fa",
     "app/lib/pipeline.js": "b3e8095c34caf3318fdcb74c61713108010106994531f96849151e521af332d4",
     "app/server.js": "895b59fbf8a7408d0d3723a5759d85408f37c6681fdf3bb431a2e8db11087477",
-    "eval/scripts/run_kept_r1_eval.js": "3bf1271f3a43cb4479fa8db578d647732293c052a000ec3affcbba25e9063cbf",
+    "eval/scripts/run_kept_r1_eval.js": "e22cff769f225ebaeeb3d747bdc5f8805ebe3b5d327d95a85d6e1336844fcd05",
     "eval/scripts/export_r1_public_eval.js": "3f61f164d6fa49ec3ee48303883033010646705e0ceb19ffc2d7df5f6329300a"
   },
   "auxiliary_protocol_files_sha256": {
@@ -47,7 +47,7 @@
     "eval/preregistration/design_contact_log.csv": "1a8c34cb2cdecf2db1d1a0b833cd9c72018c3394f376a5da920b83606dd3be59",
     "eval/preregistration/d_test_clean_ids.json": "ec5d121bf7d9be22abeba7144fabcfaeae31430ef3c4669655cb7958e1638b51",
     "eval/results_r1/stores_lossless/build_provenance.json": "eaa7aee8a99e33336a3e092c4df516a4b6f394197981a31e030269420b4e84c3",
-    "eval/preregistration/verified_citations.json": "3ac09226413a8fdb744617c2ccc3d8252f95137bc11a562e67a5a1305905a915"
+    "eval/preregistration/verified_citations.json": "96d7051da9ecaf6bb881b605e4252b061fed319326f8224498450a8e4f34860c"
   },
   "datasets": {
     "longmemeval_s_cleaned": {
