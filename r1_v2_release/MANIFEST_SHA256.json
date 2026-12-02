@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:10:06.402Z",
+  "generated_at": "2026-12-02T20:17:20.740Z",
   "bundle_version": "r1_v2_release_sci_v4",
   "frozen_commit": "163c5b7",
   "frozen_engine_sha256": "83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed",
@@ -153,8 +153,8 @@
     },
     {
       "path": "layer_a_scripts/build_r1_paper_pdf.js",
-      "bytes": 71940,
-      "sha256": "0a34645e369cf4e610b53136b4049316707e55728ab069c195b96c264f57e530"
+      "bytes": 72017,
+      "sha256": "517b82186437accabeef6d3d243be025913c71946f87116c62031cc1c5148f7a"
     },
     {
       "path": "layer_a_scripts/compare_writepath_ab.js",
@@ -183,13 +183,13 @@
     },
     {
       "path": "manuscript/Kept_R1_Technical_Paper.pdf",
-      "bytes": 1848333,
-      "sha256": "228729029dfa3c6f2d232a74cfc5523c1e559a7a77810a3ed719e740e7e4dcb7"
+      "bytes": 1823077,
+      "sha256": "f066683062416d284ca6c91425e8c088553aeda359581fb226c1d55e926127f9"
     },
     {
       "path": "manuscript/main_v2.tex",
-      "bytes": 111243,
-      "sha256": "eb4d23b1e28bfc2271832846fb2b8a157083acbc39155121da3220907b030529"
+      "bytes": 110230,
+      "sha256": "a76e9344cf4581de24eb25446e6d68058f46ce5ff404d9c71c1e0f465e5d7478"
     },
     {
       "path": "manuscript/references_v2.bib",

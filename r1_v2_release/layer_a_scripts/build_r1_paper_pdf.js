@@ -934,6 +934,7 @@ function texEscPlain(s) {
     .replace(/~/g, '\\textasciitilde{}')
     .replace(/\^/g, '\\textasciicircum{}')
     .replace(/\|/g, '\\textbar{}')
+    .replace(/"([^"\n]+)"/g, "``$1''")
     .replace(/->/g, '$\\rightarrow$')
     .replace(/\+\/-/g, '$\\pm$')
     .replace(/–/g, '--')
@@ -1051,8 +1052,8 @@ function mdInlineToTex(s, opts, _sharedSlots) {
     return hold('$' + safeMath + '$');
   });
 
-  // 3) Unescape markdown \$ -> $ and \_ -> _ (outside math, before texEscPlain)
-  raw = raw.replace(/\\\$/g, '$').replace(/\\_/g, '_');
+  // 3) Protect literal escaped currency \$ in slot (prevents nested **...** from misparsing $ as math!)
+  raw = raw.replace(/\\\$/g, () => hold('\\$')).replace(/\\_/g, '_');
 
   // 4) Bare URLs -> \url{...}
   raw = raw.replace(/(https?:\/\/[^\s)<>]+[^\s)<>.,;])/g, u => hold(`\\url{${u}}`));
