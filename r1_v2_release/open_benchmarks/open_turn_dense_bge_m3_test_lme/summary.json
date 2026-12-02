@@ -1,0 +1,170 @@
+{
+  "benchmark": "LongMemEval_S D_test (n = 400) Turn-Level Dense BAAI/bge-m3 Baseline",
+  "n": 400,
+  "survival": {
+    "turn_dense_raw": {
+      "mean_turns": 20.5,
+      "mean_sess": 5.6,
+      "micro_id_surv_pct": 94.98,
+      "micro_unclip_pct": 92.4
+    },
+    "turn_dense_arvb": {
+      "mean_turns": 36.6,
+      "mean_sess": 8.29,
+      "micro_id_surv_pct": 99,
+      "micro_unclip_pct": 95.41
+    }
+  },
+  "arms": {
+    "turn_dense_raw": {
+      "ok": 339,
+      "n": 400,
+      "acc": 0.8475,
+      "ci95": [
+        0.809,
+        0.8794
+      ],
+      "by_type": {
+        "single-session-user": {
+          "ok": 55,
+          "n": 56,
+          "acc": 0.9821
+        },
+        "multi-session": {
+          "ok": 82,
+          "n": 106,
+          "acc": 0.7736
+        },
+        "single-session-preference": {
+          "ok": 18,
+          "n": 24,
+          "acc": 0.75
+        },
+        "temporal-reasoning": {
+          "ok": 95,
+          "n": 107,
+          "acc": 0.8879
+        },
+        "knowledge-update": {
+          "ok": 50,
+          "n": 62,
+          "acc": 0.8065
+        },
+        "single-session-assistant": {
+          "ok": 39,
+          "n": 45,
+          "acc": 0.8667
+        }
+      }
+    },
+    "turn_dense_arvb": {
+      "ok": 341,
+      "n": 400,
+      "acc": 0.8525,
+      "ci95": [
+        0.8144,
+        0.8839
+      ],
+      "by_type": {
+        "single-session-user": {
+          "ok": 54,
+          "n": 56,
+          "acc": 0.9643
+        },
+        "multi-session": {
+          "ok": 87,
+          "n": 106,
+          "acc": 0.8208
+        },
+        "single-session-preference": {
+          "ok": 19,
+          "n": 24,
+          "acc": 0.7917
+        },
+        "temporal-reasoning": {
+          "ok": 99,
+          "n": 107,
+          "acc": 0.9252
+        },
+        "knowledge-update": {
+          "ok": 44,
+          "n": 62,
+          "acc": 0.7097
+        },
+        "single-session-assistant": {
+          "ok": 38,
+          "n": 45,
+          "acc": 0.8444
+        }
+      }
+    }
+  },
+  "mcnemar": {
+    "turn_raw_vs_turn_arvb": {
+      "b_rescued": 20,
+      "c_regressed": 18,
+      "net": 2,
+      "both_ok": 321,
+      "both_fail": 41,
+      "chi2_cc": 0.0263,
+      "p_exact": 0.871415
+    },
+    "sess_raw_vs_turn_raw": {
+      "b_rescued": 97,
+      "c_regressed": 9,
+      "net": 88,
+      "both_ok": 242,
+      "both_fail": 52,
+      "chi2_cc": 71.4057,
+      "p_exact": 0
+    },
+    "turn_raw_vs_sess_arvb": {
+      "b_rescued": 17,
+      "c_regressed": 23,
+      "net": -6,
+      "both_ok": 316,
+      "both_fail": 44,
+      "chi2_cc": 0.625,
+      "p_exact": 0.429591
+    },
+    "sess_arvb_vs_turn_arvb": {
+      "b_rescued": 19,
+      "c_regressed": 11,
+      "net": 8,
+      "both_ok": 322,
+      "both_fail": 48,
+      "chi2_cc": 1.6333,
+      "p_exact": 0.200488
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 800,
+      "cached_input": 162815,
+      "uncached_input": 2406574,
+      "output": 134154,
+      "rmb": 2.9464,
+      "usd": 0.4064,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "turn_dense_raw": {
+        "calls": 400,
+        "cached_input": 256,
+        "uncached_input": 1264238,
+        "output": 68343,
+        "rmb": 1.5376,
+        "usd": 0.2121
+      },
+      "turn_dense_arvb": {
+        "calls": 400,
+        "cached_input": 162559,
+        "uncached_input": 1142336,
+        "output": 65811,
+        "rmb": 1.4088,
+        "usd": 0.1943
+      }
+    }
+  }
+}

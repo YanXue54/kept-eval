@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" modified="2026-12-03T05:17:00.000Z" agent="draw.io" version="24.7.17" type="device">
+  <diagram id="kept-arch-boundary" name="Figure 1 - Architecture Boundary">
+    <mxGraphModel dx="1120" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- LAYER A SWIMLANE -->
+        <mxCell id="laneA" value="LAYER A: Open-Source Deterministic Conditioning (PolyForm-NC 1.0.0; 100% Reproducible)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#F7FBF9;strokeColor=#15803D;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="940" height="210" as="geometry" />
+        </mxCell>
+
+        <!-- Layer A Step 1 -->
+        <mxCell id="a1" value="&lt;b&gt;1. Upstream Retriever&lt;/b&gt;&lt;br&gt;&lt;br&gt;BM25 (turn-level) or&lt;br&gt;Dense BGE-M3&lt;br&gt;(top-10 sessions / turns)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="38" y="64" width="160" height="142" as="geometry" />
+        </mxCell>
+
+        <!-- Layer A Step 2 -->
+        <mxCell id="a2" value="&lt;b&gt;2. Corpus Skew Gate&lt;/b&gt;&lt;br&gt;&lt;br&gt;n_asst, n_user &amp;ge; 8&lt;br&gt;&amp;mu;_asst &amp;ge; 550, &amp;rho; &amp;ge; 2.0&lt;br&gt;Bypass if inactive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#15803D;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="226" y="64" width="176" height="142" as="geometry" />
+        </mxCell>
+
+        <!-- Layer A Step 3 -->
+        <mxCell id="a3" value="&lt;b&gt;3. ARVB Transform&lt;/b&gt;&lt;br&gt;&lt;br&gt;Role boost &amp;alpha; = 1.15&lt;br&gt;Asst. Q-Window L = 460&lt;br&gt;CPU p50 = 2.53 ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#15803D;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="430" y="64" width="194" height="142" as="geometry" />
+        </mxCell>
+
+        <!-- Layer A Step 4 -->
+        <mxCell id="a4" value="&lt;b&gt;4. Budget Cap&lt;/b&gt;&lt;br&gt;&lt;br&gt;B_hdr + B_fmt + B_L0 &amp;le; B&lt;br&gt;Hard w.r.t. &amp;tau;&lt;br&gt;0.50% BPE tail" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="652" y="64" width="152" height="142" as="geometry" />
+        </mxCell>
+
+        <!-- Shared LLM Reader & Audit -->
+        <mxCell id="reader" value="&lt;b&gt;LLM Reader&lt;br&gt;&amp;amp; Audit&lt;/b&gt;&lt;br&gt;&lt;br&gt;DeepSeek /&lt;br&gt;GLM-4.5 /&lt;br&gt;Qwen2.5&lt;br&gt;&lt;br&gt;Archived&lt;br&gt;JSONL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A5F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="832" y="64" width="110" height="284" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER B SWIMLANE -->
+        <mxCell id="laneB" value="LAYER B: Single-Deployment Desktop Self-Case (Kept Closed Core; Per-Item Audit Logs)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=11.5;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="20" y="256" width="786" height="184" as="geometry" />
+        </mxCell>
+
+        <!-- Layer B Step 1 -->
+        <mxCell id="b1" value="&lt;b&gt;Pre-Extracted Local Store&lt;/b&gt;&lt;br&gt;&lt;br&gt;Zero-server JSONL / SQLite&lt;br&gt;2.1&amp;ndash;4.2 MB; 7.7&amp;ndash;10.6 ms CPU&lt;br&gt;(Regime 2: structured facts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="38" y="300" width="218" height="122" as="geometry" />
+        </mxCell>
+
+        <!-- Layer B Step 2 -->
+        <mxCell id="b2" value="&lt;b&gt;Dual-Tier Retrieval Policy&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kept R1: &amp;le; 900 tok, 0-step&lt;br&gt;Kept R1+: &amp;le; 6,000 tok, &amp;le; 3 steps&lt;br&gt;Pinned SHA (83b8d9be)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="284" y="300" width="234" height="122" as="geometry" />
+        </mxCell>
+
+        <!-- Layer B Step 3 -->
+        <mxCell id="b3" value="&lt;b&gt;Shared Layer A Hook&lt;/b&gt;&lt;br&gt;&lt;br&gt;Applies ARVB + opt. scaffolds&lt;br&gt;Null lift on Regime 2 stores&lt;br&gt;(p &amp;ge; 0.250, n = 100)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="546" y="300" width="242" height="122" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows Layer A -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#15803D;strokeWidth=1.4;endArrow=block;endFill=1;" edge="1" source="a1" target="a2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#15803D;strokeWidth=1.4;endArrow=block;endFill=1;" edge="1" source="a2" target="a3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#15803D;strokeWidth=1.4;endArrow=block;endFill=1;" edge="1" source="a3" target="a4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E3A5F;strokeWidth=1.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" edge="1" source="a4" target="reader" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Arrows Layer B -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.3;endArrow=block;endFill=1;" edge="1" source="b1" target="b2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.3;endArrow=block;endFill=1;" edge="1" source="b2" target="b3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.82;" edge="1" source="b3" target="reader" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Dotted reuse connector -->
+        <mxCell id="e8" value="reuses Layer A transform" style="edgeStyle=straight;strokeColor=#475569;strokeWidth=1.2;dashed=1;dashPattern=2 3;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontStyle=2;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" source="a3" target="b3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

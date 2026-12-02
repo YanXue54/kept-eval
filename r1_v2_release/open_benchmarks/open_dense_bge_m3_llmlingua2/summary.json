@@ -1,0 +1,136 @@
+{
+  "benchmark": "LongMemEval_S D_test (n = 400) External Neural Baseline: LLMLingua-2 (Default Whole-Prompt)",
+  "n": 400,
+  "compression_stats": {
+    "model": "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank",
+    "protocol": "single-string str_rate = min(1.0, 3450 / raw_bpe), force_tokens=['\\n','-','[',']',':'], drop_consecutive=True",
+    "gpu_device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "n": 400,
+    "gpu_mean_ms": 1059.02,
+    "gpu_p50_ms": 1051.29,
+    "gpu_p90_ms": 1295.23,
+    "gpu_p95_ms": 1403.37,
+    "gpu_p99_ms": 1512.71,
+    "cpu_device": "Intel Core i9-13900HX (PyTorch CPU)",
+    "cpu_sample_n": 10,
+    "cpu_sample_ms": [
+      11088.91,
+      13363.7,
+      15470.53,
+      9978.53,
+      13532.23,
+      15208.11,
+      13187.09,
+      14166.77,
+      16903.73,
+      13125.15
+    ],
+    "cpu_p50_ms": 13447.97,
+    "cpu_mean_ms": 13602.48,
+    "bpe_p50": 3427,
+    "bpe_p95": 3618.3,
+    "bpe_max": 4021,
+    "bpe_over_3600": 29
+  },
+  "arm": {
+    "ok": 139,
+    "n": 400,
+    "acc": 0.3475,
+    "ci95": [
+      0.3025,
+      0.3954
+    ],
+    "by_type": {
+      "single-session-user": {
+        "ok": 29,
+        "n": 56,
+        "acc": 0.5179
+      },
+      "multi-session": {
+        "ok": 25,
+        "n": 106,
+        "acc": 0.2358
+      },
+      "single-session-preference": {
+        "ok": 14,
+        "n": 24,
+        "acc": 0.5833
+      },
+      "temporal-reasoning": {
+        "ok": 30,
+        "n": 107,
+        "acc": 0.2804
+      },
+      "knowledge-update": {
+        "ok": 23,
+        "n": 62,
+        "acc": 0.371
+      },
+      "single-session-assistant": {
+        "ok": 18,
+        "n": 45,
+        "acc": 0.4
+      }
+    }
+  },
+  "mcnemar": {
+    "raw_vs_llmlingua2": {
+      "b_rescued": 32,
+      "c_regressed": 144,
+      "net": -112,
+      "both_ok": 107,
+      "both_fail": 117,
+      "chi2_cc": 70.0057,
+      "p_exact": 0
+    },
+    "llmlingua2_vs_sym": {
+      "b_rescued": 183,
+      "c_regressed": 17,
+      "net": 166,
+      "both_ok": 122,
+      "both_fail": 78,
+      "chi2_cc": 136.125,
+      "p_exact": 0
+    },
+    "llmlingua2_vs_f3": {
+      "b_rescued": 204,
+      "c_regressed": 10,
+      "net": 194,
+      "both_ok": 129,
+      "both_fail": 57,
+      "chi2_cc": 174.0607,
+      "p_exact": 0
+    },
+    "llmlingua2_vs_full_arvb": {
+      "b_rescued": 207,
+      "c_regressed": 13,
+      "net": 194,
+      "both_ok": 126,
+      "both_fail": 54,
+      "chi2_cc": 169.3136,
+      "p_exact": 0
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 5,
+      "cached_input": 17024,
+      "uncached_input": 979,
+      "output": 1822,
+      "rmb": 0.0086,
+      "usd": 0.0012,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "dense_llmlingua2": {
+        "calls": 5,
+        "cached_input": 17024,
+        "uncached_input": 979,
+        "output": 1822,
+        "rmb": 0.0086,
+        "usd": 0.0012
+      }
+    }
+  }
+}

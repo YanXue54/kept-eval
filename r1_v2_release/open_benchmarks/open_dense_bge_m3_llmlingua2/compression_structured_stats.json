@@ -1,0 +1,29 @@
+{
+  "model": "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank",
+  "protocol": "Header-Preserved Structured LLMLingua-2: verbatim - [YYYY-MM-DD] Role: prefix; turns <= 115 BPE intact; turns > 115 BPE compressed via LLMLingua-2 to ~115 BPE; packed sequentially to B = 3,600",
+  "gpu_device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "n": 400,
+  "gpu_mean_ms": 480.68,
+  "gpu_p50_ms": 480.14,
+  "gpu_p95_ms": 636.79,
+  "bpe_p50": 3245.5,
+  "bpe_p95": 3551.1,
+  "bpe_max": 4035,
+  "mean_turns_kept": 36.1,
+  "cpu_device": "Intel Core i9-13900HX (PyTorch CPU)",
+  "cpu_sample_n": 10,
+  "cpu_sample_ms": [
+    7418.55,
+    8264.15,
+    5350.08,
+    5084.13,
+    6606.1,
+    6655.93,
+    5355.44,
+    8230.59,
+    6898.45,
+    5737.9
+  ],
+  "cpu_p50_ms": 6631.02,
+  "cpu_mean_ms": 6560.13
+}

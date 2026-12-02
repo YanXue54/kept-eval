@@ -1,0 +1,31 @@
+{
+  "model": "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank",
+  "protocol": "single-string str_rate = min(1.0, 3450 / raw_bpe), force_tokens=['\\n','-','[',']',':'], drop_consecutive=True",
+  "gpu_device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "n": 400,
+  "gpu_mean_ms": 1059.02,
+  "gpu_p50_ms": 1051.29,
+  "gpu_p90_ms": 1295.23,
+  "gpu_p95_ms": 1403.37,
+  "gpu_p99_ms": 1512.71,
+  "cpu_device": "Intel Core i9-13900HX (PyTorch CPU)",
+  "cpu_sample_n": 10,
+  "cpu_sample_ms": [
+    11088.91,
+    13363.7,
+    15470.53,
+    9978.53,
+    13532.23,
+    15208.11,
+    13187.09,
+    14166.77,
+    16903.73,
+    13125.15
+  ],
+  "cpu_p50_ms": 13447.97,
+  "cpu_mean_ms": 13602.48,
+  "bpe_p50": 3427.0,
+  "bpe_p95": 3618.3,
+  "bpe_max": 4021,
+  "bpe_over_3600": 29
+}
