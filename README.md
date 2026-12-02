@@ -7,19 +7,24 @@
 
 ---
 
-## 个人用户快速选型：省钱版 vs 冲榜版（Quick Picker · Avoid Misuse）
+## 个人用户快速选型：`Kept R1`（省钱日用版）vs `Kept R1+`（冲榜实验版）
 
-为了方便个人开发者直接接入自己的记忆引擎并**避免把高耗能冲榜配置误用于日常聊天（或把助手压缩误用于代码日志）**，本仓库将可公开的 **Layer A 后检索预算层（ARVB，0 第三方依赖，纯 CPU ~2.5 ms）** 拆成两个开箱即用的防呆版本：
+为了方便个人开发者直接接入自己的记忆引擎并**避免选错配置（比如把高耗能冲榜配置直接套用到日常聊天，或把助手压缩误用到编程日志）**，本仓库将可公开的 **Layer A 后检索预算层（ARVB，0 第三方依赖，纯 CPU ~2.5 ms，CC BY-NC 4.0 严禁商用）** 明确划分为两个开箱即用版本，与论文双档架构一一对应：
 
-| 对比维度 | 省钱版（[`editions/budget/`](./editions/budget/README.md)） | 冲榜版（[`editions/benchmark/`](./editions/benchmark/README.md)） |
+- **`Kept R1`（省钱日用版 · 低成本单轮防幻觉，适合个人日常聊天 / 伴侣 / 角色扮演）** → [`editions/kept-r1/`](./editions/kept-r1/README.md)
+- **`Kept R1+`（冲榜实验版 · 宽预算多会话高召回，适合 LongMemEval / 复杂多跳评测与实验冲分）** → [`editions/kept-r1-plus/`](./editions/kept-r1-plus/README.md)
+
+| 对比维度 | `Kept R1`（省钱日用版：日常聊天与低账单优先） | `Kept R1+`（冲榜实验版：多会话高召回与实验探索优先） |
 | --- | --- | --- |
-| **适用场景** | **个人日常 AI 聊天 / 伴侣 / 角色扮演 / 低预算本地助手** | **LongMemEval / 跨会话复杂多跳问答 / 评测冲分** |
-| **默认硬预算** | `maxTokens = 1200`（建议 `900–1800`，单轮 `0` 步控制器） | `maxTokens = 3600`（支持至 `6000`，`skip-to-fit` 最大化多会话召回） |
+| **适用场景** | **个人日常 AI 聊天 / 伴侣 / 角色扮演 / 低预算本地助手** | **LongMemEval / 跨会话复杂多跳问答 / 评测冲榜与消融实验** |
+| **默认硬预算** | `maxTokens = 1200`（建议 `900–1800`，单轮 `0` 步控制器） | `maxTokens = 3600`（支持至 `6000`，`skip-to-fit` 最大化跨会话召回） |
 | **核心优势** | 最低 API 账单 + 更高前缀缓存命中 + 更强无解/对抗拒答（论文实证紧预算省 `11×` 输入 Token，LoCoMo 对抗拒答 `8/10` 对话反超，`p = 0.0078`） | 最大化多会话证据保留（Dense `BGE-M3` 实测 `97.42%` 金标轮存活 / `96.80%` 全证据完整保留，`DeepSeek +20.50` pt，`GLM-4.5-Air +17.00` pt） |
-| **安全护栏（防用错）** | 语料门控**强制锁开**（遇到双人平衡对话或 Claude Code `tool_result` 反向偏斜自动旁路）；关闭探索性 `presentation.js`；超宽预算自动告警 | 默认开启语料门控；默认仅启用已统计验证的纯 ARVB，探索性 `presentation.js` 需显式传 `experimentalPresentation: true` 才会开启 |
-| **快速自检** | `node editions/budget/example.js` | `node editions/benchmark/example.js` |
+| **防用错护栏** | 语料门控**强制锁开**（平衡对话与 Claude Code `tool_result` 反向偏斜日志自动旁路）；关闭探索性 `presentation.js`；预算超 `2400` 自动提示换 `Kept R1+` | 默认开启语料门控；默认仅跑已统计验证的纯 ARVB，探索性 `presentation.js` 需显式传 `experimentalPresentation: true` 开启；误用于日常聊天自动提示换 `Kept R1` |
+| **快速演示** | `node editions/kept-r1/example.js` | `node editions/kept-r1-plus/example.js` |
 
-一键跑通两套版本全部 8 项防误用测试（0 API 消耗）：
+*(注：以上两个目录均为可直接集成到任意个人 RAG/记忆系统的 **Layer A 后检索预算层**；Kept 桌面端完整双档引擎的本地存储/索引核心 Layer B 保持闭源，其完整可证伪评测日志见下方 `r1_v2_release/`。)*
+
+一键跑通 `Kept R1` 与 `Kept R1+` 全部 8 项防误用测试（0 API 消耗）：
 ```bash
 node editions/test_editions.js
 ```

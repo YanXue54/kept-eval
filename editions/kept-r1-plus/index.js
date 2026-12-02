@@ -1,8 +1,9 @@
 'use strict';
 /**
- * Kept Layer A — Benchmark Edition (冲榜版 · High-Recall Multi-Session QA & Leaderboard)
+ * Kept R1+（冲榜实验版 · 宽预算多会话高召回，适合 LongMemEval / 复杂多跳评测与实验冲分）
+ * Layer A Post-Retrieval Conditioning Preset (Zero External Dependencies, Pure CPU ~2.5-4.5 ms)
  *
- * Designed for LongMemEval / LoCoMo / multi-session synthesis evaluations and maximum recall:
+ * Designed for high-recall multi-session QA, academic benchmarks, and experimental exploration:
  *   1. Wider default hard budget (maxTokens = 3,600; supports up to 6,000)
  *   2. skip-to-fit packing policy (97.42% micro gold-turn survival / 96.80% all-gold completeness)
  *   3. Validated ARVB defaults (alpha=1.15, delta=2.5, gamma=0.03, L=460, corpus safety gate ON)
@@ -22,8 +23,8 @@ const {
   defaultEstimateTokens
 } = require('../core/arvb_engine.js');
 
-const BENCHMARK_DEFAULTS = Object.freeze({
-  edition: 'benchmark',
+const KEPT_R1_PLUS_DEFAULTS = Object.freeze({
+  edition: 'Kept R1+ (冲榜实验版 / Benchmark & Experimental Preset)',
   maxTokens: 3600,                // Matches Table 7 open-retriever benchmark setting
   windowChars: 460,
   alpha: 1.15,
@@ -58,14 +59,10 @@ function buildOptionalPresentationTail(turns, query, maxTailTokens) {
 }
 
 /**
- * Condition retrieved turns for high-recall multi-session benchmarks (BM25 or hybrid turn list).
- *
- * @param {Array<{role:string, text?:string, content?:string, score?:number, date?:string}>} turns
- * @param {string} query
- * @param {object} [userOpts]
+ * Kept R1+（冲榜实验版）— Condition retrieved turns for high-recall benchmarks & experiments.
  */
-function conditionBenchmark(turns, query, userOpts = {}) {
-  const maxTokens = Number.isFinite(Number(userOpts.maxTokens)) ? Number(userOpts.maxTokens) : BENCHMARK_DEFAULTS.maxTokens;
+function conditionKeptR1Plus(turns, query, userOpts = {}) {
+  const maxTokens = Number.isFinite(Number(userOpts.maxTokens)) ? Number(userOpts.maxTokens) : KEPT_R1_PLUS_DEFAULTS.maxTokens;
   const useExpPres = Boolean(userOpts.experimentalPresentation);
   const presCap = useExpPres ? Math.floor(maxTokens * 0.22) : 0;
   const tail = useExpPres ? buildOptionalPresentationTail(turns, query, presCap) : '';
@@ -73,50 +70,49 @@ function conditionBenchmark(turns, query, userOpts = {}) {
   const result = runARVB(turns, query, {
     retrieverType: userOpts.retrieverType || 'bm25',
     maxTokens,
-    windowChars: userOpts.windowChars || BENCHMARK_DEFAULTS.windowChars,
-    alpha: userOpts.alpha ?? BENCHMARK_DEFAULTS.alpha,
-    delta: userOpts.delta ?? BENCHMARK_DEFAULTS.delta,
-    gamma: userOpts.gamma ?? BENCHMARK_DEFAULTS.gamma,
-    packPolicy: userOpts.packPolicy || BENCHMARK_DEFAULTS.packPolicy,
+    windowChars: userOpts.windowChars || KEPT_R1_PLUS_DEFAULTS.windowChars,
+    alpha: userOpts.alpha ?? KEPT_R1_PLUS_DEFAULTS.alpha,
+    delta: userOpts.delta ?? KEPT_R1_PLUS_DEFAULTS.delta,
+    gamma: userOpts.gamma ?? KEPT_R1_PLUS_DEFAULTS.gamma,
+    packPolicy: userOpts.packPolicy || KEPT_R1_PLUS_DEFAULTS.packPolicy,
     corpusStats: userOpts.corpusStats || null,
     forceBypassGate: Boolean(userOpts.forceBypassGate),
-    reverseSkewPolicy: userOpts.reverseSkewPolicy || BENCHMARK_DEFAULTS.reverseSkewPolicy,
-    header: userOpts.header !== undefined ? userOpts.header : BENCHMARK_DEFAULTS.header,
+    reverseSkewPolicy: userOpts.reverseSkewPolicy || KEPT_R1_PLUS_DEFAULTS.reverseSkewPolicy,
+    header: userOpts.header !== undefined ? userOpts.header : KEPT_R1_PLUS_DEFAULTS.header,
     tail,
     tokenizer: userOpts.tokenizer || defaultEstimateTokens
   });
 
-  result.meta.edition = 'benchmark';
+  result.meta.edition = KEPT_R1_PLUS_DEFAULTS.edition;
   result.meta.experimentalPresentation = useExpPres;
 
   if (useExpPres) {
     result.meta.warnings.push(
-      'Experimental presentation.js enabled: marginal gains were not statistically significant in controlled trials (p = 0.137-0.807); keep OFF if you only want validated ARVB.'
+      'Kept R1+（冲榜实验版）提示：已开启探索性 presentation.js（对照实验中边际增益 p = 0.137-0.807 未达显著，仅建议实验对比使用）。'
     );
   }
   if (userOpts.workload === 'daily_chat') {
     result.meta.warnings.push(
-      'Misuse guard: Benchmark Edition uses ~3x more tokens per turn than Budget Edition and lowers adversarial refusal stability. Switch to editions/budget for daily personal chat.'
+      '防误用告警：Kept R1+（冲榜实验版）单轮 Token 消耗约为 Kept R1 的 3 倍且对抗拒答略低；日常高频聊天请改用 editions/kept-r1（Kept R1 省钱日用版）。'
     );
   }
   return result;
 }
 
 /**
- * Condition top-K retrieved dense sessions for high-recall benchmarks (e.g. LongMemEval BGE-M3).
- *
- * @param {Array<{score?:number, date?:string, turns:Array<{role:string, text?:string, content?:string}>}>} sessions
- * @param {string} query
- * @param {object} [userOpts]
+ * Kept R1+（冲榜实验版）— Condition top-K dense sessions for high-recall benchmarks & experiments.
  */
-function conditionDenseBenchmark(sessions, query, userOpts = {}) {
+function conditionDenseKeptR1Plus(sessions, query, userOpts = {}) {
   const flat = flattenDenseSessions(sessions);
-  return conditionBenchmark(flat, query, { ...userOpts, retrieverType: 'dense' });
+  return conditionKeptR1Plus(flat, query, { ...userOpts, retrieverType: 'dense' });
 }
 
 module.exports = {
-  BENCHMARK_DEFAULTS,
-  conditionBenchmark,
-  conditionDenseBenchmark,
+  KEPT_R1_PLUS_DEFAULTS,
+  conditionKeptR1Plus,
+  conditionDenseKeptR1Plus,
+  // Backward-compatible aliases
+  conditionBenchmark: conditionKeptR1Plus,
+  conditionDenseBenchmark: conditionDenseKeptR1Plus,
   computeCorpusStats
 };
