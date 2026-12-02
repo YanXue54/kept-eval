@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T19:30:34.911Z",
+  "generated_at": "2026-12-02T19:33:08.498Z",
   "bundle_version": "r1_v2_release_sci_v4",
   "frozen_commit": "163c5b7",
   "frozen_engine_sha256": "83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed",
@@ -168,13 +168,13 @@
     },
     {
       "path": "layer_a_scripts/eval_open_dense_plugin.js",
-      "bytes": 24575,
-      "sha256": "1ffa95d56db95325cffe832415a119cb6ac204f2655c6631ed071bad5f02ce7f"
+      "bytes": 24721,
+      "sha256": "a54a35747d1f45f35379e1f2213ffdbb885ed6297a649d29f60d499d034d3923"
     },
     {
       "path": "layer_a_scripts/eval_open_retriever_plugin.js",
-      "bytes": 26395,
-      "sha256": "4f4560821f6c6d4682f3efd036f60ba6bb3e38cc585f025ac48c37cb99d4e1a4"
+      "bytes": 26541,
+      "sha256": "7dd596b6866f269d6f8478102ac8d868fe6cfbfc5e54dacffa464c4f80f28ab9"
     },
     {
       "path": "LICENSE",

@@ -20,7 +20,11 @@ const crypto = require('crypto');
 
 const EVAL_ROOT = path.resolve(__dirname, '..');
 const PROJECT_ROOT = path.resolve(EVAL_ROOT, '..');
-const PRES = require(path.join(PROJECT_ROOT, 'app', 'lib', 'presentation.js'));
+const PRES_CANDIDATES = [
+  path.join(__dirname, '..', 'presentation.js'),
+  path.join(PROJECT_ROOT, 'app', 'lib', 'presentation.js')
+];
+const PRES = require(PRES_CANDIDATES.find(p => fs.existsSync(p)) || PRES_CANDIDATES[1]);
 
 const SPLIT_FILE = path.join(EVAL_ROOT, 'splits', 'disjoint_split_seed20261202.json');
 const LME_DATA_PATH = path.join(EVAL_ROOT, 'data', 'longmemeval_s_cleaned.json');
