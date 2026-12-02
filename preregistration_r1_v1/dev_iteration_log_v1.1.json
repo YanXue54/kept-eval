@@ -1,0 +1,46 @@
+{
+  "schema_version": "kept_dev_iteration_log_v1.1",
+  "frozen_at": "2026-12-02T03:03:00Z",
+  "protocol_cap_max_iterations": 3,
+  "iterations_used": 3,
+  "d_test_touched_before_freeze": false,
+  "final_frozen_engine_bundle_sha256": "7ed14c86b637322384778753179d842f2fc328efaee013dce6d49da49c248b2c",
+  "write_path_unchanged_since_v1_0": true,
+  "write_path_note": "Zero changes to consolidateSessionBatch / ingestion / vault / vector between v1.0 (452944a7) and v1.1 (7ed14c86); all 10 post-fix LoCoMo stores in eval/results_r1/stores_lossless_postfix/ (272/272 sessions, 0.00% slice(0,4) clone bug) remain 100% pure post-fix.",
+  "iterations": [
+    {
+      "iteration": 1,
+      "engine_bundle_sha256": "452944a7feb894728f5d6a0e9497319a8705d8c6975f9e968db0ee9151b810ba",
+      "runs": [
+        { "tag": "dev_s1_legacy_ab", "dataset": "all (legacy stores)", "tier": "bicameral", "lme_acc": 0.85, "lme_deep": 0.86, "locomo_acc": 0.85, "locomo_deep": 0.84, "arbiter_disagreement_net": 0 },
+        { "tag": "dev_s1b_rebuilt_locomo", "dataset": "locomo (100% postfix)", "tier": "bicameral", "locomo_tight": 0.76, "locomo_deep": 0.84, "locomo_arbiter": 0.83, "arbiter_disagreement_net": -1 },
+        { "tag": "dev_s1b_loco_nospine", "dataset": "locomo (100% postfix)", "tier": "r1plus --no-spine", "locomo_acc": 0.85, "cat5_adv": 0.9565, "cat1_mh": 0.50 },
+        { "tag": "dev_s1b_loco_nospine_nop3", "dataset": "locomo (100% postfix)", "tier": "r1plus --no-spine --no-p3", "locomo_acc": 0.82 },
+        { "tag": "dev_s1b_loco_nopres", "dataset": "locomo (100% postfix)", "tier": "r1plus --no-spine --no-presentation", "locomo_acc": 0.87, "cat1_4": 0.8701, "cat1_mh": 0.7143 },
+        { "tag": "dev_s1_lme_nospine", "dataset": "lme (legacy stores)", "tier": "r1plus --no-spine", "lme_acc": 0.89, "lme_ci95": [0.814, 0.938] }
+      ],
+      "diagnosis": "Write-path rebuild eliminated 61% session loss (106->272/272) and 23.84%->0.00% greeting-clone bug. Disagreement-subset audit showed Bicameral Arbiter net gain <= 0 (retired for D_test in favor of single-channel Kept R1+). Truncated Observational Spine + oversized P2/P3 tables starved L0 Verbatim down to 98-3,821 chars."
+    },
+    {
+      "iteration": 2,
+      "engine_bundle_sha256": "a0620512f529f647a0dfb86846b4143c7cc755e2c731ea4a4141914661c7d9b5",
+      "changes": "Subject-vs-topic separation in P1 filterEvolutionChains; removed bare subEventQs>=2 trigger from P2; compact P3 cap <=360 tok; 34% L0 Verbatim floor; attempted regex-based truncated-spine skip.",
+      "runs": [
+        { "tag": "dev_iter2_locomo", "dataset": "locomo (100% postfix)", "tier": "r1plus", "locomo_acc": 0.81, "cat1_mh": 0.2857, "cat5_adv": 0.9565 },
+        { "tag": "dev_iter2_lme", "dataset": "lme (legacy stores)", "tier": "r1plus", "lme_acc": 0.88, "note": "5/6 LME categories reached 100.0%" }
+      ],
+      "diagnosis": "Negative result on LoCoMo (87%->81%, 1_multi-hop 28.6%) cleanly diagnosed via bundle inspection: buildObservationalSpineText silently crushed summaries into 48-54 char stubs without emitting '[...truncated', so ultra.js set spineUsedFull=true and deleted Session Timeline Overview (sess=0 on 81/100 LoCoMo queries). Also P2 allowed 5 duplicate same-date excerpts to crowd out earlier anchor dates."
+    },
+    {
+      "iteration": 3,
+      "engine_bundle_sha256": "7ed14c86b637322384778753179d842f2fc328efaee013dce6d49da49c248b2c",
+      "changes": "Added strictNoTruncate in quad_memory.buildObservationalSpineText (never deletes Sessions unless full lossless spine fits); enforced 1-event-per-distinct-date diversity + TEMPORAL_INTERVAL_RE + non-exclusionary footer in P2; explicitOnly P1 on non-update queries. All 51/51 zero-API regression suites passed.",
+      "runs": [
+        { "tag": "dev_iter3_locomo", "dataset": "locomo (100% postfix)", "tier": "r1plus", "locomo_acc": 0.88, "locomo_ci95": [0.8019, 0.93], "cat1_4": 0.8701, "cat1_mh": 0.8571, "cat5_adv": 0.913, "rmb_offpeak_100q": 0.5764 },
+        { "tag": "dev_iter3_r1_locomo", "dataset": "locomo (100% postfix)", "tier": "r1 (<=900 tok, 0 agent steps)", "locomo_acc": 0.82, "locomo_ci95": [0.7333, 0.883], "rmb_offpeak_100q": 0.1282 },
+        { "tag": "dev_iter3_lme", "dataset": "lme (legacy stores)", "tier": "r1plus", "lme_acc": 0.85, "lme_ci95": [0.7672, 0.9069], "rmb_offpeak_100q": 0.5626 }
+      ],
+      "decision": "Reached pre-registered N=3/3 dev iteration cap. Engine frozen at 7ed14c86b637322384778753179d842f2fc328efaee013dce6d49da49c248b2c prior to touching D_test."
+    }
+  ]
+}

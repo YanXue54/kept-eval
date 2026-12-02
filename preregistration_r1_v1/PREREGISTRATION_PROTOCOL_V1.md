@@ -1,10 +1,10 @@
 # Kept R1 / Kept R1+ Post-Fix Evaluation Pre-Registration Protocol (v1.0 — Auditable Closed-Source Edition)
 
-> **PRE-REGISTRATION FREEZE TIMESTAMP**: `2026-12-02T00:47:07.302Z`
+> **PRE-REGISTRATION FREEZE TIMESTAMP**: `2026-12-02T03:03:07.737Z`
 > **PRE-REGISTRATION STATUS**: **LOCKED BEFORE ANY POST-FIX PAID LLM EVALUATION** (`D_dev = 0 post-fix runs`, `D_test = 0 post-fix runs`, paid post-fix API spend = `¥0.00`).
 > **SCIENTIFIC POSITIONING (§11)**: **Auditable & Falsifiable Longitudinal Case Study on a Closed-Source Commercial Memory Engine** (explicitly NOT claiming third-party ingestion reproducibility; publishing cryptographic hashes, full output-level audit artifacts, dual-judge verification, standalone `presentation.js` + toy verifier, black-box private probe protocol, and pre-registered next-season AML frozen submission).
 > **PUBLICATION SAFETY**: This document contains **ZERO proprietary ingestion/consolidation/kernel source code**—only public evaluation prompts, hashes, schemas, and protocol rules—and is safe for direct public timestamping (GitHub / gist / arXiv / OpenTimestamps).
-> **ENGINE CODE SNAPSHOT SHA-256** (16 core engine & harness modules): `452944a7feb894728f5d6a0e9497319a8705d8c6975f9e968db0ee9151b810ba`
+> **ENGINE CODE SNAPSHOT SHA-256** (16 core engine & harness modules): `7ed14c86b637322384778753179d842f2fc328efaee013dce6d49da49c248b2c`
 > **NOTE ON VERSION CONTROL**: Workspace `c:/Users/yx/projects/yanghua` has no `.git` directory; every frozen source file is locked via full SHA-256 digest in `preregistration_manifest_v1.json` and stamped automatically into every `run_summary.json`.
 > **PRE-FIX HISTORICAL DISCLAIMER**: All accuracy, mechanism, and cost numbers appearing in pre-fix whitepapers (`Kept_R1_R1Plus_集大成架构升级报告.pdf`, `Kept_R1_R1Plus_全引擎地毯式自检与修补报告.pdf`) are strictly `pre-fix historical` baselines/hypotheses and **MUST NOT** be reported as post-fix v2 system results.
 
@@ -258,9 +258,9 @@ If post-fix `Kept R1` or `Kept R1+` scores **below** pre-fix historical baseline
 | `app/lib/vault.js` | `fc3f77f59fa91aa9bbad82c57bd5638d7a601f99b67be457c561a335ff612547` |
 | `app/lib/vector.js` | `1b54f0a030b412f87ce8f943daf3c9a635315347202b3c6cb76c73576942c38d` |
 | `app/lib/memory.js` | `5c7ffc5dadaa426db9c766d75c5565d06e897c90079996768a78483f6f0ecb8a` |
-| `app/lib/presentation.js` | `1360997035dc31c9c68202684843fff1a76fec255044576a233a06b75f6ae1a6` |
-| `app/lib/quad_memory.js` | `6ece14f478c5d460b8bf45cfe241b73c4ec6cbfe36ebe2fb440e7609e3b38f11` |
-| `app/lib/ultra.js` | `b9f295b0c7f0d7f8ff6efd5ef745bf44e52222e9a2e4cc3b839470cc8c61014c` |
+| `app/lib/presentation.js` | `c44a26d98dd60b6d2ee64a5efaa4b77f332bd1bcd8400752c1ff91efdc845542` |
+| `app/lib/quad_memory.js` | `577714390260b55e0cb669c1fe96223f41a30aeab78118c7884c652edf4cd847` |
+| `app/lib/ultra.js` | `8ee62b30d24fced0936ba0efe19dc6e4ac23ecb4d7663a2186d5496ef8c00815` |
 | `app/lib/state.js` | `5178108447cf84944eaafdb53130c50ecbffae3de91ec0258187818dadb7db39` |
 | `app/lib/personapack.js` | `faf75804ddf68d23449597410d7d4d9647234fb9ce491a791f778f9fb6c4a778` |
 | `app/lib/roleplay.js` | `96cc84277a34586afe090ff12ba354f8681e55db8504afa0f46cedd91b112544` |
@@ -284,7 +284,7 @@ If post-fix `Kept R1` or `Kept R1+` scores **below** pre-fix historical baseline
 | `eval/preregistration/design_contact_log.csv` | `1a8c34cb2cdecf2db1d1a0b833cd9c72018c3394f376a5da920b83606dd3be59` |
 | `eval/preregistration/d_test_clean_ids.json` | `ec5d121bf7d9be22abeba7144fabcfaeae31430ef3c4669655cb7958e1638b51` |
 | `eval/results_r1/stores_lossless/build_provenance.json` | `eaa7aee8a99e33336a3e092c4df516a4b6f394197981a31e030269420b4e84c3` |
-| `eval/preregistration/verified_citations.json` | `ad86b5be2fba371ebbb2cb974a210532ae32049b8bf162c122931741b0506418` |
+| `eval/preregistration/verified_citations.json` | `3ac09226413a8fdb744617c2ccc3d8252f95137bc11a562e67a5a1305905a915` |
 
 ---
 

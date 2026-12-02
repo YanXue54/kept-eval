@@ -1,12 +1,12 @@
 {
   "schema_version": "kept_preregistration_manifest_v1",
-  "frozen_at": "2026-12-02T00:47:07.302Z",
+  "frozen_at": "2026-12-02T03:03:07.737Z",
   "post_fix_paid_evals_executed_before_freeze": 0,
   "protocol_document": {
     "path": "eval/preregistration/PREREGISTRATION_PROTOCOL_V1.md",
-    "sha256": "49bd6cb75b51f80dedf2b4b59169989239e2ff5b7e09d33a52150d35e4b77a88"
+    "sha256": "20fed4ff2506db393d112262b3852be17ca883431403e07edfbcba587fbce87d"
   },
-  "engine_bundle_sha256": "452944a7feb894728f5d6a0e9497319a8705d8c6975f9e968db0ee9151b810ba",
+  "engine_bundle_sha256": "7ed14c86b637322384778753179d842f2fc328efaee013dce6d49da49c248b2c",
   "positioning": "auditable_falsifiable_closed_source_case_study",
   "public_safe_zero_proprietary_source": true,
   "proprietary_prompt_sha256": {
@@ -19,9 +19,9 @@
     "app/lib/vault.js": "fc3f77f59fa91aa9bbad82c57bd5638d7a601f99b67be457c561a335ff612547",
     "app/lib/vector.js": "1b54f0a030b412f87ce8f943daf3c9a635315347202b3c6cb76c73576942c38d",
     "app/lib/memory.js": "5c7ffc5dadaa426db9c766d75c5565d06e897c90079996768a78483f6f0ecb8a",
-    "app/lib/presentation.js": "1360997035dc31c9c68202684843fff1a76fec255044576a233a06b75f6ae1a6",
-    "app/lib/quad_memory.js": "6ece14f478c5d460b8bf45cfe241b73c4ec6cbfe36ebe2fb440e7609e3b38f11",
-    "app/lib/ultra.js": "b9f295b0c7f0d7f8ff6efd5ef745bf44e52222e9a2e4cc3b839470cc8c61014c",
+    "app/lib/presentation.js": "c44a26d98dd60b6d2ee64a5efaa4b77f332bd1bcd8400752c1ff91efdc845542",
+    "app/lib/quad_memory.js": "577714390260b55e0cb669c1fe96223f41a30aeab78118c7884c652edf4cd847",
+    "app/lib/ultra.js": "8ee62b30d24fced0936ba0efe19dc6e4ac23ecb4d7663a2186d5496ef8c00815",
     "app/lib/state.js": "5178108447cf84944eaafdb53130c50ecbffae3de91ec0258187818dadb7db39",
     "app/lib/personapack.js": "faf75804ddf68d23449597410d7d4d9647234fb9ce491a791f778f9fb6c4a778",
     "app/lib/roleplay.js": "96cc84277a34586afe090ff12ba354f8681e55db8504afa0f46cedd91b112544",
@@ -47,7 +47,7 @@
     "eval/preregistration/design_contact_log.csv": "1a8c34cb2cdecf2db1d1a0b833cd9c72018c3394f376a5da920b83606dd3be59",
     "eval/preregistration/d_test_clean_ids.json": "ec5d121bf7d9be22abeba7144fabcfaeae31430ef3c4669655cb7958e1638b51",
     "eval/results_r1/stores_lossless/build_provenance.json": "eaa7aee8a99e33336a3e092c4df516a4b6f394197981a31e030269420b4e84c3",
-    "eval/preregistration/verified_citations.json": "ad86b5be2fba371ebbb2cb974a210532ae32049b8bf162c122931741b0506418"
+    "eval/preregistration/verified_citations.json": "3ac09226413a8fdb744617c2ccc3d8252f95137bc11a562e67a5a1305905a915"
   },
   "datasets": {
     "longmemeval_s_cleaned": {
