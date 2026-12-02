@@ -65,9 +65,9 @@ function mathToHtml(expr) {
     .replace(/&(?:lt|gt|amp);/g, e => hold(e))
     .replace(/\\text\{---\}/g, () => hold('&mdash;'))
     .replace(/\\text\{--\}/g, () => hold('&ndash;'))
-    .replace(/\\text\{([^}]+)\}/g, (_, t) => hold(`<span class="mrm">${t}</span>`))
-    .replace(/\\mathrm\{([^}]+)\}/g, (_, t) => hold(`<span class="mrm">${t}</span>`))
-    .replace(/\\mathbf\{([^}]+)\}/g, (_, t) => hold(`<strong>${t}</strong>`))
+    .replace(/\\text\{([^}]+)\}/g, (_, t) => hold(`<span class="mrm">${t.replace(/\\_/g, '_')}</span>`))
+    .replace(/\\mathrm\{([^}]+)\}/g, (_, t) => hold(`<span class="mrm">${t.replace(/\\_/g, '_')}</span>`))
+    .replace(/\\mathbf\{([^}]+)\}/g, (_, t) => hold(`<strong>${t.replace(/\\_/g, '_')}</strong>`))
     .replace(/\\mathbb\{I\}/g, () => hold('&#x1D540;'))
     .replace(/\\mathbb\{R\}/g, () => hold('&#x211D;'))
     .replace(/\\left\[/g, '[').replace(/\\right\]/g, ']')
@@ -100,6 +100,8 @@ function mathToHtml(expr) {
     .replace(/\\phi(?![A-Za-z])/g, () => hold('<i>&#x03C6;</i>'))
     .replace(/\\kappa(?![A-Za-z])/g, () => hold('<i>&#x03BA;</i>'))
     .replace(/\\chi(?![A-Za-z])/g, () => hold('<i>&#x03C7;</i>'))
+    .replace(/\\Delta(?![A-Za-z])/g, () => hold('&Delta;'))
+    .replace(/\\_/g, () => hold('_'))
     .replace(/\\max(?![A-Za-z])/g, () => hold('<span class="mrm">max</span>'))
     .replace(/\\min(?![A-Za-z])/g, () => hold('<span class="mrm">min</span>'))
     .replace(/\\;/g, ' ')
@@ -631,7 +633,7 @@ const BIBTEX_CONTENT = `@misc{adler2026,
 @inproceedings{kumar2026,
   author       = {Kumar, V. and Rathore, D. and Moitra, A.},
   title        = {All Verdicts are Not Equal: Rethinking {LLM} Judge Reliability},
-  booktitle    = {Proceedings of the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics and the 14th International Joint Conference on Natural Language Processing (AACL-IJCNLP 2026)},
+  booktitle    = {Proceedings of the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics and the 15th International Joint Conference on Natural Language Processing (AACL-IJCNLP 2026)},
   pages        = {4581--4598},
   year         = {2026},
   doi          = {10.18653/2026.aacl-long.207}
@@ -1307,11 +1309,11 @@ Dear Editors of Empirical Software Engineering,
 Please consider our manuscript, "${title}", for publication in Empirical Software Engineering.
 
 1. Scope Fit and Empirical Contributions
-Recent EMSE studies demonstrate that retrieval-augmented generation and LLM-agent pipelines behave as tightly coupled software systems whose defects often sit in configuration and integration layers (Niu et al., 2027; Wang et al., 2026). In long-horizon conversational memory systems, the post-retrieval interface between search and decoding remains under-measured.
+Recent EMSE studies show that retrieval-augmented generation and LLM-agent pipelines behave as tightly coupled software systems whose defects often reside in configuration and integration layers (Niu et al., 2027; Wang et al., 2026). In long-horizon conversational memory systems, the post-retrieval interface between search and decoding remains under-measured.
 
 Following EMSE empirical standards and the Wohlin et al. (2012) validity framework, we isolate this interface using a two-layer release boundary. Layer A (source-available under CC BY-NC 4.0 for non-commercial academic research and reproduction) formalizes Adaptive Role-Asymmetric Verbosity Budgeting (ARVB), a dependency-free local CPU transform running in 2.53 ms median time (p95 = 4.50 ms) under an explicit hard-budget contract audited against real BPE tokenizers (0.50% overflow tail).
 
-On retrospective disjoint splits (200 development and 2,286 test items across LongMemEval_S and LoCoMo), standalone ARVB lifts unchanged dense BAAI/bge-m3 accuracy from 62.75% to 83.25% (p < 1e-14) and Okapi BM25 from 77.00% to 81.50% (p = 0.0027). A four-arm factor split isolates role-priority re-ranking (alpha = 1.15) as the main causal driver (+7.00 points alone over 3-run symmetric focused windowing at 76.17% ± 1.13%, exact p = 0.000041). Standalone ARVB replicates on Zhipu GLM-4.5-Air (58.00% to 75.00%, +17.00 points, p < 1e-10; optional formatting adds +0.75 points, p = 0.807). Non-reasoning Qwen2.5-72B shows no gain on BM25 D_dev (p = 1.00).
+On retrospective disjoint splits (200 development and 2,286 test items across LongMemEval_S and LoCoMo), standalone ARVB lifts unchanged dense BAAI/bge-m3 accuracy from 62.75% to 83.25% (p < 10⁻¹⁴) and Okapi BM25 from 77.00% to 81.50% (p = 0.0027). A four-arm factor split isolates role-priority re-ranking (α = 1.15) as the main causal driver (+7.00 points alone over 3-run symmetric focused windowing at 76.17% ± 1.13%, exact p = 0.000041). Standalone ARVB replicates on Zhipu GLM-4.5-Air (58.00% to 75.00%, +17.00 points, p < 10⁻¹⁰; optional formatting adds +0.75 points, p = 0.807). Non-reasoning Qwen2.5-72B shows no gain on BM25 D_dev (p = 1.00).
 
 To address pre-split contact history directly, we add two prospective unseen benchmarks executed strictly after locking Algorithm 1. On UPenn PersonaMem-v2 (200 independent personas, exact 4-way MCQ with no LLM judge), locked ARVB lifts gold-snippet retention by +17.0 points while BM25 recall ceilings bound accuracy (+2.00 points, p = 0.608). On real CodeMemo Claude Code software-engineering transcripts (66 sessions, 153 SE questions), verbose tool_result payloads under the user role invert length skew (0.34x to 0.45x). Locked corpus gating produces 153/153 byte-identical safe bypass, whereas disabling the gate degrades both reverse-skew repositories (-1.89 and -4.00 points).
 
@@ -1355,7 +1357,7 @@ Auditing 510 benchmark dialogue stores revealed that multi-session write batchin
 
 Downstream of retrieval, 6.6x to 8.4x assistant verbosity skew causes naive dense packing to drop 28.3% of retrieved gold turns before decoding. To resolve this without GPU compressors or auxiliary LLM calls, we design Adaptive Role-Asymmetric Verbosity Budgeting (ARVB) under a strict hard-budget contract. Standalone ARVB runs in 2.53 ms median local CPU time (p95 = 4.50 ms; 4.53 ms with optional formatting) and exhibits a 0.50% symbol-heavy overflow tail under real cl100k_base BPE tokenization.
 
-On unchanged dense BAAI/bge-m3 pools (n = 400), standalone ARVB raises DeepSeek-Flash accuracy from 62.75% to 83.25% (p < 1e-14) and Zhipu GLM-4.5-Air from 58.00% to 75.00% (+17.00 points, p < 1e-10; optional formatting adds +0.75 points, p = 0.807). A four-arm factor split isolates role-priority re-ranking (alpha = 1.15) as the dominant lever (+7.00 points alone over 3-run symmetric windowing, exact p = 0.000041). Prospective unseen testing on real Claude Code logs (CodeMemo, 66 sessions) demonstrates why corpus-adaptive gating is mandatory: verbose tool_result user payloads invert length skew (0.34x to 0.45x), causing ungated ARVB to lose 1.89 to 4.00 points while locked gating delivers 153/153 safe bypass.
+On unchanged dense BAAI/bge-m3 pools (n = 400), standalone ARVB raises DeepSeek-Flash accuracy from 62.75% to 83.25% (p < 10⁻¹⁴) and Zhipu GLM-4.5-Air from 58.00% to 75.00% (+17.00 points, p < 10⁻¹⁰; optional formatting adds +0.75 points, p = 0.807). A four-arm factor split isolates role-priority re-ranking (α = 1.15) as the dominant lever (+7.00 points alone over 3-run symmetric windowing, exact p = 0.000041). Prospective unseen testing on real Claude Code logs (CodeMemo, 66 sessions) demonstrates why corpus-adaptive gating is mandatory: verbose tool_result user payloads invert length skew (0.34x to 0.45x), causing ungated ARVB to lose 1.89 to 4.00 points while locked gating delivers 153/153 safe bypass.
 
 From our serverless local desktop engine (Kept: 2.1 to 4.2 MB on disk and 7.7 to 10.6 ms mean CPU retrieval at 14,400 turns, no database daemon), we distill three practical lessons. First, session-complete pre-extracted fact stores absorb raw turn skew below detectable n = 100 levels. Second, exploratory formatting rules P1 to P5 show no statistically verified lift (exact p ≥ 0.250; input tokens stay within ±1.5%). Third, widening single-pass recall (900 tokens) to multi-step search (6,000 tokens) multiplies input tokens 11x while hurting adversarial abstention across 8 of 10 LoCoMo conversations (91.73% vs. 87.94%, exact permutation p = 0.0078).
 
