@@ -13,7 +13,7 @@
  *
  * Boundary Notice:
  *   100% open Layer A code (ZERO proprietary Kept Layer B desktop core).
- *   License: CC BY-NC 4.0 (Non-Commercial Research & Personal Non-Commercial Use Only / 严禁商用).
+ *   License: PolyForm Noncommercial 1.0.0 (Non-Commercial Research & Personal Non-Commercial Use Only / 严禁商用).
  *   See ../../LICENSE for full terms (commercial licensing: yxue96753@gmail.com).
  */
 

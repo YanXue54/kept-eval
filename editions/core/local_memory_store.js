@@ -17,7 +17,7 @@
  *     - Dense BAAI/bge-m3 + ARVB:   83.25% pure ARVB / 85.50% w/ exploratory pres. (DeepSeek-Flash)
  *                                   75.00% pure ARVB (Zhipu GLM-4.5-Air)
  *
- * License: CC BY-NC 4.0 (Non-Commercial Research & Personal Non-Commercial Use Only / 严禁商用).
+ * License: PolyForm Noncommercial 1.0.0 (Non-Commercial Research & Personal Non-Commercial Use Only / 严禁商用).
  * Commercial use requires prior written authorization from Guangjin Zhang (yxue96753@gmail.com).
  */
 

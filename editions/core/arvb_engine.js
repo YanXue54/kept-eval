@@ -1,12 +1,12 @@
 'use strict';
 /**
- * ARVB Core Engine (Layer A — Source-Available, CC BY-NC 4.0 Non-Commercial Only / 严禁商用)
+ * ARVB Core Engine (Layer A — Source-Available, PolyForm Noncommercial 1.0.0 Non-Commercial Only / 严禁商用)
  *
  * Implements Algorithm 1 ("Role-Aware Post-Retrieval Budgeting for Asymmetric Dialogue Logs",
  * Guangjin Zhang, 2026) with zero external dependencies, strict hard-budget contract,
  * automatic corpus-regime detection, and anti-misuse diagnostics.
  *
- * License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+ * License: Creative Commons Attribution-NonCommercial 4.0 International (PolyForm Noncommercial 1.0.0).
  * Academic research, peer review, and personal non-commercial use are permitted with attribution.
  * Commercial use, commercial product integration, or paid SaaS/API use is STRICTLY PROHIBITED
  * without prior written authorization from Guangjin Zhang (yxue96753@gmail.com).

@@ -3,7 +3,7 @@
  * 12-Test Automated Verification & Anti-Misuse Suite for Layer A High-Spec Local Memory Engine:
  *   - ARVB-Lite（Layer A 省钱日用版 · 对标 Kept R1 思路）
  *   - ARVB-Max （Layer A 冲榜高配版 · 对标 Kept R1+ 高召回思路）
- * (Zero API calls, zero external npm dependencies, zero proprietary Layer B imports, CC BY-NC 4.0)
+ * (Zero API calls, zero external npm dependencies, zero proprietary Layer B imports, PolyForm Noncommercial 1.0.0)
  */
 const assert = require('assert');
 const fs = require('fs');

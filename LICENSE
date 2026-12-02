@@ -1,33 +1,25 @@
-Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-Non-Commercial Academic Research & Reproduction License
+# Dual Non-Commercial License Notice (严禁商用)
 
-Copyright (c) 2026 Guangjin Zhang (yxue96753@gmail.com)
+Copyright (c) 2026 Guangjin Zhang (`yxue96753@gmail.com`)
 
-All Layer A source code, evaluation harnesses, experiment logs, split manifests,
-figures, and manuscript artifacts in this repository are licensed under the
-Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
-Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+This repository distributes two categories of Layer A research artifacts under strict non-commercial terms:
 
-YOU ARE FREE TO (FOR NON-COMMERCIAL PURPOSES ONLY):
-  - Share: copy and redistribute the material in any medium or format for
-    academic research, peer review, teaching, and independent reproduction.
-  - Adapt: remix, transform, and build upon the material for non-commercial
-    research and academic benchmarking.
+## 1. Source Code (`r1_v2_release/layer_a_scripts/`, `r1_v2_release/presentation.js`, `editions/`, and verification scripts)
 
-UNDER THE FOLLOWING TERMS:
-  1. Attribution: You must give appropriate credit to Guangjin Zhang, cite the
-     associated manuscript ("Role-Aware Post-Retrieval Budgeting for Asymmetric
-     Dialogue Logs"), provide a link to the license, and indicate if changes
-     were made.
-  2. NonCommercial (STRICTLY PROHIBITED FOR COMMERCIAL USE / 严禁商用):
-     You may NOT use the code, algorithms, prompts, or data artifacts in this
-     repository for commercial purposes, commercial products, paid SaaS/API
-     services, or proprietary enterprise deployments without prior explicit
-     written authorization and a separate commercial license from the author.
+Licensed under the **PolyForm Noncommercial License 1.0.0**.
+Full license terms: https://polyformproject.org/licenses/noncommercial/1.0.0/
 
-DISCLAIMER:
-THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+- Permitted: Academic research, peer review, classroom teaching, and personal non-commercial use.
+- Prohibited: Any commercial use, commercial product integration, or paid SaaS/API deployment without prior written commercial permission from the author (`yxue96753@gmail.com`).
 
-For commercial licensing inquiries, contact: yxue96753@gmail.com
+## 2. Manuscripts, Figures, Split Indices, and Evaluation Logs (`r1_v2_release/`, `predictions/`, `results/`, `figures/`, `*.pdf`, `*.tex`, `*.bib`)
+
+Licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**.
+Full license terms: https://creativecommons.org/licenses/by-nc/4.0/
+
+- Permitted: Sharing, auditing, and non-commercial academic reuse with attribution.
+- Prohibited: Commercial redistribution or commercial exploitation without written permission.
+
+## 3. Excluded Proprietary Components (Layer B)
+
+The commercial `Kept` desktop storage/index core and multi-step controller are **not** included in this repository and remain all-rights-reserved proprietary software of the author.
