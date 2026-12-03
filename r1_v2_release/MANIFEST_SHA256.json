@@ -1,8 +1,8 @@
 {
-  "release_tag": "v2.6",
+  "release_tag": "v2.7",
   "line_endings": "LF",
   "generated_at": "2026-12-04",
-  "file_count": 292,
+  "file_count": 293,
   "files": [
     {
       "path": "audit_metrics/arvb_sensitivity_cpu_400.json",
@@ -25,9 +25,9 @@
       "sha256": "e534cec524f0f284da0b4eb8b9f2c2606aa809427d681feadfd2e33da00227e2"
     },
     {
-      "path": "audit_metrics/pvalue_ledger_v26.json",
-      "bytes": 46289,
-      "sha256": "71f35f03180d62993dfa1b7a8792c066e0dcc2ea11a46648b0c0a0dfb6460ad6"
+      "path": "audit_metrics/pvalue_ledger_v27.json",
+      "bytes": 74477,
+      "sha256": "b4177184b5ee1c01282da504584856315899cb8e4cfe92a6e76ca7fbfbc0b31b"
     },
     {
       "path": "audit_metrics/table6_ablations.json",
@@ -276,18 +276,18 @@
     },
     {
       "path": "manuscript/Kept_R1_Overleaf_Submission.zip",
-      "bytes": 356606,
-      "sha256": "4d47765f5270d99991927d3cbe1a16120dd2e584334db9b248bcc4e78d92a6b1"
+      "bytes": 359550,
+      "sha256": "546055ffc834d86a87cd5d6e17085d705c1e45842e1c517acf767065799eddba"
     },
     {
       "path": "manuscript/Kept_R1_Technical_Paper.pdf",
-      "bytes": 598463,
-      "sha256": "5790e5d0698804a89cfe5fcf37dcaa44c2cc296c313aa146e50bff5a3ac547fd"
+      "bytes": 601398,
+      "sha256": "529037c36482911b9cab3f01c10905e299ebbef2618c12f21ee1c6b3e575fc38"
     },
     {
       "path": "manuscript/main_v2.tex",
-      "bytes": 150687,
-      "sha256": "6b95bea969ac5ab344ee23f511e986fe7b8d2c97625207da54ad84034b95490e"
+      "bytes": 153450,
+      "sha256": "f91866703b46007238cb086c8248deb5f8faaff9c821ea9205f15286ea43303b"
     },
     {
       "path": "manuscript/references_v2.bib",
@@ -821,8 +821,8 @@
     },
     {
       "path": "preregistration/compute_dual_human_kappa.py",
-      "bytes": 5485,
-      "sha256": "d4be6f3ceebba88d1aee712c5e2f3b529a5201536c965bb4a98f0972e7ac0665"
+      "bytes": 6432,
+      "sha256": "0d6a41621ff547d58adcbfd665dc4a5764a3e3e4843a11d3b6e4299980255f69"
     },
     {
       "path": "preregistration/d_test_clean_ids.json",
@@ -845,14 +845,19 @@
       "sha256": "db5dc50f8a1dd338627b03cbe836f06729c18c32fa9bb85d70a2ee52b45ebe60"
     },
     {
+      "path": "preregistration/human_gold_100_annotator2_completed.csv",
+      "bytes": 30071,
+      "sha256": "1136232c6a5b3221fabbc4a449200963ada53445bd823a8c98656c62ce94df38"
+    },
+    {
       "path": "preregistration/human_gold_100_blind_for_annotator2.csv",
       "bytes": 29127,
       "sha256": "2efbe4dba31c126250bcf232c66218ec2d835ad72b86348e193ffe7ad043166e"
     },
     {
       "path": "preregistration/human_gold_100_worksheet.csv",
-      "bytes": 29674,
-      "sha256": "bf060b85d0e070686f3fb0a7b14424c55a43040866289cf203a8a800a1622ce9"
+      "bytes": 29774,
+      "sha256": "b762e8292af83fd8ba89599f5a257837bf74809ed5b0b88d9058d61ad0f0dbd7"
     },
     {
       "path": "preregistration/PREREGISTRATION_ADDENDUM_V1.1.md",
