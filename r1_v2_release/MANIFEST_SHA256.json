@@ -150,8 +150,8 @@
     },
     {
       "path": "layer_a_scripts/build_r1_paper_figures_mpl.py",
-      "bytes": 34079,
-      "sha256": "c38125ac666272cd6b93218438a8bc38c3399bf1cdc77dd80c4d76a4236131f2"
+      "bytes": 34179,
+      "sha256": "17cea29ff6745751ae1a3259bc90438e1a810f2c8cafdd0a3270b24df21e4217"
     },
     {
       "path": "layer_a_scripts/build_r1_paper_pdf.js",
@@ -216,77 +216,77 @@
     {
       "path": "manuscript/figures_v2/F1_architecture_boundary.pdf",
       "bytes": 54652,
-      "sha256": "7ef3e9b89ab8a89584151bfbe6931aa1fd4256777e1ba9279ea21df78fee86e1"
+      "sha256": "3db34847ee26ecf0c117ce0e09172bf6ea1dd0bb87890a3148565cb0ab0d1b47"
     },
     {
       "path": "manuscript/figures_v2/F1_architecture_boundary.svg",
       "bytes": 39779,
-      "sha256": "e97521a01fb7ecfed3efd67d984adc62200d17ed027d14b0c74471152c44b415"
+      "sha256": "7044afb5d5edb26a6e9c3046a5feb7461f38e144f309b88fd3e29200c8b3f987"
     },
     {
       "path": "manuscript/figures_v2/F2_role_asymmetry_arvb.pdf",
       "bytes": 47950,
-      "sha256": "4a33f8741950818bcaf54b76e4151e360e2b31e0005b704ae63352786de9c0a4"
+      "sha256": "559e6fee67875fa617f1cb9409d2cd76a71fbab4115a5b6d70f89dc30132ab8c"
     },
     {
       "path": "manuscript/figures_v2/F2_role_asymmetry_arvb.svg",
       "bytes": 41739,
-      "sha256": "f9aacdb1158b0c0aacd6127af312b72160de4105116c8a3b2ecb2016769b712b"
+      "sha256": "7aa07dbba76130d8813edcce0491981780d6a663c009cac02a2222b876176be6"
     },
     {
       "path": "manuscript/figures_v2/F3_open_retriever_transfer.pdf",
       "bytes": 68742,
-      "sha256": "e2ad145c3bfa21a7b7a2ffb10f2d61f53863bce44ac6f5bd41eac1ec07d6850c"
+      "sha256": "6cf9f26f6d892270015611131ff1ce9aefb1f70da2bb60c5da21b5f1201a2224"
     },
     {
       "path": "manuscript/figures_v2/F3_open_retriever_transfer.svg",
       "bytes": 51707,
-      "sha256": "5c288bc256607301893533af1c30cabfbe8c447c16c87223354b4c3ceb826390"
+      "sha256": "cf756e973f798b12dc33eb198e5d4617836658548141ee83e4a21d1576b61cfc"
     },
     {
       "path": "manuscript/figures_v2/F4_same_sha_ablation_forest.pdf",
       "bytes": 44486,
-      "sha256": "a23f071bcea0c240a2b1cd288f067518d802815fe550698a557467d1f1f1a4c4"
+      "sha256": "32f96bc294075814066f01314d89501d87338c402235fcbafe249b9149376ac5"
     },
     {
       "path": "manuscript/figures_v2/F4_same_sha_ablation_forest.svg",
       "bytes": 39738,
-      "sha256": "99123998a270377ac9c4816e0176bc056881e681c5c30bb6c362b8ffbedb81e1"
+      "sha256": "94e767eb239002c73a9ea00cd365a24a9f0882d31e13b97770586a37d4eb4f4d"
     },
     {
       "path": "manuscript/figures_v2/F5_dual_tier_and_clusters.pdf",
-      "bytes": 47355,
-      "sha256": "51503ff688281e3b5956ce5c074a9bc5ea5558c67bae380182b7b2c449b9e195"
+      "bytes": 47359,
+      "sha256": "246cf4ff015dd28b50f2cdd36a99e1378a10211e18e8f1ed72447516a179359d"
     },
     {
       "path": "manuscript/figures_v2/F5_dual_tier_and_clusters.svg",
-      "bytes": 57447,
-      "sha256": "d601d94ae75d5c9e410c37e53a9c1cbd9647bada93c6a0bdaa7ced09e6bd8252"
+      "bytes": 55594,
+      "sha256": "66402e6e40fe6e9f25f3237648fb9b66dded5fba1ccbd07e6cf3855ad407187d"
     },
     {
       "path": "manuscript/figures_v2/F6_budget_crossover.pdf",
-      "bytes": 46607,
-      "sha256": "55090d7808ba84f122c461b462aa771c1d946e8e313ec5d856f7b0ed941ace3b"
+      "bytes": 46726,
+      "sha256": "bdb3c6253534419d76f5bf1f2fb3540bff1c77ed42b3510fc483941da6628e9e"
     },
     {
       "path": "manuscript/figures_v2/F6_budget_crossover.svg",
-      "bytes": 44491,
-      "sha256": "7e773c355c9dca5016723386c6ffe72c5d640f0ea3941c43da53d882df956627"
+      "bytes": 45365,
+      "sha256": "1ab7b5349a36b6de9252047b04dae651da1c49d3171f6d5d46c151719205d803"
     },
     {
       "path": "manuscript/Kept_R1_Overleaf_Submission.zip",
-      "bytes": 341619,
-      "sha256": "a97262138e2a7b1dcdd74e7867e6735858250f3279bce5d6b1d600f2bb622625"
+      "bytes": 341744,
+      "sha256": "2c55d837c23705d723371f341e9127ae3af213b00e94799b62cb0a437a0d5476"
     },
     {
       "path": "manuscript/Kept_R1_Technical_Paper.pdf",
-      "bytes": 566135,
-      "sha256": "a17a80e6c62c6b2de8feb29c7cbeca0833a03f762238689fa4443cfd611a5bf2"
+      "bytes": 566283,
+      "sha256": "1a02fc2445b68d9428dcdbcb19e4b11f5c5ec2f65a793a9acbb4fa793c78efb3"
     },
     {
       "path": "manuscript/main_v2.tex",
-      "bytes": 131718,
-      "sha256": "9e4fc3ccb683b925e88aefc2487c81291ff4f3ac4023de6ee48474d48e2597a7"
+      "bytes": 131759,
+      "sha256": "5767a0b34e2eccd13af0d565e0e10797893e16869802cebd43a3820cd37296b3"
     },
     {
       "path": "manuscript/references_v2.bib",

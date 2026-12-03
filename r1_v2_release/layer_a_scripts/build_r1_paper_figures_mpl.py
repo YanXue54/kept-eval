@@ -421,7 +421,7 @@ def make_f5():
     y_a = [0, 1, 2, 3]
     lbl_a = [
         "Kept 4.0\n(legacy anchor)",
-        r"Kept R1 ($\leq 900$ tok)",
+        "Kept R1 (≤ 900 tok)",
         r"Kept R1+ ($D_{\mathrm{test}}, n=400$)",
         r"Kept R1+ ($D_{\mathrm{test}}^{\mathrm{audit}}, n=391$)",
     ]
@@ -549,9 +549,10 @@ def make_f6():
     ax1.errorbar(budgets_a, sym_m,  yerr=sym_sd,  marker="^", lw=1.9, ms=5.8, capsize=3.2, color=C_BLUE,  label="Sym. Q-Window (3-run mean ± SD)")
     ax1.errorbar(budgets_a, arvb_m, yerr=arvb_sd, marker="s", lw=2.3, ms=6.2, capsize=3.5, color=C_TEAL,  label="Locked ARVB (3-run mean ± SD)")
 
-    # Reference line: B=8k Raw (44.0%) vs B=1.2k ARVB (42.7%)
+    # Reference line: B=8.0k Raw (44.0%) vs B=1.2k ARVB (42.7%)
     ax1.axhline(44.00, color=C_SLATE, linestyle=":", lw=0.95, alpha=0.55, zorder=1)
-    ax1.text(5900, 44.30, "Raw @ 8k (44.0%)", fontsize=6.8, color=C_SLATE, ha="center", va="bottom", style="italic")
+    ax1.text(5550, 44.30, "Raw @ 8.0k (44.0%)", fontsize=6.6, color=C_SLATE, ha="center", va="bottom", style="italic",
+             bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.85))
 
     # Clean non-overlapping callouts (three distinct non-overlapping horizontal columns!)
     ax1.annotate("+6.67 pt\n(p=0.0063)", xy=(1200, 45.35), xytext=(1050, 50.4),
@@ -565,8 +566,8 @@ def make_f6():
                  bbox=dict(facecolor="white", edgecolor="#FED7AA", boxstyle="round,pad=0.22", lw=0.7),
                  arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.85))
 
-    ax1.set_xticks([1200, 2000, 3600, 5000, 6500, 8000])
-    ax1.set_xticklabels(["1.2k", "2k", "3.6k", "5k", "6.5k", "8.0k"])
+    ax1.set_xticks([1200, 2400, 3600, 4800, 6000, 7200, 8000])
+    ax1.set_xticklabels(["1.2k", "2.4k", "3.6k", "4.8k", "6.0k", "7.2k", "8.0k"])
     ax1.set_xlim(650, 8750)
     ax1.set_ylim(32.5, 59.5)
     ax1.set_xlabel("Context Token Budget B (linear scale)")
