@@ -275,18 +275,18 @@
     },
     {
       "path": "manuscript/Kept_R1_Overleaf_Submission.zip",
-      "bytes": 341744,
-      "sha256": "2c55d837c23705d723371f341e9127ae3af213b00e94799b62cb0a437a0d5476"
+      "bytes": 341805,
+      "sha256": "2c96a5ae92ffb7a4a716e9a6b11cbb56b06c4f37cbddc2aa90b26bf201c8b96f"
     },
     {
       "path": "manuscript/Kept_R1_Technical_Paper.pdf",
-      "bytes": 566283,
-      "sha256": "1a02fc2445b68d9428dcdbcb19e4b11f5c5ec2f65a793a9acbb4fa793c78efb3"
+      "bytes": 566337,
+      "sha256": "61b477711debc7e4f6c600be3a31f35a4f7cc0d5ff6e0497ae96f4ff6670f5d5"
     },
     {
       "path": "manuscript/main_v2.tex",
-      "bytes": 131759,
-      "sha256": "5767a0b34e2eccd13af0d565e0e10797893e16869802cebd43a3820cd37296b3"
+      "bytes": 131949,
+      "sha256": "9b858b4eca919502bb92ba0a1cf298740206dce97a2078b7b58c4d68147047b9"
     },
     {
       "path": "manuscript/references_v2.bib",
