@@ -12,10 +12,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-ROOT = Path(r"c:\Users\yx\projects\yanghua")
-RES = ROOT / "eval" / "results_r1"
-FIG_DIR = ROOT / "paper" / "kept_arxiv" / "figures_v2"
-PREV_DIR = Path(r"C:\Users\yx\.gemini\antigravity\brain\562655fb-e776-4459-82bf-ec65cb34f15b\scratch\fig_previews")
+ROOT = Path(__file__).resolve().parent.parent
+RES = ROOT / "runs"
+FIG_DIR = ROOT / "manuscript" / "figures_v2"
+PREV_DIR = ROOT / "manuscript" / "figures_v2" / "_previews"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 PREV_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -102,7 +102,7 @@ def make_f1():
     lane_a = FancyBboxPatch((1.2, 26.0), 82.2, 22.8, boxstyle="round,pad=0.2,rounding_size=1.1",
                             facecolor="#F7FBF9", edgecolor=C_BD_A, linewidth=1.25, zorder=1)
     ax.add_patch(lane_a)
-    ax.text(2.8, 46.5, "LAYER A: Open-Source Deterministic Budgeting (PolyForm-NC 1.0.0; Reproducible Local CPU)",
+    ax.text(2.8, 46.5, "LAYER A: Source-Available Deterministic Budgeting (PolyForm-NC 1.0.0; Reproducible Local CPU)",
             fontsize=8.0, fontweight="bold", color="#14532D", ha="left", va="center", zorder=4)
 
     box(2.8, 28.8, 17.0, 14.6, "1. Upstream\nRetriever",
@@ -521,7 +521,7 @@ def make_f5():
     ax2.set_xlim(-0.55, 5.55)
     ax2.set_ylim(-12.8, 12.2)
     ax2.set_ylabel(r"Per-Conversation Macro Shift $\Delta$ (pt)")
-    ax2.set_title("(B) LoCoMo 2×2 Decoupling (k = 10 Conversations)", loc="left", pad=10)
+    ax2.set_title("(B) LoCoMo 3-Config Sequential Comparison (k = 10)", loc="left", pad=10)
     h_c = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor=C_SLATE, markersize=5, label="Single conversation (k = 10)")
     h_b = plt.Line2D([0], [0], marker="D", color=C_SLATE, markersize=5, lw=1.8, label="Macro mean & cluster boot 95% CI")
     ax2.legend(handles=[h_c, h_b], loc="upper center", bbox_to_anchor=(0.50, -0.22), ncol=1,

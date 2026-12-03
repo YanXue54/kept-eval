@@ -9,7 +9,7 @@
  *   Arm 2: bm25_arvb       — Same BM25 + 0ms ARVB (Asymmetric Role Verbosity Budgeting)
  *   Arm 3: bm25_arvb_pres  — Same BM25 + 0ms ARVB + standalone presentation.js (P2/P3/P4/P5, E -> E')
  *
- * Uses ONLY Node built-ins + standalone `app/lib/presentation.js` (ZERO imports from quad_memory/ultra/vault/memory/vector).
+ * Uses ONLY Node built-ins + standalone `../presentation.js` (ZERO imports from quad_memory/ultra/vault/memory/vector).
  * Supports both DeepSeek and SiliconFlow reader backbones (multi-backbone generalization for SCI Q1).
  *
  * Usage:
@@ -259,15 +259,9 @@ function assembleOpenContext(bm25Index, query, refIso, arm, maxTokens) {
 }
 
 function loadKeys() {
-  const secPath = path.join(process.env.APPDATA || '', 'yanghua', 'secret.json');
-  const sec = fs.existsSync(secPath) ? JSON.parse(fs.readFileSync(secPath, 'utf8')) : {};
-  const dec = (v) => String(v || '').startsWith('enc:1:')
-    ? Buffer.from(String(v).slice(6), 'base64').toString('utf8')
-    : String(v || '');
-  return {
-    dsKey: process.env.DEEPSEEK_API_KEY || dec(sec.apiKey),
-    sfKey: process.env.SILICONFLOW_API_KEY || dec(sec.embedApiKey)
-  };
+  const dsKey = process.env.DEEPSEEK_API_KEY || '';
+  const sfKey = process.env.SILICONFLOW_API_KEY || '';
+  return { dsKey, sfKey };
 }
 
 async function runPool(items, concurrency, fn) {

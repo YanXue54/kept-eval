@@ -17,16 +17,17 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const ROOT = 'c:/Users/yx/projects/yanghua';
-const R1 = path.join(ROOT, 'eval', 'results_r1');
-const PRES = require(path.join(ROOT, 'app', 'lib', 'presentation.js'));
-const DATA_PATH = path.join(ROOT, 'eval', 'data', 'personamem_v2', 'prospective_200_clean.json');
-const CHAT_DIR = path.join(ROOT, 'eval', 'data', 'personamem_v2', 'chats');
+const ROOT = path.resolve(__dirname, '..');
+const R1 = argVal('--out-root', path.join(ROOT, 'open_benchmarks'));
+const PRES = require(path.resolve(__dirname, '..', 'presentation.js'));
+const DATA_PATH = argVal('--manifest', path.join(ROOT, 'open_benchmarks', 'prospective_personamem_v2_dense_200', 'prospective_200_clean.json'));
+const CHAT_DIR = argVal('--chat-dir', path.join(ROOT, 'open_benchmarks', 'prospective_personamem_v2_dense_200', 'chats'));
 function argVal(flag, defVal) {
   const i = process.argv.indexOf(flag);
   return (i >= 0 && i + 1 < process.argv.length) ? process.argv[i + 1] : defVal;
 }
 const IS_NON_REASONING = process.argv.includes('--non-reasoning');
+const IS_DRY_RUN = process.argv.includes('--dry-run');
 const BUDGET_TOK = Math.max(400, parseInt(argVal('--budget', '3600'), 10) || 3600);
 const CUSTOM_OUT_TAG = argVal('--out-tag', '');
 const CUSTOM_ARMS = argVal('--arms', '');
@@ -35,8 +36,7 @@ const OUT_DIR = path.join(
   R1,
   CUSTOM_OUT_TAG || (IS_NON_REASONING ? 'prospective_personamem_v2_dense_nonreasoning_200' : 'prospective_personamem_v2_dense_200')
 );
-fs.mkdirSync(CACHE_DIR, { recursive: true });
-fs.mkdirSync(OUT_DIR, { recursive: true });
+if (!process.argv.includes('--dry-run')) { fs.mkdirSync(CACHE_DIR, { recursive: true }); fs.mkdirSync(OUT_DIR, { recursive: true }); }
 
 const DS_BASE = 'https://api.deepseek.com';
 const SF_BASE = 'https://api.siliconflow.cn/v1';
@@ -47,9 +47,9 @@ const IS_ASST_Q_RE = /(assistant|recommend|suggest|advice|tips\b|recipe|wrote|ex
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 function sha1(s) { return crypto.createHash('sha1').update(String(s || '')).digest('hex'); }
 function loadKeys() {
-  const sec = JSON.parse(fs.readFileSync(path.join(process.env.APPDATA || '', 'yanghua', 'secret.json'), 'utf8'));
-  const dec = v => String(v || '').startsWith('enc:1:') ? Buffer.from(String(v).slice(6), 'base64').toString('utf8') : String(v || '');
-  return { dsKey: process.env.DEEPSEEK_API_KEY || dec(sec.apiKey), sfKey: process.env.SILICONFLOW_API_KEY || dec(sec.embedApiKey) };
+  const dsKey = process.env.DEEPSEEK_API_KEY || '';
+  const sfKey = process.env.SILICONFLOW_API_KEY || '';
+  return { dsKey, sfKey };
 }
 function normalizeVec(arr) {
   let n2 = 0; for (let i = 0; i < arr.length; i++) n2 += arr[i] * arr[i];
@@ -287,7 +287,33 @@ async function runPool(items, conc, fn) {
 }
 
 async function main() {
+  if (IS_DRY_RUN) {
+    const manPath = fs.existsSync(DATA_PATH)
+      ? DATA_PATH
+      : path.join(ROOT, 'open_benchmarks', 'prospective_personamem_v2_dense_200', 'prospective_200_manifest.json');
+    const manifest = JSON.parse(fs.readFileSync(manPath, 'utf8'));
+    const items = manifest.items || [];
+    const chatsExist = fs.existsSync(CHAT_DIR) ? fs.readdirSync(CHAT_DIR).filter(f => f.endsWith('.json')).length : 0;
+    const guardHits = items.filter(it => it.query ? IS_ASST_Q_RE.test(it.query) : Boolean(it.is_asst_recall_trigger)).length;
+    console.log(JSON.stringify({
+      mode: 'dry-run',
+      manifest_path: path.relative(ROOT, manPath),
+      hf_repo: manifest.hf_repo,
+      hf_sha: manifest.hf_sha,
+      seed: manifest.seed,
+      items: items.length,
+      local_chats_present: chatsExist,
+      budget_tokens: BUDGET_TOK,
+      is_asst_recall_guard_triggers: guardHits,
+      sample_item0_id: items[0] ? items[0].id : null,
+      note: chatsExist < items.length
+        ? 'Run reconstruct_personamem_v2_200.py to rebuild prospective_200_clean.json and fetch raw HF chats before live API execution.'
+        : 'All chats present; set DEEPSEEK_API_KEY and SILICONFLOW_API_KEY to execute live evaluation.'
+    }, null, 2));
+    return;
+  }
   const { dsKey, sfKey } = loadKeys();
+  if (!dsKey || !sfKey) throw new Error('Set DEEPSEEK_API_KEY and SILICONFLOW_API_KEY environment variables before running live evaluation (or pass --dry-run for zero-cost verification).');
   const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
   const textMap = new Map();
   const SESS_SIZE = 10; // 10 turns per session (~23 sessions per 32k persona history)

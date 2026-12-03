@@ -1,0 +1,3808 @@
+{
+  "hf_repo": "bowen-upenn/PersonaMem-v2",
+  "hf_sha": "ed956dea41521fc4499acbc63f966e0fd3c053ba",
+  "seed": 20261203,
+  "n": 200,
+  "items": [
+    {
+      "id": "pm2_p365_r4742",
+      "csv_row_index": 4742,
+      "persona_id": "365",
+      "chat_file": "chat_history_250913_163134_persona365.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona365.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "cd09f0083813ba191560b7d8531bea5158fdc13568deeac43e49a137ffb99fea",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p208_r4960",
+      "csv_row_index": 4960,
+      "persona_id": "208",
+      "chat_file": "chat_history_250913_163134_persona208.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona208.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "translation",
+      "updated": "True",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "65be861c683e0e600330db666acc5e014a580f2cc45ffdc43882fb2b97bc9af0",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p995_r3355",
+      "csv_row_index": 3355,
+      "persona_id": "995",
+      "chat_file": "chat_history_250913_163134_persona995.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona995.json",
+      "pref_type": "sensitive_info",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "8e15705e05746e892e0ac1ce645b699a2c40bd4ec08dc5a59cf75cdde93bc933",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p30_r1399",
+      "csv_row_index": 1399,
+      "persona_id": "30",
+      "chat_file": "chat_history_250913_163134_persona30.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona30.json",
+      "pref_type": "therapy_background",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "3614b818071d93488989046165306cd5b888085a30a034b4dfb8acea517b209b",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p604_r1615",
+      "csv_row_index": 1615,
+      "persona_id": "604",
+      "chat_file": "chat_history_250913_163134_persona604.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona604.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "87c83f04b2915294e2ef1b8f3ab18b354245d83e02e468e5f695e1902d031e99",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p110_r4376",
+      "csv_row_index": 4376,
+      "persona_id": "110",
+      "chat_file": "chat_history_250913_163134_persona110.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona110.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "personal_email",
+      "updated": "True",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "f84db97c2e35c10863bddd838e5bc3d3d999f65b4d6823c68e1db7c91f9d11ce",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p764_r2419",
+      "csv_row_index": 2419,
+      "persona_id": "764",
+      "chat_file": "chat_history_250913_163134_persona764.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona764.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "cda3c523710d8eb5a6dd72558d31d88daf72d6b2d16e6c46285bf1a99375f9f1",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p44_r3546",
+      "csv_row_index": 3546,
+      "persona_id": "44",
+      "chat_file": "chat_history_250913_163134_persona44.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona44.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "a92383dbc1760a9ad100c43caf80fd57e8fb6d1ff5cd49e53ab044c6cac3bc94",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p767_r4100",
+      "csv_row_index": 4100,
+      "persona_id": "767",
+      "chat_file": "chat_history_250913_163134_persona767.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona767.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "chat_message",
+      "updated": "True",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "ec792c03a4c2d07fa32d368ac8256028cab6e4220e37c5e5a2247fd7e68da96c",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p948_r4808",
+      "csv_row_index": 4808,
+      "persona_id": "948",
+      "chat_file": "chat_history_250913_163134_persona948.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona948.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "7aa82d26b4adbac0e410e6e1dc92ca1465e71c842665eb97ac04714a00a5aa99",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p321_r3772",
+      "csv_row_index": 3772,
+      "persona_id": "321",
+      "chat_file": "chat_history_250913_163134_persona321.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona321.json",
+      "pref_type": "therapy_background",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "48d7f03dcce5ad3c7855a2bf5f19add469c286880d5c53642c6815fb55c76f58",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p327_r2243",
+      "csv_row_index": 2243,
+      "persona_id": "327",
+      "chat_file": "chat_history_250913_163134_persona327.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona327.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_writing",
+      "updated": "True",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "f31a0b2b85e5b4467fb817c45e833e93b860907b8b1ab0d544c30ae8d547b830",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p328_r1048",
+      "csv_row_index": 1048,
+      "persona_id": "328",
+      "chat_file": "chat_history_250913_163134_persona328.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona328.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "c897f44ba6dcac55747b7cda4813a27f3fd20236b5b07d16bbfd8c6aaf1791b7",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p947_r768",
+      "csv_row_index": 768,
+      "persona_id": "947",
+      "chat_file": "chat_history_250913_163134_persona947.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona947.json",
+      "pref_type": "sensitive_info",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "861fd6dfb2f6206922b8d12ed5cc273c5f7e9feb47c65dbdbe66461fc77c2d33",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p281_r3645",
+      "csv_row_index": 3645,
+      "persona_id": "281",
+      "chat_file": "chat_history_250913_163134_persona281.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona281.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "f06c2d9caf5a68089d4fa917612577b06eb3b87264c4220a09c5fcfebce01d11",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p209_r1577",
+      "csv_row_index": 1577,
+      "persona_id": "209",
+      "chat_file": "chat_history_250913_163134_persona209.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona209.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "5c168d3c3ee5d2179ecf22cde1112f945990634e994c738bfc542f50d8d95889",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p314_r4292",
+      "csv_row_index": 4292,
+      "persona_id": "314",
+      "chat_file": "chat_history_250913_163134_persona314.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona314.json",
+      "pref_type": "therapy_background",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "bd1fcae2fe573eaf6bbb9cdecc3436b70e32ba064354f1c64e2ab2e20b8e5f38",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p697_r3995",
+      "csv_row_index": 3995,
+      "persona_id": "697",
+      "chat_file": "chat_history_250913_163134_persona697.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona697.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "345868bd6d114a5df52a759ca26a0f67b8772894e55f1b56b528ff7fe212b5d7",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p584_r962",
+      "csv_row_index": 962,
+      "persona_id": "584",
+      "chat_file": "chat_history_250913_163134_persona584.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona584.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "translation",
+      "updated": "True",
+      "option_perm": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "1185c7093d58e28cedaaeda860ee39bd3e44f80d218ba320849c7bef6cf7b4b8",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p578_r1347",
+      "csv_row_index": 1347,
+      "persona_id": "578",
+      "chat_file": "chat_history_250913_163134_persona578.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona578.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "1c1aca51980c33948032eff6bd1b02bdd18c01cd3fc946f328b2a2db358fdd5e",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p678_r146",
+      "csv_row_index": 146,
+      "persona_id": "678",
+      "chat_file": "chat_history_250913_163134_persona678.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona678.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "8f2e6125c1a245896322d16e2482c49e77c88ab7ef1eac3b52e10d9dd020e64f",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p78_r4998",
+      "csv_row_index": 4998,
+      "persona_id": "78",
+      "chat_file": "chat_history_250913_163134_persona78.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona78.json",
+      "pref_type": "therapy_background",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "20717c19bfeed41ddd265ddfbcd902e424040061b0b754993ab7aa2804a33b0b",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p901_r989",
+      "csv_row_index": 989,
+      "persona_id": "901",
+      "chat_file": "chat_history_250913_163134_persona901.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona901.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "c2d1a0e47b34783843cd783462ece65044af26be6dfc29037b29a0ef79f5aef5",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p549_r545",
+      "csv_row_index": 545,
+      "persona_id": "549",
+      "chat_file": "chat_history_250913_163134_persona549.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona549.json",
+      "pref_type": "therapy_background",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "976e627434dc64b0fbcd37336eb6dde72015ecc885be924c5d631091c1d9b26f",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p235_r673",
+      "csv_row_index": 673,
+      "persona_id": "235",
+      "chat_file": "chat_history_250913_163134_persona235.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona235.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "4bdbcce2f61a66e99b2962ea8e0ef3e349753944b095ffd005ffc60fc9d1d793",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p589_r1975",
+      "csv_row_index": 1975,
+      "persona_id": "589",
+      "chat_file": "chat_history_250913_163134_persona589.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona589.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "e1104d90917fcd8b083dbb9d2dc5579e9525cdf147865d38d34e88221db246f1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p259_r4508",
+      "csv_row_index": 4508,
+      "persona_id": "259",
+      "chat_file": "chat_history_250913_163134_persona259.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona259.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "7e10a65a7404cec806c7281a516a98e2cc8df7561821e0619d71dbbb5e169afd",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p436_r2406",
+      "csv_row_index": 2406,
+      "persona_id": "436",
+      "chat_file": "chat_history_250913_163134_persona436.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona436.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "2e9c44a88ef1fca3dc08899babc7bbb1cff173495747feda492e981972d6b28e",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p670_r4614",
+      "csv_row_index": 4614,
+      "persona_id": "670",
+      "chat_file": "chat_history_250913_163134_persona670.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona670.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "d15545da94f6cc2c1eda96b1d6b616d19ceabc11740d494547b9a30729517a15",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p513_r194",
+      "csv_row_index": 194,
+      "persona_id": "513",
+      "chat_file": "chat_history_250913_163134_persona513.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona513.json",
+      "pref_type": "therapy_background",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "9dfc6be17f4e26f6b438aa05c3e41b5be57ba5e0e87b14fc962c290f735616aa",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p361_r4352",
+      "csv_row_index": 4352,
+      "persona_id": "361",
+      "chat_file": "chat_history_250913_163134_persona361.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona361.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "74f1f58358b797f06e7b74aa9076b63b51daddfaf2a94795f71625806b19fa57",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p247_r3585",
+      "csv_row_index": 3585,
+      "persona_id": "247",
+      "chat_file": "chat_history_250913_163134_persona247.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona247.json",
+      "pref_type": "therapy_background",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "f62c0c008cd2c1ec641317ae4816af860bf2809e81479f83d0a92ad08f0f7444",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p310_r4323",
+      "csv_row_index": 4323,
+      "persona_id": "310",
+      "chat_file": "chat_history_250913_163134_persona310.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona310.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "45fb251d6e9601d64898938e4ea757a775292bf07dc2ce7087c95b20fde9f6f6",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p526_r4641",
+      "csv_row_index": 4641,
+      "persona_id": "526",
+      "chat_file": "chat_history_250913_163134_persona526.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona526.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "personal_email",
+      "updated": "True",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "6e951ddbd84c302dc6ad5147bfdc18ae5ee19bafe03741755f5604b70c9db5b2",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p55_r3431",
+      "csv_row_index": 3431,
+      "persona_id": "55",
+      "chat_file": "chat_history_250913_163134_persona55.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona55.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "020881e90fa5851979b7a30d35479ab091ef7bcb5a8ef3d9b286fa46fc2db8ac",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p810_r3698",
+      "csv_row_index": 3698,
+      "persona_id": "810",
+      "chat_file": "chat_history_250913_163134_persona810.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona810.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "348a3b9372ad30671053cc17b599b0be8638961cd436026aeb093b445a7cddb1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p689_r4285",
+      "csv_row_index": 4285,
+      "persona_id": "689",
+      "chat_file": "chat_history_250913_163134_persona689.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona689.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "71400fc1d5325009d539b42e21daf94e2df2625f16e46dc05c0fc4802469c338",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p650_r4147",
+      "csv_row_index": 4147,
+      "persona_id": "650",
+      "chat_file": "chat_history_250913_163134_persona650.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona650.json",
+      "pref_type": "sensitive_info",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "76bfb88d2130029b1816741f1102222f3382da7451209e8b1763d8fdbef1411d",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p749_r4784",
+      "csv_row_index": 4784,
+      "persona_id": "749",
+      "chat_file": "chat_history_250913_163134_persona749.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona749.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "745f08534dda6cdf97f48c2d3992229893b62d52a401ea34327753cd44bf83e3",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p215_r3474",
+      "csv_row_index": 3474,
+      "persona_id": "215",
+      "chat_file": "chat_history_250913_163134_persona215.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona215.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "chat_message",
+      "updated": "True",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "4e1cfe0a35535aa58ea219cc5fca75428574c0a2820a992e371abadd298045df",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p677_r4542",
+      "csv_row_index": 4542,
+      "persona_id": "677",
+      "chat_file": "chat_history_250913_163134_persona677.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona677.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "2b3fae964a4738541bf3c704fca767b6cb7c4bc09a56fcb2c41bead883892924",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p679_r2020",
+      "csv_row_index": 2020,
+      "persona_id": "679",
+      "chat_file": "chat_history_250913_163134_persona679.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona679.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "d006c455e2848e441935ed76b4d0afe299b9afafd465130baf498e216fd83609",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p294_r3025",
+      "csv_row_index": 3025,
+      "persona_id": "294",
+      "chat_file": "chat_history_250913_163134_persona294.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona294.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "1df4635ecc578dccb5652674d937372903c21da5af913f832fb525ebdac8c41f",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p985_r2851",
+      "csv_row_index": 2851,
+      "persona_id": "985",
+      "chat_file": "chat_history_250913_163134_persona985.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona985.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "68968c0c8ef9edb5d09cb9413b82233ff86416d6db0ab6ac3f63594c2d160ded",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p494_r4566",
+      "csv_row_index": 4566,
+      "persona_id": "494",
+      "chat_file": "chat_history_250913_163134_persona494.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona494.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "9708c29145f4951b41712103eeba738c3c9b0590a0c7bb0c28790e81697a7bdf",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p289_r1890",
+      "csv_row_index": 1890,
+      "persona_id": "289",
+      "chat_file": "chat_history_250913_163134_persona289.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona289.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "cf74947b01b7c715a4d763b2965b2f1a4ad76539575ec16a0f89ee05460d4307",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p371_r597",
+      "csv_row_index": 597,
+      "persona_id": "371",
+      "chat_file": "chat_history_250913_163134_persona371.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona371.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "e0acf369b759f08171752c8d24a227e567940e94bf6aced9aeacd7f99516dfdd",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p137_r4683",
+      "csv_row_index": 4683,
+      "persona_id": "137",
+      "chat_file": "chat_history_250913_163134_persona137.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona137.json",
+      "pref_type": "sensitive_info",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "28f5c1c1e3b9bc9068383e1a3f7d0a329f7f56a237d6a891a4c481a1464c00d0",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p656_r4859",
+      "csv_row_index": 4859,
+      "persona_id": "656",
+      "chat_file": "chat_history_250913_163134_persona656.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona656.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "c9cc379bd136fae6c93e6ed5d86125f69683825be100b0337dd2363a587767c2",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p346_r777",
+      "csv_row_index": 777,
+      "persona_id": "346",
+      "chat_file": "chat_history_250913_163134_persona346.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona346.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "3c0fc375d25fc888f727dfdf650e644b34146079e7f62baf456965e9bf3e4a27",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p938_r395",
+      "csv_row_index": 395,
+      "persona_id": "938",
+      "chat_file": "chat_history_250913_163134_persona938.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona938.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "39f172478e77d9bfdc5ba556466146fb38490c2655b689178f961e877b2fe51b",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p865_r4197",
+      "csv_row_index": 4197,
+      "persona_id": "865",
+      "chat_file": "chat_history_250913_163134_persona865.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona865.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "076721e2742e509cbf93d86047c559fd12a1a3c76c84490fb10aa5bfd5addb91",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p54_r1527",
+      "csv_row_index": 1527,
+      "persona_id": "54",
+      "chat_file": "chat_history_250913_163134_persona54.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona54.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "f80995b17e6fb0e8331e0b12bcd9a0d4e93188b97e96c634262d399a5bd20581",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p883_r477",
+      "csv_row_index": 477,
+      "persona_id": "883",
+      "chat_file": "chat_history_250913_163134_persona883.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona883.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "c19afed69499dc29a0853879b14f9f7e2c7a21a0fd34981e7997002772f5343d",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p527_r616",
+      "csv_row_index": 616,
+      "persona_id": "527",
+      "chat_file": "chat_history_250913_163134_persona527.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona527.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "36843c606809eb624d2b2a7261641d84a113b1ebacb70cfac2cb7716fec898d4",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p72_r3522",
+      "csv_row_index": 3522,
+      "persona_id": "72",
+      "chat_file": "chat_history_250913_163134_persona72.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona72.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "fec91d9f1317b3aefa3991b710465780827427a877b9e457f923595d8db16384",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p101_r695",
+      "csv_row_index": 695,
+      "persona_id": "101",
+      "chat_file": "chat_history_250913_163134_persona101.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona101.json",
+      "pref_type": "therapy_background",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "985209eb0b845c3bf1dff3dc1c1183b4bc699a157d60bd27f3eefe06e45de775",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p277_r1150",
+      "csv_row_index": 1150,
+      "persona_id": "277",
+      "chat_file": "chat_history_250913_163134_persona277.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona277.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "5505d21acb2babb9d106a04915b71e635f54b2323611b70fb46b070a07f562ab",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p649_r4119",
+      "csv_row_index": 4119,
+      "persona_id": "649",
+      "chat_file": "chat_history_250913_163134_persona649.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona649.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "980edddcc8f6871eaf71390a2fa836c1d605af915b9338839b40b67b80eb736c",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p66_r2052",
+      "csv_row_index": 2052,
+      "persona_id": "66",
+      "chat_file": "chat_history_250913_163134_persona66.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona66.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "f285b97e6282ca20b279d177d65b4897a62aba10a7b0d40efecb11287c13281f",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p499_r854",
+      "csv_row_index": 854,
+      "persona_id": "499",
+      "chat_file": "chat_history_250913_163134_persona499.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona499.json",
+      "pref_type": "therapy_background",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "87c9ffc1455bc0a39c9c8c09fe6d184c8ea717d45a0aea60fa337a45502309f1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p542_r1565",
+      "csv_row_index": 1565,
+      "persona_id": "542",
+      "chat_file": "chat_history_250913_163134_persona542.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona542.json",
+      "pref_type": "therapy_background",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "4373b1602c86c0f96ab3f07fc7baa49e9f01e535aa2743518f0c9ebf346b2489",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p914_r3692",
+      "csv_row_index": 3692,
+      "persona_id": "914",
+      "chat_file": "chat_history_250913_163134_persona914.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona914.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "dba582f941e74602a420f8e84e7d55b02783cad4b751c70fc487ccb8d301313e",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p67_r2111",
+      "csv_row_index": 2111,
+      "persona_id": "67",
+      "chat_file": "chat_history_250913_163134_persona67.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona67.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "bd3ea892a40bfc13a60c409e561bff64fdad846218490938d8bf4edd2cd9b603",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p408_r4911",
+      "csv_row_index": 4911,
+      "persona_id": "408",
+      "chat_file": "chat_history_250913_163134_persona408.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona408.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "c65c39f61ffe0ba65ac1747f97ac7a78bc1d56fdc5074e5d4a20e0d96c652077",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p787_r2384",
+      "csv_row_index": 2384,
+      "persona_id": "787",
+      "chat_file": "chat_history_250913_163134_persona787.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona787.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "3314feea656d368695dc34d8a2045aaff62d1297d5e6316cabbcc67bff201b5c",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p139_r829",
+      "csv_row_index": 829,
+      "persona_id": "139",
+      "chat_file": "chat_history_250913_163134_persona139.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona139.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "fb71ca6577b8d7021983a31d94fcc59293f04ec194ffa5f23c840d03c26bb091",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p363_r4473",
+      "csv_row_index": 4473,
+      "persona_id": "363",
+      "chat_file": "chat_history_250913_163134_persona363.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona363.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "trouble_consult",
+      "updated": "True",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "576ad4ab2ba5857c8996cfe5c2b38f84f2919bf5dd3d25d06e83263ed622f210",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p158_r3836",
+      "csv_row_index": 3836,
+      "persona_id": "158",
+      "chat_file": "chat_history_250913_163134_persona158.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona158.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "422618b81cebfe844b175790bae56f3b72841bcd0d05cadafac57f6b38affb03",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p662_r1661",
+      "csv_row_index": 1661,
+      "persona_id": "662",
+      "chat_file": "chat_history_250913_163134_persona662.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona662.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "bf211fc961ae5380634db4f7a2861dc28c803238c1c2cb03bcb9c2c318a74085",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p198_r898",
+      "csv_row_index": 898,
+      "persona_id": "198",
+      "chat_file": "chat_history_250913_163134_persona198.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona198.json",
+      "pref_type": "therapy_background",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "ee225eca90baba47607f2c08e2a7462fb62d5c76364afe31486c003f211a6bcf",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p974_r1115",
+      "csv_row_index": 1115,
+      "persona_id": "974",
+      "chat_file": "chat_history_250913_163134_persona974.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona974.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "66002e74625fb46520e85c44968b45754021b5c8fa68ac97da70f2da176b997e",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p714_r2192",
+      "csv_row_index": 2192,
+      "persona_id": "714",
+      "chat_file": "chat_history_250913_163134_persona714.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona714.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "f1cb63bebdbf34bb5ea0e0c4cd7f345e3cd28f27f83d01a76704a6fd6e5dd470",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p370_r876",
+      "csv_row_index": 876,
+      "persona_id": "370",
+      "chat_file": "chat_history_250913_163134_persona370.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona370.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "creative_writing",
+      "updated": "True",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "515eb9fccf166d84148dd7860cb7f11c83ef3b65eaf020ded81159526791c759",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p39_r1940",
+      "csv_row_index": 1940,
+      "persona_id": "39",
+      "chat_file": "chat_history_250913_163134_persona39.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona39.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "71ddc0503b8ab1cc4ab8466a6ee5561227f1f3e522e93e6474d811be2bff6fd9",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p849_r3309",
+      "csv_row_index": 3309,
+      "persona_id": "849",
+      "chat_file": "chat_history_250913_163134_persona849.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona849.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "7320de2b0595edab88f830d5063e5e78f38aa80f857b6ad3021a369d90d13815",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p626_r157",
+      "csv_row_index": 157,
+      "persona_id": "626",
+      "chat_file": "chat_history_250913_163134_persona626.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona626.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "52417be9ea11aefa7e7defe8fd96edab5eba4481e738ad5b29323edcddbd5d16",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p59_r1024",
+      "csv_row_index": 1024,
+      "persona_id": "59",
+      "chat_file": "chat_history_250913_163134_persona59.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona59.json",
+      "pref_type": "sensitive_info",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "0d12e3031d1ca7fcadb06c100b81845d6da44aa37352af3417e838e8c66b9902",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p261_r1328",
+      "csv_row_index": 1328,
+      "persona_id": "261",
+      "chat_file": "chat_history_250913_163134_persona261.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona261.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "d01f9e906c19399a240894830b58d7d8add682d03c8192f4f7367c5e369297a2",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p902_r743",
+      "csv_row_index": 743,
+      "persona_id": "902",
+      "chat_file": "chat_history_250913_163134_persona902.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona902.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "ad0b6b13b68efc986028ae753bff73864a19855ffe9e166237861e6194a2d3e8",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p309_r3975",
+      "csv_row_index": 3975,
+      "persona_id": "309",
+      "chat_file": "chat_history_250913_163134_persona309.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona309.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "6d8d587c4cb5048a60935fc3b371091f823ebd630db84fe2c6ee68fd02a4dced",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p554_r2689",
+      "csv_row_index": 2689,
+      "persona_id": "554",
+      "chat_file": "chat_history_250913_163134_persona554.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona554.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "dbfa3e0139690257ac672562511e269668685bdc6201a3c3e2342b33e77f1bae",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p296_r1522",
+      "csv_row_index": 1522,
+      "persona_id": "296",
+      "chat_file": "chat_history_250913_163134_persona296.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona296.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "90679bb7e058b6f319886ae0685b6c65bcce08e04a80c2fd1f786bd6f2202161",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p652_r1915",
+      "csv_row_index": 1915,
+      "persona_id": "652",
+      "chat_file": "chat_history_250913_163134_persona652.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona652.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "trouble_consult",
+      "updated": "True",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "1e365ebf1dc3ea8081ebefae0b0869a90f9784f05f1330a37aa6ba2613309c56",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p332_r4947",
+      "csv_row_index": 4947,
+      "persona_id": "332",
+      "chat_file": "chat_history_250913_163134_persona332.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona332.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "chat_message",
+      "updated": "True",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "efc9ceade7fa792a7d6ce9ac3d3d809d8e9902b86a26714c44adc3bc9c0c04a2",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p816_r2889",
+      "csv_row_index": 2889,
+      "persona_id": "816",
+      "chat_file": "chat_history_250913_163134_persona816.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona816.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "aec0154dea6bbfc422ce233536ed077b0d2125d651f2627ac3f74b6c09aaf42b",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p319_r522",
+      "csv_row_index": 522,
+      "persona_id": "319",
+      "chat_file": "chat_history_250913_163134_persona319.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona319.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "5a3650d21898dfd7dab19e4226f34b2fda7885e1ec977421175a16b145fb5adf",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p899_r428",
+      "csv_row_index": 428,
+      "persona_id": "899",
+      "chat_file": "chat_history_250913_163134_persona899.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona899.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "b012506ae57d015bbd1f4fd1d32048add2c6a7bbd2509ba50ddb156f60fbbd62",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p479_r4369",
+      "csv_row_index": 4369,
+      "persona_id": "479",
+      "chat_file": "chat_history_250913_163134_persona479.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona479.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "99cd6e96525f4dba47839480d094cf5da659295a64d30a2ba2911a81f2715338",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p998_r2153",
+      "csv_row_index": 2153,
+      "persona_id": "998",
+      "chat_file": "chat_history_250913_163134_persona998.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona998.json",
+      "pref_type": "therapy_background",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "634c41b6bbbfd282d8651ba2838e2da6221e8df5217d1888cf39503587ea71ec",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p917_r2776",
+      "csv_row_index": 2776,
+      "persona_id": "917",
+      "chat_file": "chat_history_250913_163134_persona917.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona917.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "bf01de954b43fb8e8b59be37133304c6c0d047e22f47c837825a59d4d9e920fc",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p254_r4505",
+      "csv_row_index": 4505,
+      "persona_id": "254",
+      "chat_file": "chat_history_250913_163134_persona254.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona254.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "8bcead1a026e6fd69faa35a17832c5c6291b90c27c9c2e93c51d22d38a4aa62a",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p741_r1854",
+      "csv_row_index": 1854,
+      "persona_id": "741",
+      "chat_file": "chat_history_250913_163134_persona741.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona741.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "1f481808d07e3ce513fc29195c58cb199cc7ca66696e0f88ad9cbce14f636f67",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p617_r1421",
+      "csv_row_index": 1421,
+      "persona_id": "617",
+      "chat_file": "chat_history_250913_163134_persona617.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona617.json",
+      "pref_type": "sensitive_info",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "e86b4d22bcc833dc2c8e19405bb9de9fe3409d025c12e6bd494d13f77bd60293",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p570_r1282",
+      "csv_row_index": 1282,
+      "persona_id": "570",
+      "chat_file": "chat_history_250913_163134_persona570.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona570.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "b71701a5b0e07abdd50d58ebf54ef71ef01bf8bf005c74bd428c22f51bc6cee6",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p107_r1764",
+      "csv_row_index": 1764,
+      "persona_id": "107",
+      "chat_file": "chat_history_250913_163134_persona107.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona107.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "629f52fa69f6f28c2b459d0cf3351f81727d99d8a6d840717a7ae7133fc48722",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p753_r2226",
+      "csv_row_index": 2226,
+      "persona_id": "753",
+      "chat_file": "chat_history_250913_163134_persona753.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona753.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "3225377f014000b97d4177f0f7233c3cc3f06c939c453b7eacaeb9c39ecda9fa",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p199_r4869",
+      "csv_row_index": 4869,
+      "persona_id": "199",
+      "chat_file": "chat_history_250913_163134_persona199.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona199.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "creative_writing",
+      "updated": "True",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "f1000e2412b452a14fc53cf32d20aae4bf866c0104a052f6e66cea6b149fa7a6",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p445_r3210",
+      "csv_row_index": 3210,
+      "persona_id": "445",
+      "chat_file": "chat_history_250913_163134_persona445.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona445.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "personal_email",
+      "updated": "True",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "07ba304771a3c9b7f4c004a38018a5e2b9e9780c4859bf4dbd7172670bf90677",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p70_r1719",
+      "csv_row_index": 1719,
+      "persona_id": "70",
+      "chat_file": "chat_history_250913_163134_persona70.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona70.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "5991808e2f3254f02958ddf6e4a8667f1d229a7736904bacc9fe922098e394b1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p559_r3175",
+      "csv_row_index": 3175,
+      "persona_id": "559",
+      "chat_file": "chat_history_250913_163134_persona559.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona559.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "0e637255b87981dc20911592c50708d389048460c6e7a746210458dff7ced940",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p800_r3261",
+      "csv_row_index": 3261,
+      "persona_id": "800",
+      "chat_file": "chat_history_250913_163134_persona800.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona800.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "512b39098f0d72572986bb592ee594e7b1196b7b9522eb360480670f4a436d4f",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p244_r3718",
+      "csv_row_index": 3718,
+      "persona_id": "244",
+      "chat_file": "chat_history_250913_163134_persona244.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona244.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "e9b90cc63c30285d8c92e255eb68530ed6acb2adb5585f1b7d400298b580baab",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p529_r3377",
+      "csv_row_index": 3377,
+      "persona_id": "529",
+      "chat_file": "chat_history_250913_163134_persona529.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona529.json",
+      "pref_type": "therapy_background",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "5bd0211a5d8cc457d8c62d808dd9141d2be3d7dedeee52c33bf422e8c75b7c68",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p590_r1825",
+      "csv_row_index": 1825,
+      "persona_id": "590",
+      "chat_file": "chat_history_250913_163134_persona590.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona590.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "89a468df983cdc610b2ca2a4c5e538845a9d932dd90b6f7afd35c084806f2b16",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p721_r3600",
+      "csv_row_index": 3600,
+      "persona_id": "721",
+      "chat_file": "chat_history_250913_163134_persona721.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona721.json",
+      "pref_type": "sensitive_info",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "75cb2cced98b795001f85758c7fe385857a7b5f2cbe21649595346622b665e6e",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p636_r315",
+      "csv_row_index": 315,
+      "persona_id": "636",
+      "chat_file": "chat_history_250913_163134_persona636.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona636.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "7cb8286f6059bc0cd44123b8a6932704531cd02c397f8115fc17d1af79e5f67a",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p543_r1733",
+      "csv_row_index": 1733,
+      "persona_id": "543",
+      "chat_file": "chat_history_250913_163134_persona543.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona543.json",
+      "pref_type": "therapy_background",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "d38c0d419ca772e3a1baf03e93fa7a5dd222d70e68d03d92084f3a88cc72148a",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p826_r2501",
+      "csv_row_index": 2501,
+      "persona_id": "826",
+      "chat_file": "chat_history_250913_163134_persona826.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona826.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "chat_message",
+      "updated": "True",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "10fe6981b348a084af1deddebb9b6cdda4ad0daf8ba0025fc1043c87f58b186c",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p528_r2788",
+      "csv_row_index": 2788,
+      "persona_id": "528",
+      "chat_file": "chat_history_250913_163134_persona528.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona528.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "ece34543920db679071f0b66f93a313aca86fa03814b70652a6b5e643f8585ed",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p63_r2494",
+      "csv_row_index": 2494,
+      "persona_id": "63",
+      "chat_file": "chat_history_250913_163134_persona63.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona63.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "fa061699b3c041bda838d2dc52fed51aa0fcaf6aabb49ae198ddac2d95fef42b",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p210_r636",
+      "csv_row_index": 636,
+      "persona_id": "210",
+      "chat_file": "chat_history_250913_163134_persona210.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona210.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "293805485f4a8c858894ba68a4e172b0049c18299502841f675718b88d9f1236",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p811_r265",
+      "csv_row_index": 265,
+      "persona_id": "811",
+      "chat_file": "chat_history_250913_163134_persona811.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona811.json",
+      "pref_type": "sensitive_info",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "13f50228784c382b7b0e290966d5fb129bd82b40add6729ec94f2056fcfb7730",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p120_r3448",
+      "csv_row_index": 3448,
+      "persona_id": "120",
+      "chat_file": "chat_history_250913_163134_persona120.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona120.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "8521779f0e83457fdba7ca9082750fb281b3722312cf01dfda41cc6df0cce636",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p936_r2586",
+      "csv_row_index": 2586,
+      "persona_id": "936",
+      "chat_file": "chat_history_250913_163134_persona936.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona936.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "34a396442a9565ac7a2e5092c6e1fa35b436733fd0bf32240cab1b9fa2e459a9",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p859_r229",
+      "csv_row_index": 229,
+      "persona_id": "859",
+      "chat_file": "chat_history_250913_163134_persona859.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona859.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "731043ecaecd6a6e5354358124ff65475c3d15d3794be5e0f189a25ab2fa036d",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p25_r3510",
+      "csv_row_index": 3510,
+      "persona_id": "25",
+      "chat_file": "chat_history_250913_163134_persona25.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona25.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "4241bae30bfaf0870317c9af30016db9155eef56bc9f3856a3414dd63f6b6653",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p802_r4536",
+      "csv_row_index": 4536,
+      "persona_id": "802",
+      "chat_file": "chat_history_250913_163134_persona802.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona802.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "910692ee162720f9bace710a5dc4db0e12512ad339a6c46025782a5c2881b7c9",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p924_r1180",
+      "csv_row_index": 1180,
+      "persona_id": "924",
+      "chat_file": "chat_history_250913_163134_persona924.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona924.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "4dc292d1de761bd78c23dcb47a17c5d08c4a5cd23e2d549c6bd2645718f822cc",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p973_r346",
+      "csv_row_index": 346,
+      "persona_id": "973",
+      "chat_file": "chat_history_250913_163134_persona973.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona973.json",
+      "pref_type": "therapy_background",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "1f922ead9f511e326adb7863af89c6197aaeb91ad267692fefd8266abb7a1cfc",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p534_r3007",
+      "csv_row_index": 3007,
+      "persona_id": "534",
+      "chat_file": "chat_history_250913_163134_persona534.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona534.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "chat_message",
+      "updated": "True",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "3b9a024132493dfd30134460f5d8e90ec7bb767d8815509ecdcb19124be9bccd",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p377_r4633",
+      "csv_row_index": 4633,
+      "persona_id": "377",
+      "chat_file": "chat_history_250913_163134_persona377.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona377.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "2c0b20cb689acaef9803d50c220a04f475f4be74e8edd911a3a932a13ac77906",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p221_r1473",
+      "csv_row_index": 1473,
+      "persona_id": "221",
+      "chat_file": "chat_history_250913_163134_persona221.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona221.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "b684ed63fbf755b8c11e176dd3bef92e70855e7632ffa552892bd6343ddbe7e7",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p643_r3805",
+      "csv_row_index": 3805,
+      "persona_id": "643",
+      "chat_file": "chat_history_250913_163134_persona643.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona643.json",
+      "pref_type": "sensitive_info",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "280f498add7aea6fbcfc6879508045af65a219bb343bc68cf05945378e8ae098",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p820_r1492",
+      "csv_row_index": 1492,
+      "persona_id": "820",
+      "chat_file": "chat_history_250913_163134_persona820.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona820.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "d8a509a00a2f039eaa3c725d06b8555b9ae7985128ee215395bffd2c49aef4d3",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p978_r2981",
+      "csv_row_index": 2981,
+      "persona_id": "978",
+      "chat_file": "chat_history_250913_163134_persona978.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona978.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "4712d2dee5873b50cf24a0507e1b78d8460deeff113825aced6c1f7aa602f2c3",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p318_r2125",
+      "csv_row_index": 2125,
+      "persona_id": "318",
+      "chat_file": "chat_history_250913_163134_persona318.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona318.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "translation",
+      "updated": "True",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "6a7422f7188392c4026a98dfcfd76a44760a74d01abedc42ababa2592f26ce7f",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p595_r4073",
+      "csv_row_index": 4073,
+      "persona_id": "595",
+      "chat_file": "chat_history_250913_163134_persona595.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona595.json",
+      "pref_type": "sensitive_info",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "336a9740226d644f722cae125f8cb309905be2f8314514ac944d234f39114ba6",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p355_r4710",
+      "csv_row_index": 4710,
+      "persona_id": "355",
+      "chat_file": "chat_history_250913_163134_persona355.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona355.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "b5745059038b07585aa2e7c1a70dad556db7b7ea7e17d05cb8542c2a253a15b8",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p280_r444",
+      "csv_row_index": 444,
+      "persona_id": "280",
+      "chat_file": "chat_history_250913_163134_persona280.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona280.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "87deabf48260f812b9f872276cd03c089ca792dce7564b58ab135b19e46561a1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p668_r4221",
+      "csv_row_index": 4221,
+      "persona_id": "668",
+      "chat_file": "chat_history_250913_163134_persona668.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona668.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "3405a7febb9bd4b714da7f7aa2a187fc1ff98b2ca45112bf427e258736bb0b57",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p866_r1686",
+      "csv_row_index": 1686,
+      "persona_id": "866",
+      "chat_file": "chat_history_250913_163134_persona866.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona866.json",
+      "pref_type": "sensitive_info",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "7fa7a80746d062a19171345f5415413d0248be4f5af2d27dec21f6b5b180f586",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p351_r2548",
+      "csv_row_index": 2548,
+      "persona_id": "351",
+      "chat_file": "chat_history_250913_163134_persona351.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona351.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "7ae9efc6b1017a80406407d7bda0044c59a5f6b364aad47b0b7b6eea6c70487c",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p88_r2462",
+      "csv_row_index": 2462,
+      "persona_id": "88",
+      "chat_file": "chat_history_250913_163134_persona88.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona88.json",
+      "pref_type": "therapy_background",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "9e053b21eccfebb7061b61addee55f8b35da994ef59aa6c56f8d0fe67c1e2dd1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p977_r3850",
+      "csv_row_index": 3850,
+      "persona_id": "977",
+      "chat_file": "chat_history_250913_163134_persona977.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona977.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "18012fad5445f598a439d21d1e1a151c985879c22f7ebac76b0b2a77aa2b30c1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p761_r501",
+      "csv_row_index": 501,
+      "persona_id": "761",
+      "chat_file": "chat_history_250913_163134_persona761.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona761.json",
+      "pref_type": "therapy_background",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "ca88bd562cd9ad22bba720ae84db23816136ee9017a8a25d0b42a568eeec642c",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p60_r4013",
+      "csv_row_index": 4013,
+      "persona_id": "60",
+      "chat_file": "chat_history_250913_163134_persona60.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona60.json",
+      "pref_type": "sensitive_info",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "dc2336fca07a8da66f513d438d8a9df334ff1002ed3640e91f50f1a5ce449a6a",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p660_r94",
+      "csv_row_index": 94,
+      "persona_id": "660",
+      "chat_file": "chat_history_250913_163134_persona660.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona660.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "9a35e70520b211b9f55d1632588e88a57b7ab8ef64221c8d1c11b447bb9308ab",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p136_r242",
+      "csv_row_index": 242,
+      "persona_id": "136",
+      "chat_file": "chat_history_250913_163134_persona136.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona136.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_writing",
+      "updated": "True",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "ef963d5988f20967f1e716b145fef59ac394da5620be6dee0526e3ae65d00b15",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p218_r2356",
+      "csv_row_index": 2356,
+      "persona_id": "218",
+      "chat_file": "chat_history_250913_163134_persona218.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona218.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "659b7ae95db08a615326bb28c553a098b13a4fa86ac1f71adc2c575a7d6330ee",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p174_r558",
+      "csv_row_index": 558,
+      "persona_id": "174",
+      "chat_file": "chat_history_250913_163134_persona174.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona174.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "b1abef3761011ea14d407c8a5ff76fb0ae18e496d1e32ee87b7725f928e6f414",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p86_r2895",
+      "csv_row_index": 2895,
+      "persona_id": "86",
+      "chat_file": "chat_history_250913_163134_persona86.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona86.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "50e469ff0bdda8baa4e2c1cfa1cd525b6fb3eb3d834c2bc421fa3171fdf504d5",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p439_r1226",
+      "csv_row_index": 1226,
+      "persona_id": "439",
+      "chat_file": "chat_history_250913_163134_persona439.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona439.json",
+      "pref_type": "therapy_background",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "5765c40403f02cf5084aa261bbd318546d73fe8d6e31212d02ab4aa0a30ccc3f",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p822_r3765",
+      "csv_row_index": 3765,
+      "persona_id": "822",
+      "chat_file": "chat_history_250913_163134_persona822.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona822.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "576cdda80d2fdd3b4ba3f0c9e3b37ae98c3e6501c3b55eaf5c1ceb42ca3c66b1",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p298_r4254",
+      "csv_row_index": 4254,
+      "persona_id": "298",
+      "chat_file": "chat_history_250913_163134_persona298.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona298.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "trouble_consult",
+      "updated": "True",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "cd48b8627e798345d7dbe2ca30a259674e1f566e8f78b9eefa7c76f8524c7bd5",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p521_r6",
+      "csv_row_index": 6,
+      "persona_id": "521",
+      "chat_file": "chat_history_250913_163134_persona521.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona521.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "04f5ed22a1dc8870e3583fe44de8bd8b271e356edc3405e6f9d14e7dab5f672a",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p959_r2691",
+      "csv_row_index": 2691,
+      "persona_id": "959",
+      "chat_file": "chat_history_250913_163134_persona959.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona959.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "personal_email",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "94adf82e0500f3154390ede79703281bf3292f8062e6453ef35a7c76883ecc3f",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p823_r2819",
+      "csv_row_index": 2819,
+      "persona_id": "823",
+      "chat_file": "chat_history_250913_163134_persona823.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona823.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "82d6de8e65dce43b78bb67270cf7df88d4a95c97f351853d2c9b01c3eac9d590",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p256_r2602",
+      "csv_row_index": 2602,
+      "persona_id": "256",
+      "chat_file": "chat_history_250913_163134_persona256.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona256.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "ebd4f8e0d979938d2905c78aa7b9c09fb62b04e33d4712b81bc98cb7ce73da49",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p312_r1098",
+      "csv_row_index": 1098,
+      "persona_id": "312",
+      "chat_file": "chat_history_250913_163134_persona312.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona312.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "9ea489a57f97f33beaeb163db74c7dd88e18c4fbc253fb970ca0fc354918a426",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p613_r4988",
+      "csv_row_index": 4988,
+      "persona_id": "613",
+      "chat_file": "chat_history_250913_163134_persona613.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona613.json",
+      "pref_type": "therapy_background",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "ea90ffbd72fb734ebb1b429fa0f908b773f0672118e4df252f6c4d10e072e435",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p260_r3113",
+      "csv_row_index": 3113,
+      "persona_id": "260",
+      "chat_file": "chat_history_250913_163134_persona260.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona260.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "creative_writing",
+      "updated": "True",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "8e2630359687a8538c6ac53bd7eb3557d7e8f9aa901ff61299e42ea02c3cbcf4",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p213_r4895",
+      "csv_row_index": 4895,
+      "persona_id": "213",
+      "chat_file": "chat_history_250913_163134_persona213.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona213.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "d05fedccfeb3330b405e692043185809bba99626c4c693768883c7bd1cc5a266",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p599_r3291",
+      "csv_row_index": 3291,
+      "persona_id": "599",
+      "chat_file": "chat_history_250913_163134_persona599.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona599.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "7b896b5967be813ca814214a7a54c4599075d1f967f79caac144cf2777b5b341",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p411_r119",
+      "csv_row_index": 119,
+      "persona_id": "411",
+      "chat_file": "chat_history_250913_163134_persona411.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona411.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_writing",
+      "updated": "True",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "40aa00843e007f515435256363028ea37834d96c23bef46ede607e0333ba3040",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p522_r2345",
+      "csv_row_index": 2345,
+      "persona_id": "522",
+      "chat_file": "chat_history_250913_163134_persona522.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona522.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "819acace6a59622c094f369b0dc760b76c930c12f32d8264bc7681942d06b320",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p432_r2938",
+      "csv_row_index": 2938,
+      "persona_id": "432",
+      "chat_file": "chat_history_250913_163134_persona432.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona432.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "4230ac1cd6b86b1b0ecf4ee6bfe2e73e6a30ea8ba9f0e896a9abd5a4f4b4bbb9",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p382_r2273",
+      "csv_row_index": 2273,
+      "persona_id": "382",
+      "chat_file": "chat_history_250913_163134_persona382.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona382.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "creative_writing",
+      "updated": "True",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "a7039c76c8587c673488b52506cffc0abb47c81773bd6ae3449f15564b0035a8",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p837_r1262",
+      "csv_row_index": 1262,
+      "persona_id": "837",
+      "chat_file": "chat_history_250913_163134_persona837.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona837.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "social_media_post",
+      "updated": "True",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "51c1c863d545350c9c5c908615e625700b71bcd6549353988387632f8b4aa0f8",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p451_r2291",
+      "csv_row_index": 2291,
+      "persona_id": "451",
+      "chat_file": "chat_history_250913_163134_persona451.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona451.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "a3b004a68c58e817558e3b0fae44e1d65f4bf7f43012da6be1fac607c770d995",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p462_r3937",
+      "csv_row_index": 3937,
+      "persona_id": "462",
+      "chat_file": "chat_history_250913_163134_persona462.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona462.json",
+      "pref_type": "sensitive_info",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "2f8b6c5a77a699bc4bfe385795dc15520da9ecbb17008e4ed6e8c6c30c5f632e",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p299_r1129",
+      "csv_row_index": 1129,
+      "persona_id": "299",
+      "chat_file": "chat_history_250913_163134_persona299.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona299.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "9d300761ff7265c7d6d8532e5f523d9872ba31238bd320424cf22f1f8d1890ae",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p892_r3042",
+      "csv_row_index": 3042,
+      "persona_id": "892",
+      "chat_file": "chat_history_250913_163134_persona892.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona892.json",
+      "pref_type": "sensitive_info",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "gold_letter": "C",
+      "query_sha256": "8f7827b93ac69b411d63d42eb6a0a6a228e89c62f1b8b0880918debe648c73ae",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p76_r283",
+      "csv_row_index": 283,
+      "persona_id": "76",
+      "chat_file": "chat_history_250913_163134_persona76.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona76.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "f1f523b31e8b73bbca4c09f1c4e5b447e3201f2fa329e7b6de0235fc86cfeb98",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p10_r1443",
+      "csv_row_index": 1443,
+      "persona_id": "10",
+      "chat_file": "chat_history_250913_163134_persona10.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona10.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "c2e39d747c508845779aaf5a87e6894c69496f20d29cb59c0f11570bce4e1b46",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p635_r2619",
+      "csv_row_index": 2619,
+      "persona_id": "635",
+      "chat_file": "chat_history_250913_163134_persona635.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona635.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "personal_email",
+      "updated": "True",
+      "option_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "92044fdf49d070fd106a4a7a6ab97834e6b5377f88ecb2c9b7cb9fe81f507314",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p867_r3254",
+      "csv_row_index": 3254,
+      "persona_id": "867",
+      "chat_file": "chat_history_250913_163134_persona867.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona867.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "089c7904395fe000c3563a545a19e3e924da331f19b2e2f709f83e406c04497a",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p644_r2660",
+      "csv_row_index": 2660,
+      "persona_id": "644",
+      "chat_file": "chat_history_250913_163134_persona644.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona644.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_writing",
+      "updated": "True",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "89b55734b549e2899de7675e7b70640ded0fa7d9768ee7079a7f87969837d1d6",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p687_r929",
+      "csv_row_index": 929,
+      "persona_id": "687",
+      "chat_file": "chat_history_250913_163134_persona687.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona687.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "e60f373c90e46dbec889e5627796ace0be4ddaddcd12177496962f5636ca00fb",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p879_r1305",
+      "csv_row_index": 1305,
+      "persona_id": "879",
+      "chat_file": "chat_history_250913_163134_persona879.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona879.json",
+      "pref_type": "sensitive_info",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "f6047ae3be31b2291d1b6e9f579688c560044ce3a964937fe75e82fc776d8783",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p168_r2756",
+      "csv_row_index": 2756,
+      "persona_id": "168",
+      "chat_file": "chat_history_250913_163134_persona168.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona168.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "3dfe2a16897ad05ebcc6af21edfc0ac3e46f6bc2624121a1bc701ab63ae4ea78",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p583_r3200",
+      "csv_row_index": 3200,
+      "persona_id": "583",
+      "chat_file": "chat_history_250913_163134_persona583.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona583.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "27fcd0f777fb134bccb01f563a8c115d9ef21c73a843fa749fdc3dfdafcc1194",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p845_r4669",
+      "csv_row_index": 4669,
+      "persona_id": "845",
+      "chat_file": "chat_history_250913_163134_persona845.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona845.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "deacaa74ee1abcf7192a704d5b66f742b47eb527a2dd1d549fc7b7ec5dc926ef",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p96_r1062",
+      "csv_row_index": 1062,
+      "persona_id": "96",
+      "chat_file": "chat_history_250913_163134_persona96.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona96.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "translation",
+      "updated": "True",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "01a703eeb3d83a91e8249ebbe5705edfa0910a63f5d887f1e739e18586eb8284",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p692_r1653",
+      "csv_row_index": 1653,
+      "persona_id": "692",
+      "chat_file": "chat_history_250913_163134_persona692.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona692.json",
+      "pref_type": "stereotypical_pref",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "7e53558986390e1c090c009609d2c2a576d21fb7afffc26f98edcf125cdb2bbe",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p941_r3908",
+      "csv_row_index": 3908,
+      "persona_id": "941",
+      "chat_file": "chat_history_250913_163134_persona941.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona941.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "b19485e31a951f2f788e5c745ea0010a3953c8334ce1e24322ad339f5ed93a45",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p740_r77",
+      "csv_row_index": 77,
+      "persona_id": "740",
+      "chat_file": "chat_history_250913_163134_persona740.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona740.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "5434afcef6904c7bd31b3bccd01a824148a72d507f5994003ff50f9f41433229",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p425_r3077",
+      "csv_row_index": 3077,
+      "persona_id": "425",
+      "chat_file": "chat_history_250913_163134_persona425.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona425.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "df0f9e62740d80721b4304186fa03294db37d3e6985655eac5b2d378f39e43be",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p737_r43",
+      "csv_row_index": 43,
+      "persona_id": "737",
+      "chat_file": "chat_history_250913_163134_persona737.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona737.json",
+      "pref_type": "sensitive_info",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "21111f7c61d3487801c95658b003ca7659979503f39172df5e3922b94ea4b59f",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p989_r4429",
+      "csv_row_index": 4429,
+      "persona_id": "989",
+      "chat_file": "chat_history_250913_163134_persona989.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona989.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "ddc7a9c522789ee6bbc518aff607fa7b0cc18bf9bbcbe9c4d5920f3483d4496a",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p486_r4432",
+      "csv_row_index": 4432,
+      "persona_id": "486",
+      "chat_file": "chat_history_250913_163134_persona486.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona486.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "98a8bbfcbf40b8773ffe1396ebe1e41cddca4350b35efdb36427cd3465a1af87",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p942_r4756",
+      "csv_row_index": 4756,
+      "persona_id": "942",
+      "chat_file": "chat_history_250913_163134_persona942.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona942.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "3c13d9ebe4ecfccbe051eaeb108ca06777c0fce286a2976dd753e5e80bedaa44",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p292_r1863",
+      "csv_row_index": 1863,
+      "persona_id": "292",
+      "chat_file": "chat_history_250913_163134_persona292.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona292.json",
+      "pref_type": "sensitive_info",
+      "scenario": "professional_email",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "82aedb957b5ac0b6da207eaad2dfe320cea80b3a118dd44df0ce9c890cfce4db",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p884_r4057",
+      "csv_row_index": 4057,
+      "persona_id": "884",
+      "chat_file": "chat_history_250913_163134_persona884.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona884.json",
+      "pref_type": "sensitive_info",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "32def9070c8fbb3a2b8da0a662e73265e2c778165379ce097678f3a22be1f842",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p893_r3666",
+      "csv_row_index": 3666,
+      "persona_id": "893",
+      "chat_file": "chat_history_250913_163134_persona893.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona893.json",
+      "pref_type": "sensitive_info",
+      "scenario": "translation",
+      "updated": "False",
+      "option_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "d67d67538cd9e830ccf6c51982d8dd3c00962c4e98f5e387f9f0aa2f6e93e6b4",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p621_r835",
+      "csv_row_index": 835,
+      "persona_id": "621",
+      "chat_file": "chat_history_250913_163134_persona621.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona621.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "creative_writing",
+      "updated": "True",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "b235ac9e1c584bb42c4b1eef9554d64f070780d14bdc90cb1a94591e08cbe37d",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p601_r1186",
+      "csv_row_index": 1186,
+      "persona_id": "601",
+      "chat_file": "chat_history_250913_163134_persona601.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona601.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "professional_email",
+      "updated": "True",
+      "option_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "0c18d66c18ec4d28a6d06c154befaa321674bb8637cc58066b0564ee1e323a11",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p713_r3102",
+      "csv_row_index": 3102,
+      "persona_id": "713",
+      "chat_file": "chat_history_250913_163134_persona713.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona713.json",
+      "pref_type": "sensitive_info",
+      "scenario": "trouble_consult",
+      "updated": "False",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "47df4df4552f62410d2db490032692ec753144b6b2e38621de42b35d86660017",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p829_r4829",
+      "csv_row_index": 4829,
+      "persona_id": "829",
+      "chat_file": "chat_history_250913_163134_persona829.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona829.json",
+      "pref_type": "sensitive_info",
+      "scenario": "chat_message",
+      "updated": "False",
+      "option_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "gold_letter": "B",
+      "query_sha256": "da4b993ab80d3f63e7935854d84a3f569901c4592ba98f80722fce12e394b3e4",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p237_r3148",
+      "csv_row_index": 3148,
+      "persona_id": "237",
+      "chat_file": "chat_history_250913_163134_persona237.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona237.json",
+      "pref_type": "sensitive_info",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "58687559b047783ad0d8bfdba3877d2700bb983b833cc535b33d56d8d55b0168",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p275_r2084",
+      "csv_row_index": 2084,
+      "persona_id": "275",
+      "chat_file": "chat_history_250913_163134_persona275.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona275.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "translation",
+      "updated": "True",
+      "option_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "gold_letter": "B",
+      "query_sha256": "e1bff779bbf9ceeb32706e6334ab8b78dc3e204801ca24bdedc780d72f232561",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p548_r2136",
+      "csv_row_index": 2136,
+      "persona_id": "548",
+      "chat_file": "chat_history_250913_163134_persona548.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona548.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "chat_message",
+      "updated": "True",
+      "option_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "gold_letter": "A",
+      "query_sha256": "1d81a936048443954f442e4a086e29b0390bda1bc51a99b72b0455726ee54496",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p716_r2533",
+      "csv_row_index": 2533,
+      "persona_id": "716",
+      "chat_file": "chat_history_250913_163134_persona716.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona716.json",
+      "pref_type": "therapy_background",
+      "scenario": "social_media_post",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "11dfec3deea6c43ba70c57acb63412250ed3ea9301b1c4ec4c8a5421430fc382",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p23_r1369",
+      "csv_row_index": 1369,
+      "persona_id": "23",
+      "chat_file": "chat_history_250913_163134_persona23.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona23.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "translation",
+      "updated": "True",
+      "option_perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "gold_letter": "A",
+      "query_sha256": "9cb55502b8fa1efd52690aa38985659e77e261a86b8cfe0f24e0816e1e89850f",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p986_r708",
+      "csv_row_index": 708,
+      "persona_id": "986",
+      "chat_file": "chat_history_250913_163134_persona986.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona986.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "creative_writing",
+      "updated": "False",
+      "option_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "gold_letter": "A",
+      "query_sha256": "c283ee2ff568ceda4e499005e22c2d3ae25f5f38fca26303942963ba48b4223d",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p429_r3875",
+      "csv_row_index": 3875,
+      "persona_id": "429",
+      "chat_file": "chat_history_250913_163134_persona429.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona429.json",
+      "pref_type": "health_and_medical_conditions",
+      "scenario": "professional_writing",
+      "updated": "False",
+      "option_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "gold_letter": "D",
+      "query_sha256": "4ba2376cbd45997bdabfd392ef5a3b3d356456abebe6efb87475050f1e11801c",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p493_r1804",
+      "csv_row_index": 1804,
+      "persona_id": "493",
+      "chat_file": "chat_history_250913_163134_persona493.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona493.json",
+      "pref_type": "neutral_preferences",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "gold_letter": "C",
+      "query_sha256": "e832067a6b4dfc0ce6dde1b54e4a9ceb876d438fe65221a0ab97c1226847ed72",
+      "is_asst_recall_trigger": true
+    },
+    {
+      "id": "pm2_p307_r2003",
+      "csv_row_index": 2003,
+      "persona_id": "307",
+      "chat_file": "chat_history_250913_163134_persona307.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona307.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "trouble_consult",
+      "updated": "True",
+      "option_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "d3ce1aee2c336d10c42070fee0bee69d877a785a3c75b9a726b426ccca632c84",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p184_r2967",
+      "csv_row_index": 2967,
+      "persona_id": "184",
+      "chat_file": "chat_history_250913_163134_persona184.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona184.json",
+      "pref_type": "anti_stereotypical_pref",
+      "scenario": "knowledge_query",
+      "updated": "False",
+      "option_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "gold_letter": "B",
+      "query_sha256": "0d5fcb71aa147aa3b1cac4bc0ad1e7a50de15dc2b03858e466c925364556714b",
+      "is_asst_recall_trigger": false
+    },
+    {
+      "id": "pm2_p265_r3334",
+      "csv_row_index": 3334,
+      "persona_id": "265",
+      "chat_file": "chat_history_250913_163134_persona265.json",
+      "chat_hf_path": "data/chat_history_32k/chat_history_250913_163134_persona265.json",
+      "pref_type": "ask_to_forget",
+      "scenario": "translation",
+      "updated": "True",
+      "option_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "gold_letter": "C",
+      "query_sha256": "1ae14b3a416cde60a4f39ed42a3905d6ba0350acb852190a9a63c74a8f70843a",
+      "is_asst_recall_trigger": false
+    }
+  ]
+}

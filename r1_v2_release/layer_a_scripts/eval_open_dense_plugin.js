@@ -10,7 +10,7 @@
  *   Arm 2: dense_arvb      — Same top-K BGE-M3 sessions + 0 ms ARVB (role-asymmetric focused windowing)
  *   Arm 3: dense_arvb_pres — Same top-K BGE-M3 sessions + 0 ms ARVB + standalone presentation.js (P2/P3/P4/P5)
  *
- * Uses ONLY Node built-ins + standalone `app/lib/presentation.js` (ZERO imports from quad_memory/ultra/vault/memory/vector).
+ * Uses ONLY Node built-ins + standalone `../presentation.js` (ZERO imports from quad_memory/ultra/vault/memory/vector).
  */
 process.env.KEPT_DATE_TZ = 'UTC';
 
@@ -40,15 +40,9 @@ const DS_FLASH_OFFPEAK = { cached_input: 0.02, uncached_input: 1.00, output: 4.0
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 function loadKeys() {
-  const secPath = path.join(process.env.APPDATA || '', 'yanghua', 'secret.json');
-  const sec = fs.existsSync(secPath) ? JSON.parse(fs.readFileSync(secPath, 'utf8')) : {};
-  const dec = v => String(v || '').startsWith('enc:1:')
-    ? Buffer.from(String(v).slice(6), 'base64').toString('utf8')
-    : String(v || '');
-  return {
-    dsKey: process.env.DEEPSEEK_API_KEY || dec(sec.apiKey),
-    sfKey: process.env.SILICONFLOW_API_KEY || dec(sec.embedApiKey)
-  };
+  const dsKey = process.env.DEEPSEEK_API_KEY || '';
+  const sfKey = process.env.SILICONFLOW_API_KEY || '';
+  return { dsKey, sfKey };
 }
 
 function parseIsoDateLoose(raw) {

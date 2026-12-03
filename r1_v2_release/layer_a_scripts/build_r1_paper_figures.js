@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const R1 = path.join(ROOT, 'eval', 'results_r1');
+const R1 = argVal('--out-root', path.join(ROOT, 'open_benchmarks'));
 const OUT_DIR = path.join(ROOT, 'paper', 'kept_arxiv', 'figures_v2');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 

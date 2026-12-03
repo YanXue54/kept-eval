@@ -12,9 +12,9 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const ROOT = 'c:/Users/yx/projects/yanghua';
+const ROOT = path.resolve(__dirname, '..');
 const R1 = path.join(ROOT, 'eval', 'results_r1');
-const PRES = require(path.join(ROOT, 'app', 'lib', 'presentation.js'));
+const PRES = require(path.resolve(__dirname, '..', 'presentation.js'));
 const LME_DATA_PATH = path.join(ROOT, 'eval', 'data', 'longmemeval_s_cleaned.json');
 const OUT_DIR = path.join(R1, 'open_dense_bge_m3_llmlingua2');
 
@@ -33,9 +33,9 @@ const DS_RATES_OFFPEAK = { cached_input: 0.02, uncached_input: 1.00, output: 4.0
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 function loadKeys() {
-  const sec = JSON.parse(fs.readFileSync(path.join(process.env.APPDATA || '', 'yanghua', 'secret.json'), 'utf8'));
-  const dec = v => String(v || '').startsWith('enc:1:') ? Buffer.from(String(v).slice(6), 'base64').toString('utf8') : String(v || '');
-  return { dsKey: process.env.DEEPSEEK_API_KEY || dec(sec.apiKey), sfKey: process.env.SILICONFLOW_API_KEY || dec(sec.embedApiKey) };
+  const dsKey = process.env.DEEPSEEK_API_KEY || '';
+  const sfKey = process.env.SILICONFLOW_API_KEY || '';
+  return { dsKey, sfKey };
 }
 function parseIsoDateLoose(raw) {
   const m = String(raw || '').trim().match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
