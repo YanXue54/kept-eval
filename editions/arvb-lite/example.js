@@ -1,6 +1,6 @@
 'use strict';
 /**
- * ARVB-Lite（Layer A 省钱日用版）— End-to-End Local Memory Demo (Zero API keys required, PolyForm Noncommercial 1.0.0)
+ * ARVB-Lite（Layer A 省钱日用版）— End-to-End Local Memory Demo (Zero API keys required, MIT License)
  */
 const { createLiteMemory } = require('./index.js');
 

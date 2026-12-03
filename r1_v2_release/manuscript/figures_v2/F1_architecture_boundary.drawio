@@ -6,7 +6,7 @@
         <mxCell id="1" parent="0" />
 
         <!-- LAYER A SWIMLANE -->
-        <mxCell id="laneA" value="LAYER A: Source-Available Deterministic Budgeting (PolyForm-NC 1.0.0; 100% Reproducible)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#F7FBF9;strokeColor=#15803D;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#14532D;" vertex="1" parent="1">
+        <mxCell id="laneA" value="LAYER A: Open-Source Deterministic Budgeting (MIT License; 100% Reproducible)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#F7FBF9;strokeColor=#15803D;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#14532D;" vertex="1" parent="1">
           <mxGeometry x="20" y="20" width="940" height="210" as="geometry" />
         </mxCell>
 

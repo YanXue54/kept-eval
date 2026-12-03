@@ -102,7 +102,7 @@ def make_f1():
     lane_a = FancyBboxPatch((1.2, 26.0), 82.2, 22.8, boxstyle="round,pad=0.2,rounding_size=1.1",
                             facecolor="#F7FBF9", edgecolor=C_BD_A, linewidth=1.25, zorder=1)
     ax.add_patch(lane_a)
-    ax.text(2.8, 46.5, "LAYER A: Source-Available Deterministic Budgeting (PolyForm-NC 1.0.0; Reproducible Local CPU)",
+    ax.text(2.8, 46.5, "LAYER A: Open-Source Deterministic Budgeting (MIT License; Reproducible Local CPU)",
             fontsize=8.0, fontweight="bold", color="#14532D", ha="left", va="center", zorder=4)
 
     box(2.8, 28.8, 17.0, 14.6, "1. Upstream\nRetriever",

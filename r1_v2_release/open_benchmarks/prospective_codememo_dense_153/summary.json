@@ -1,0 +1,226 @@
+{
+  "finished_at": "2026-12-03T17:55:34.122Z",
+  "benchmark": "CodeMemo Real SE Coding-Assistant Logs — Session-Level Dense BAAI/bge-m3 (10-turn chunks, top-10, B=3,600, n=153)",
+  "hf_sha": "ff2f56001e1bf89a0306cb85dbbfec91720ccf37",
+  "embed_model": "BAAI/bge-m3 (local GPU FP16 CLS+L2)",
+  "reader_model": "deepseek-flash (reasoning_effort=max, max_tokens=2048)",
+  "judge_model": "deepseek-chat (temperature=0)",
+  "n": 153,
+  "project_stats": {
+    "project_01_cli_tool": {
+      "uN": 167,
+      "aN": 154,
+      "uAvg": 146,
+      "aAvg": 448,
+      "ratio": 3.07,
+      "isAsym": false,
+      "chunks": 38
+    },
+    "project_02_multi_repo_tool": {
+      "uN": 6045,
+      "aN": 8322,
+      "uAvg": 569,
+      "aAvg": 195,
+      "ratio": 0.34,
+      "isAsym": false,
+      "chunks": 1461
+    },
+    "project_03_memory_system": {
+      "uN": 21403,
+      "aN": 30970,
+      "uAvg": 586,
+      "aAvg": 268,
+      "ratio": 0.46,
+      "isAsym": false,
+      "chunks": 5241
+    }
+  },
+  "dry_run_packing": {
+    "dense_raw": {
+      "gate_active": 0,
+      "byte_identical_to_raw": 153,
+      "mean_turns": 37.7,
+      "user_share_pct": 45.8
+    },
+    "dense_locked_arvb": {
+      "gate_active": 0,
+      "byte_identical_to_raw": 153,
+      "mean_turns": 37.7,
+      "user_share_pct": 45.8
+    },
+    "dense_forced_arvb": {
+      "gate_active": 153,
+      "byte_identical_to_raw": 0,
+      "mean_turns": 27.3,
+      "user_share_pct": 74.3
+    },
+    "dense_sym_qwindow": {
+      "gate_active": 0,
+      "byte_identical_to_raw": 0,
+      "mean_turns": 51.5,
+      "user_share_pct": 45.5
+    }
+  },
+  "arms": {
+    "dense_raw": {
+      "ok": 101,
+      "n": 153,
+      "acc_pct": 66.01,
+      "ci95": [
+        58.2,
+        73.04
+      ],
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 46,
+          "n": 50,
+          "acc": 92
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 30,
+          "n": 53,
+          "acc": 56.6
+        },
+        "project_03_memory_system": {
+          "ok": 25,
+          "n": 50,
+          "acc": 50
+        }
+      }
+    },
+    "dense_forced_arvb": {
+      "ok": 86,
+      "n": 153,
+      "acc_pct": 56.21,
+      "ci95": [
+        48.29,
+        63.82
+      ],
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 46,
+          "n": 50,
+          "acc": 92
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 21,
+          "n": 53,
+          "acc": 39.62
+        },
+        "project_03_memory_system": {
+          "ok": 19,
+          "n": 50,
+          "acc": 38
+        }
+      }
+    },
+    "dense_sym_qwindow": {
+      "ok": 99,
+      "n": 153,
+      "acc_pct": 64.71,
+      "ci95": [
+        56.86,
+        71.83
+      ],
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 46,
+          "n": 50,
+          "acc": 92
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 29,
+          "n": 53,
+          "acc": 54.72
+        },
+        "project_03_memory_system": {
+          "ok": 24,
+          "n": 50,
+          "acc": 48
+        }
+      }
+    }
+  },
+  "mcnemar_exact": {
+    "raw_vs_forced_arvb": {
+      "gains": 6,
+      "losses": 21,
+      "net": -15,
+      "exact_p": 0.005925
+    },
+    "raw_vs_sym_qwindow": {
+      "gains": 7,
+      "losses": 9,
+      "net": -2,
+      "exact_p": 0.803619
+    },
+    "forced_vs_sym_qwindow": {
+      "gains": 18,
+      "losses": 5,
+      "net": 13,
+      "exact_p": 0.010622
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 918,
+      "cached_input": 112640,
+      "uncached_input": 1804842,
+      "output": 154468,
+      "rmb": 2.425,
+      "usd": 0.3345,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "dense_raw": {
+        "calls": 153,
+        "cached_input": 45440,
+        "uncached_input": 570765,
+        "output": 44157,
+        "rmb": 0.7483,
+        "usd": 0.1032
+      },
+      "dense_raw_judge": {
+        "calls": 153,
+        "cached_input": 1280,
+        "uncached_input": 34210,
+        "output": 153,
+        "rmb": 0.0348,
+        "usd": 0.0048
+      },
+      "dense_forced_arvb": {
+        "calls": 153,
+        "cached_input": 25472,
+        "uncached_input": 536078,
+        "output": 58657,
+        "rmb": 0.7712,
+        "usd": 0.1064
+      },
+      "dense_forced_arvb_judge": {
+        "calls": 153,
+        "cached_input": 1152,
+        "uncached_input": 33564,
+        "output": 153,
+        "rmb": 0.0342,
+        "usd": 0.0047
+      },
+      "dense_sym_qwindow": {
+        "calls": 153,
+        "cached_input": 37504,
+        "uncached_input": 596568,
+        "output": 51195,
+        "rmb": 0.8021,
+        "usd": 0.1106
+      },
+      "dense_sym_qwindow_judge": {
+        "calls": 153,
+        "cached_input": 1792,
+        "uncached_input": 33657,
+        "output": 153,
+        "rmb": 0.0343,
+        "usd": 0.0047
+      }
+    }
+  }
+}

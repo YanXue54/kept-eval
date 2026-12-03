@@ -1,0 +1,80 @@
+{
+  "finished_at": "2026-12-03T17:37:15.774Z",
+  "experiment": "P2 #2 / M1: Prospective PersonaMem-v2 Dense (B=3,600, n=200) F3 (role-only, alpha=1.15) 3-run replication",
+  "hf_sha": "ed956dea41521fc4499acbc63f966e0fd3c053ba",
+  "seed": 20261203,
+  "budget": 3600,
+  "n": 200,
+  "survival": {
+    "activeN": 199,
+    "gold_in_top10": 126,
+    "gold_in_ctx": 108,
+    "gold_in_ctx_pct": 54,
+    "mean_turns": 53.7,
+    "user_share_pct": 83.1
+  },
+  "runs": [
+    {
+      "run": 1,
+      "ok": 90,
+      "n": 200,
+      "acc_pct": 45,
+      "empties": 9,
+      "finish_length": 9
+    },
+    {
+      "run": 2,
+      "ok": 95,
+      "n": 200,
+      "acc_pct": 47.5,
+      "empties": 13,
+      "finish_length": 13
+    },
+    {
+      "run": 3,
+      "ok": 96,
+      "n": 200,
+      "acc_pct": 48,
+      "empties": 7,
+      "finish_length": 7
+    }
+  ],
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 600,
+      "cached_input": 1282024,
+      "uncached_input": 746453,
+      "output": 252659,
+      "rmb": 1.7827,
+      "usd": 0.2459,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "f3_run1": {
+        "calls": 200,
+        "cached_input": 5376,
+        "uncached_input": 670783,
+        "output": 84443,
+        "rmb": 1.0087,
+        "usd": 0.1391
+      },
+      "f3_run2": {
+        "calls": 200,
+        "cached_input": 638324,
+        "uncached_input": 37835,
+        "output": 87127,
+        "rmb": 0.3991,
+        "usd": 0.055
+      },
+      "f3_run3": {
+        "calls": 200,
+        "cached_input": 638324,
+        "uncached_input": 37835,
+        "output": 81089,
+        "rmb": 0.375,
+        "usd": 0.0517
+      }
+    }
+  }
+}

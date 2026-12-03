@@ -1,6 +1,6 @@
 # ARVB-Lite（Layer A 省钱日用版 · 对标 Kept R1 思路：低预算 ≤1,200 tok、单轮防幻觉、零写入开销）
 
-> **许可与边界声明**：本目录为 **Layer A 纯开源本地记忆包**（自带平铺 JSONL 落盘 + 双语 Okapi BM25 + 可插拔 BGE-M3 向量检索 + ARVB 算法，**0 第三方依赖、0 闭源 Kept 核心代码**），遵循根目录 [PolyForm Noncommercial 1.0.0](../../LICENSE)，仅限个人非商业使用与学术研究，**严禁商用**。
+> **许可与边界声明**：本目录为 **Layer A 纯开源本地记忆包**（自带平铺 JSONL 落盘 + 双语 Okapi BM25 + 可插拔 BGE-M3 向量检索 + ARVB 算法，**0 第三方依赖、0 闭源 Kept 核心代码**），遵循根目录 [MIT License](../../LICENSE)，仅限个人非商业使用与学术研究，**允许自由使用与修改；评测数据与文稿遵循 CC BY-NC 4.0**。
 > *(注：商业级 2.1 MB / ≤900 tok 双时态结构化桌面引擎 `Kept R1` 属于闭源 Layer B，本预设在 Layer A 上复刻其低预算防幻觉路线。)*
 
 ## 实测参考性能（论文 Table 7）

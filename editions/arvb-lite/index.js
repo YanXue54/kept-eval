@@ -11,7 +11,7 @@
  *
  * Boundary Notice:
  *   100% open Layer A code (ZERO proprietary Kept Layer B desktop core).
- *   License: PolyForm Noncommercial 1.0.0 (Non-Commercial Research & Personal Non-Commercial Use Only / 严禁商用).
+ *   License: MIT License (see repository LICENSE).
  *   See ../../LICENSE for full terms (commercial licensing: yxue96753@gmail.com).
  */
 

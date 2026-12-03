@@ -1,6 +1,6 @@
 'use strict';
 /**
- * ARVB-Max（Layer A 冲榜高配版）— High-Spec Dense Session RAG + ARVB Demo (Zero API keys needed, PolyForm Noncommercial 1.0.0)
+ * ARVB-Max（Layer A 冲榜高配版）— High-Spec Dense Session RAG + ARVB Demo (Zero API keys needed, MIT License)
  *
  * Uses a lightweight deterministic mock vector embedder here so you can run offline in <50ms.
  * In real usage, swap `embedFn` for `embeddingConfig: { baseUrl, apiKey, model: 'BAAI/bge-m3' }`

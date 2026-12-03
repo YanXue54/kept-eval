@@ -1,18 +1,22 @@
-# Dual Non-Commercial License Notice (严禁商用)
+# Dual License Notice (MIT Open-Source Code + CC BY-NC 4.0 Data/Docs)
 
 Copyright (c) 2026 Guangjin Zhang (`yxue96753@gmail.com`)
 
-This repository distributes two categories of Layer A research artifacts under strict non-commercial terms:
+This repository separates **Layer A open-source budgeting code** (OSI-approved MIT License) from **archived evaluation datasets, logs, and manuscripts** (CC BY-NC 4.0), while excluding the proprietary Layer B desktop core.
 
-## 1. Source Code (`r1_v2_release/layer_a_scripts/`, `r1_v2_release/presentation.js`, `editions/`, and verification scripts)
+---
 
-Licensed under the **PolyForm Noncommercial License 1.0.0**.
-Full license terms: https://polyformproject.org/licenses/noncommercial/1.0.0/
+## 1. Layer A Source Code (`r1_v2_release/presentation.js`, `r1_v2_release/layer_a_scripts/`, `editions/`, and verification scripts) — **MIT License**
 
-- Permitted: Academic research, peer review, classroom teaching, and personal non-commercial use.
-- Prohibited: Any commercial use, commercial product integration, or paid SaaS/API deployment without prior written commercial permission from the author (`yxue96753@gmail.com`).
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-## 2. Manuscripts, Figures, Split Indices, and Evaluation Logs (`r1_v2_release/`, `predictions/`, `results/`, `figures/`, `*.pdf`, `*.tex`, `*.bib`)
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
+## 2. Manuscripts, Figures, Split Indices, and Evaluation Logs (`r1_v2_release/manuscript/`, `r1_v2_release/open_benchmarks/`, `r1_v2_release/d_test_runs/`, `r1_v2_release/runs/`, `r1_v2_release/audit_metrics/`, `predictions/`, `results/`, `*.pdf`, `*.tex`, `*.bib`) — **CC BY-NC 4.0**
 
 Licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**.
 Full license terms: https://creativecommons.org/licenses/by-nc/4.0/
@@ -20,6 +24,8 @@ Full license terms: https://creativecommons.org/licenses/by-nc/4.0/
 - Permitted: Sharing, auditing, and non-commercial academic reuse with attribution.
 - Prohibited: Commercial redistribution or commercial exploitation without written permission.
 
+---
+
 ## 3. Excluded Proprietary Components (Layer B)
 
-The commercial `Kept` desktop storage/index core and multi-step controller are **not** included in this repository and remain all-rights-reserved proprietary software of the author.
+The commercial `Kept` desktop storage/index core and multi-step controller (`git commit 163c5b7`, bundle `SHA-256 = 83b8d9be...`) are **not** included in this repository and remain all-rights-reserved proprietary software of the author.
