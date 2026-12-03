@@ -50,6 +50,11 @@ C_MUTED = "#94A3B8"
 C_BD_A = "#15803D"
 C_BD_B = "#64748B"
 
+from decimal import Decimal, ROUND_HALF_UP
+
+def fmt1(val):
+    return str(Decimal(str(val)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
 def wilson_ci(ok, n, z=1.959963984540054):
     p = ok / n
     denom = 1.0 + z*z / n
@@ -93,12 +98,12 @@ def make_f1():
                               color=color, linewidth=1.15, linestyle=ls, zorder=4)
         ax.add_patch(arr)
 
-    # Outer lane Layer A
-    lane_a = FancyBboxPatch((1.2, 26.0), 97.6, 22.8, boxstyle="round,pad=0.2,rounding_size=1.1",
+    # Outer lane Layer A (stops cleanly at 4. Budget Cap — external hosted LLM API sits outside!)
+    lane_a = FancyBboxPatch((1.2, 26.0), 82.2, 22.8, boxstyle="round,pad=0.2,rounding_size=1.1",
                             facecolor="#F7FBF9", edgecolor=C_BD_A, linewidth=1.25, zorder=1)
     ax.add_patch(lane_a)
-    ax.text(2.8, 46.5, "LAYER A: Open-Source Deterministic Conditioning (PolyForm-NC 1.0.0; 100% Reproducible)",
-            fontsize=8.4, fontweight="bold", color="#14532D", ha="left", va="center", zorder=4)
+    ax.text(2.8, 46.5, "LAYER A: Open-Source Deterministic Budgeting (PolyForm-NC 1.0.0; Reproducible Local CPU)",
+            fontsize=8.0, fontweight="bold", color="#14532D", ha="left", va="center", zorder=4)
 
     box(2.8, 28.8, 17.0, 14.6, "1. Upstream\nRetriever",
         "BM25 (turn-level)\nor Dense BGE-M3\n(top-10 sessions)", fc="white", ec=C_SLATE)
@@ -110,17 +115,23 @@ def make_f1():
         r"Role boost $\alpha = 1.15$" + "\n" +
         r"Asst. Q-Window $L = 460$" + "\n" +
         r"CPU $p_{50} = 2.53\ \mathrm{ms}$", fc="#ECFDF5", ec=C_BD_A)
-    box(67.7, 28.8, 15.3, 14.6, "4. Budget Cap",
+    box(67.7, 28.8, 14.5, 14.6, "4. Budget Cap",
         r"$B_{\mathrm{hdr}} + B_{\mathrm{fmt}} + B_{L0} \leq B$" + "\n" +
         "Hard w.r.t. " + r"$\tau$" + "\n" +
         "0.50% BPE tail", fc="white", ec=C_BLUE)
-    box(85.8, 14.2, 11.4, 29.2, "LLM\nReader\n&\nAudit",
-        "DeepSeek /\nGLM-4.5 /\nQwen2.5\n\nArchived\nJSONL", fc="#EFF6FF", ec=C_NAVY, lw=1.3)
+
+    # External Hosted API Box (explicitly outside Layer A deterministic boundary)
+    ext_lane = FancyBboxPatch((84.8, 1.4), 14.0, 47.4, boxstyle="round,pad=0.2,rounding_size=1.1",
+                              facecolor="#F8FAFC", edgecolor="#94A3B8", linewidth=1.0, linestyle=":", zorder=1)
+    ax.add_patch(ext_lane)
+    ax.text(91.8, 46.5, "External API", fontsize=7.6, fontweight="bold", color="#475569", ha="center", va="center", zorder=4)
+    box(86.0, 14.2, 11.6, 29.2, "Hosted\nLLM Reader\n&\nAudit",
+        "DeepSeek /\nGLM-4.5 /\nQwen2.5\n\nArchived\nJSONL", fc="#EFF6FF", ec=C_NAVY, lw=1.2)
 
     arrow(20.1, 36.1, 22.0, 36.1, C_BD_A)
     arrow(41.4, 36.1, 43.3, 36.1, C_BD_A)
     arrow(65.5, 36.1, 67.4, 36.1, C_BD_A)
-    arrow(83.3, 36.1, 85.5, 36.1, C_NAVY)
+    arrow(82.5, 36.1, 85.7, 36.1, C_NAVY)
 
     # Outer lane Layer B (fits strictly inside x=1.2..83.4 with generous right margin!)
     lane_b = FancyBboxPatch((1.2, 1.4), 82.2, 20.6, boxstyle="round,pad=0.2,rounding_size=1.1",
@@ -166,13 +177,13 @@ def make_f2():
         "CodeMemo P2\n(multi-repo)",
     ]
     rhos = [7.02, 3.16, 3.05, 0.94, 0.45, 0.34]
-    statuses = ["ON", "ON", "OFF (μ=447)", "OFF", "OFF", "OFF"]
+    statuses = ["ON", "ON", "OFF; μ=447", "OFF", "OFF", "OFF"]
     colors_a = [C_TEAL, C_TEAL, C_AMBER, C_MUTED, C_ORANGE, C_ORANGE]
     y_a = np.arange(len(labels_a))
 
     ax1.barh(y_a, rhos, height=0.56, color=colors_a, edgecolor="#1E293B", linewidth=0.5, zorder=3)
     ax1.axvline(2.0, color="#DC2626", linestyle="--", linewidth=1.1, zorder=4)
-    ax1.text(2.18, 5.36, r"Gate $\rho_0 = 2.0\times$", color="#DC2626", fontsize=7.5, fontweight="bold", va="center")
+    ax1.text(2.18, 5.36, r"Gate $\rho_0 = 2.0$", color="#DC2626", fontsize=7.5, fontweight="bold", va="center")
 
     for i, (val, st) in enumerate(zip(rhos, statuses)):
         ax1.text(val + 0.16, i, f"{val:.2f}× ({st})", va="center", ha="left", fontsize=7.6,
@@ -184,7 +195,7 @@ def make_f2():
     ax1.set_xlim(0, 10.2)
     ax1.set_xlabel(r"Assistant / User Mean Length Ratio ($\rho = \mu_{\mathrm{asst}} / \mu_{\mathrm{user}}$)")
     ax1.set_title("(A) Corpus Role-Length Skew & Gate", loc="left", pad=10)
-    ax1.text(0.0, -0.24, r"Locked gate: $n_{\mathrm{asst}}, n_{\mathrm{user}} \geq 8,\ \mu_{\mathrm{asst}} \geq 550\ \mathrm{chars},\ \rho \geq 2.0\times$.",
+    ax1.text(0.0, -0.24, r"Locked gate: $n_{\mathrm{asst}}, n_{\mathrm{user}} \geq 8,\ \mu_{\mathrm{asst}} \geq 550\ \mathrm{chars},\ \rho \geq 2.0$.",
              transform=ax1.transAxes, fontsize=7.3, color=C_SLATE)
     ax1.grid(axis="x", linestyle=":", alpha=0.55, zorder=0)
     ax1.spines["top"].set_visible(False)
@@ -303,7 +314,7 @@ def make_f3():
         else:
             marker = "s" if ("F3:" in lbl or "Full ARVB" in lbl) else "o"
             ax.scatter([acc], [cur_y], marker=marker, s=34, color=col, zorder=5)
-            annot = f"{acc:.2f}% [{lo:.1f}, {hi:.1f}]"
+            annot = f"{acc:.2f}% [{fmt1(lo)}, {fmt1(hi)}]"
 
         ax.text(90.3, cur_y, annot, va="center", ha="left", fontsize=7.6,
                 fontweight="bold" if ("F3:" in lbl or "Full ARVB" in lbl) else "normal", color="#0F172A")
@@ -332,7 +343,7 @@ def make_f3():
     ax.set_xticks([55, 60, 65, 70, 75, 80, 85, 90])
     ax.set_xticklabels([f"{x}%" for x in [55, 60, 65, 70, 75, 80, 85, 90]])
     ax.set_xlabel("LongMemEval_S Accuracy on Retrospective Test Split (n = 400; 95% Wilson CI or 3-Run Mean ± SD)")
-    ax.text(0.0, -0.155, "Note: Unstructured whole-prompt LLMLingua-2 diagnostic sanity check scores 34.75% [30.2, 39.5] (off-scale; Table 5).",
+    ax.text(0.0, -0.18, "Note: Unstructured whole-prompt LLMLingua-2 diagnostic sanity check scores 34.75% [30.2, 39.5] (off-scale; Table 5).",
             transform=ax.transAxes, fontsize=7.3, color=C_SLATE, style="italic")
     ax.grid(axis="x", linestyle=":", alpha=0.45, zorder=0)
     ax.spines["top"].set_visible(False)
@@ -341,8 +352,10 @@ def make_f3():
     h_pt = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markersize=6, label="Single run (95% Wilson CI)")
     h_mean = plt.Line2D([0], [0], marker="D", color="w", markerfacecolor=C_BLUE, markersize=6, label="3-run mean ± SD")
     h_rep = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor=C_BLUE, markersize=5, label="Individual repeat (jittered)")
-    ax.legend(handles=[h_pt, h_mean, h_rep], loc="upper center", bbox_to_anchor=(0.45, -0.09), ncol=3,
-              frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.6)
+    h_ll2 = plt.Line2D([0], [0], color=C_ORANGE, linestyle=":", lw=1.2, label="Struct. LLMLingua-2 (75.50%)")
+    h_arvb = plt.Line2D([0], [0], color=C_TEAL, linestyle=":", lw=1.2, label="Full ARVB / F3 (83.25%)")
+    ax.legend(handles=[h_pt, h_mean, h_rep, h_ll2, h_arvb], loc="upper center", bbox_to_anchor=(0.45, -0.085), ncol=3,
+              frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.3)
 
     save_fig(fig, "F3_open_retriever_transfer")
 
@@ -380,14 +393,14 @@ def make_f4():
         ax.plot([lo, lo], [i - 0.14, i + 0.14], color=C_NAVY, linewidth=1.0, zorder=3)
         ax.plot([hi, hi], [i - 0.14, i + 0.14], color=C_NAVY, linewidth=1.0, zorder=3)
         ax.scatter([diff], [i], color=C_NAVY, s=36, zorder=4)
-        ax.text(5.7, i, f"{diff:+d} pt  (+{g}/-{l}, p={p:.3f})", va="center", ha="left", fontsize=7.8, color="#1E293B")
+        ax.text(6.3, i, f"{diff:+d} pt  (+{g}/-{l}, p={p:.3f})", va="center", ha="left", fontsize=7.8, color="#1E293B")
 
     ax.axhline(6.5, color="#CBD5E1", linestyle=":", linewidth=0.9)
     ax.set_yticks(ys)
     ax.set_yticklabels([name_map.get(it["tag"], it["tag"]) for it in items])
     ax.invert_yaxis()
-    ax.set_xlim(-8.8, 12.6)
-    ax.set_xticks([-8, -6, -4, -2, 0, 2, 4])
+    ax.set_xlim(-8.8, 13.8)
+    ax.set_xticks([-8, -6, -4, -2, 0, 2, 4, 6])
     ax.set_xlabel(r"Paired Accuracy Shift vs. Pinned Kept R1+ Reference ($\Delta$ pt, 95% Paired CI; all exact $p \geq 0.250$)")
     ax.set_title(r"Same-SHA Regime 2 Ablations on Pre-Extracted Stores ($D_{\mathrm{dev}}$, $n = 100$ each)", loc="left", pad=9)
     ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.18), frameon=True,
@@ -410,7 +423,7 @@ def make_f5():
         "Kept 4.0\n(legacy anchor)",
         r"Kept R1 ($\leq 900$ tok)",
         r"Kept R1+ ($D_{\mathrm{test}}, n=400$)",
-        r"Kept R1+ ($D_{\mathrm{test}}^{\mathrm{audit}}, n=389$)",
+        r"Kept R1+ ($D_{\mathrm{test}}^{\mathrm{audit}}, n=391$)",
     ]
 
     mean_4, sd_4 = 85.83, 0.38
@@ -422,7 +435,7 @@ def make_f5():
 
     lor1, hir1 = wilson_ci(335, 400)
     ax1.plot([lor1, hir1], [1, 1], color=C_BLUE, lw=1.6, zorder=3)
-    ax1.scatter([83.75], [1], color=C_BLUE, s=36, zorder=4)
+    ax1.scatter([83.75], [1], color=C_BLUE, s=36, zorder=4, label="Single run (95% Wilson CI)")
     ax1.text(93.8, 1, "83.75%", va="center", fontsize=7.8, color="#1E293B")
 
     mean_t, sd_t = 89.58, 0.52
@@ -433,12 +446,12 @@ def make_f5():
     ax1.scatter([90.00], [2 - 0.34], marker="^", s=34, color=C_NAVY, zorder=6, label="Maj-2/3 stability summary")
     ax1.text(93.8, 2, "89.58 ± 0.52%", va="center", fontsize=7.8, fontweight="bold", color="#0F172A")
 
-    mean_a, sd_a = 89.72, 0.44
+    mean_a, sd_a = 90.54, 0.44
     ax1.plot([mean_a - sd_a, mean_a + sd_a], [3, 3], color=C_TEAL, lw=2.0, zorder=3)
     ax1.scatter([mean_a], [3], marker="D", s=40, color=C_TEAL, zorder=5)
-    for p_v, dy in zip([89.20, 89.97, 89.97], [-0.22, 0.0, 0.22]):
+    for p_v, dy in zip([90.03, 90.79, 90.79], [-0.22, 0.0, 0.22]):
         ax1.scatter([p_v], [3 + dy], marker="o", s=22, facecolors="white", edgecolors=C_TEAL, lw=1.0, zorder=6)
-    ax1.text(93.8, 3, "89.72 ± 0.44%", va="center", fontsize=7.8, color="#1E293B")
+    ax1.text(93.8, 3, "90.54 ± 0.44%", va="center", fontsize=7.8, color="#1E293B")
 
     ax1.set_yticks(y_a)
     ax1.set_yticklabels(lbl_a)
@@ -520,65 +533,57 @@ def make_f5():
     save_fig(fig, "F5_dual_tier_and_clusters")
 
 # ==============================================================================
-# FIGURE 6: Multi-Budget Crossover Curve (Prospective PM2 Dense & LME Survival)
+# FIGURE 6: 3x3 Multi-Budget Curve (Prospective PM2 Dense & LME Survival)
 # ==============================================================================
 def make_f6():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.15), gridspec_kw={"width_ratios": [1.05, 1.0]})
-    plt.subplots_adjust(wspace=0.32)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.25), gridspec_kw={"width_ratios": [1.06, 1.0]})
+    plt.subplots_adjust(wspace=0.30)
 
-    # Panel A: Prospective PersonaMem-v2 Dense (n=200 independent personas, exact 4-way MCQ, 0 LLM judge)
+    # Panel A: Prospective PersonaMem-v2 Dense 3x3 (n=200 personas, exact 4-way MCQ, 3 runs at EVERY budget!)
     budgets_a = np.array([1200, 3600, 8000])
-    raw_a  = np.array([35.50, 41.17, 45.00])
-    sym_a  = np.array([40.00, 45.33, 48.00])
-    arvb_a = np.array([45.50, 48.83, 45.50])
+    raw_m  = np.array([36.00, 41.17, 44.00]); raw_sd  = np.array([0.50, 0.29, 0.87])
+    sym_m  = np.array([40.33, 45.33, 47.67]); sym_sd  = np.array([0.29, 0.76, 0.58])
+    arvb_m = np.array([42.67, 48.83, 48.50]); arvb_sd = np.array([2.47, 1.76, 2.78])
 
-    ax1.plot(budgets_a, raw_a,  marker="o", lw=1.9, ms=6, color=C_SLATE, label="Dense Raw")
-    ax1.plot(budgets_a, sym_a,  marker="^", lw=1.9, ms=6, color=C_BLUE,  label="Sym. Q-Window")
-    ax1.plot(budgets_a, arvb_a, marker="s", lw=2.3, ms=6.5, color=C_TEAL, label="Locked ARVB (zero tuning)")
+    ax1.errorbar(budgets_a, raw_m,  yerr=raw_sd,  marker="o", lw=1.9, ms=5.8, capsize=3.2, color=C_SLATE, label="Dense Raw (3-run mean ± SD)")
+    ax1.errorbar(budgets_a, sym_m,  yerr=sym_sd,  marker="^", lw=1.9, ms=5.8, capsize=3.2, color=C_BLUE,  label="Sym. Q-Window (3-run mean ± SD)")
+    ax1.errorbar(budgets_a, arvb_m, yerr=arvb_sd, marker="s", lw=2.3, ms=6.2, capsize=3.5, color=C_TEAL,  label="Locked ARVB (3-run mean ± SD)")
 
-    # Exact 3-run SD error bars at B = 3,600 (3 independent repeats)
-    ax1.errorbar([3600], [41.17], yerr=[0.29], fmt="none", ecolor=C_SLATE, capsize=3.5, lw=1.4, zorder=5)
-    ax1.errorbar([3600], [45.33], yerr=[0.76], fmt="none", ecolor=C_BLUE,  capsize=3.5, lw=1.4, zorder=5)
-    ax1.errorbar([3600], [48.83], yerr=[1.76], fmt="none", ecolor=C_TEAL,  capsize=3.5, lw=1.6, zorder=5)
+    # Reference line: B=8k Raw (44.0%) vs B=1.2k ARVB (42.7%)
+    ax1.axhline(44.00, color=C_SLATE, linestyle=":", lw=0.95, alpha=0.55, zorder=1)
+    ax1.text(5900, 44.30, "Raw @ 8k (44.0%)", fontsize=6.8, color=C_SLATE, ha="center", va="bottom", style="italic")
 
-    # Horizontal token-efficiency reference: ARVB @ 1,200 (45.5%) vs Raw @ 8,000 (45.0%)
-    ax1.axhline(45.50, color=C_TEAL, linestyle=":", lw=1.0, alpha=0.65, zorder=1)
-    ax1.annotate("ARVB @ 1.2k ≈ Raw @ 8.0k\n(6.7× fewer tokens)",
-                 xy=(7900, 45.55), xytext=(6950, 52.3), ha="center", va="center",
-                 fontsize=6.9, color=C_TEAL, style="italic",
-                 bbox=dict(facecolor="white", edgecolor="#CBD5E1", boxstyle="round,pad=0.25", lw=0.7),
-                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.8, ls="--"))
-
-    # Clean non-overlapping callouts
-    ax1.annotate("+10.0 pt\n(p=0.0029)", xy=(1200, 45.7), xytext=(1450, 51.0),
-                 fontsize=7.3, fontweight="bold", color=C_TEAL,
+    # Clean non-overlapping callouts (three distinct non-overlapping horizontal columns!)
+    ax1.annotate("+6.67 pt\n(p=0.0063)", xy=(1200, 45.35), xytext=(1050, 50.4),
+                 fontsize=7.0, fontweight="bold", color=C_TEAL,
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
-    ax1.annotate("+7.67 pt (3-run)\n(p=0.00068)", xy=(3600, 50.7), xytext=(3900, 53.6),
-                 fontsize=7.3, fontweight="bold", color=C_TEAL,
+    ax1.annotate("+7.67 pt\n(p=0.00068;\npool44=0.0231)", xy=(3600, 50.85), xytext=(2850, 54.4),
+                 fontsize=6.9, fontweight="bold", color=C_TEAL,
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
-    ax1.annotate("+0.50 pt\n(p=1.00, crossover)", xy=(8000, 45.15), xytext=(6150, 38.4),
-                 fontsize=7.2, color=C_ORANGE, fontweight="bold",
-                 arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.9))
+    ax1.annotate("+4.50 vs Raw (n.s. Holm)\n+0.83 vs Sym (converged)", xy=(8000, 51.45), xytext=(6650, 56.2),
+                 ha="center", va="center", fontsize=6.6, color=C_ORANGE, fontweight="bold",
+                 bbox=dict(facecolor="white", edgecolor="#FED7AA", boxstyle="round,pad=0.22", lw=0.7),
+                 arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.85))
 
-    ax1.set_xticks([1200, 3600, 8000])
-    ax1.set_xticklabels(["1,200\n(Tight)", "3,600\n(Standard, 3-run)", "8,000\n(Wide)"])
-    ax1.set_xlim(600, 8750)
-    ax1.set_ylim(32.5, 57.5)
-    ax1.set_xlabel("Context Token Budget B")
+    ax1.set_xticks([1200, 2000, 3600, 5000, 6500, 8000])
+    ax1.set_xticklabels(["1.2k", "2k", "3.6k", "5k", "6.5k", "8.0k"])
+    ax1.set_xlim(650, 8750)
+    ax1.set_ylim(32.5, 59.5)
+    ax1.set_xlabel("Context Token Budget B (linear scale)")
     ax1.set_ylabel("Exact 4-Way MCQ Accuracy (%)")
-    ax1.set_title("(A) Prospective PersonaMem-v2 Dense (n = 200)", loc="left", pad=10)
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.4)
+    ax1.set_title("(A) Prospective PersonaMem-v2 Dense (3×3, n = 200)", loc="left", pad=10)
+    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.0)
     ax1.grid(linestyle=":", alpha=0.5, zorder=0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    # Panel B: Retrospective LME CPU Gold-Turn Survival vs Budget (n=400, 375 gold-retrieved questions)
+    # Panel B: Retrospective LME CPU Gold-Turn Survival vs Budget (linear scale)
     budgets_b = np.array([1200, 2400, 3600, 6000, 8000])
     raw_b  = np.array([26.93, 34.93, 63.20, 80.80, 85.60])
     sym_b  = np.array([38.40, 73.87, 85.07, 95.73, 97.60])
     arvb_b = np.array([75.73, 92.00, 96.27, 98.93, 99.20])
 
-    ax2.axvspan(6000, 8450, color="#FEF3C7", alpha=0.45, zorder=0, label="Saturation zone (crossover)")
+    ax2.axvspan(6000, 8450, color="#FEF3C7", alpha=0.45, zorder=0, label="Saturation zone (convergence)")
     ax2.plot(budgets_b, raw_b,  marker="o", lw=1.9, ms=5.5, color=C_SLATE, label="Dense Raw")
     ax2.plot(budgets_b, sym_b,  marker="^", lw=1.9, ms=5.5, color=C_BLUE,  label="Sym. Q-Window")
     ax2.plot(budgets_b, arvb_b, marker="s", lw=2.3, ms=6.0, color=C_TEAL,  label="Locked ARVB")
@@ -589,14 +594,14 @@ def make_f6():
     ax2.text(3980, 63.20 - 3.4, "63.2%", ha="left",   va="top", fontsize=7.1, color=C_SLATE)
     ax2.text(8000, 85.60 - 3.8, "85.6%", ha="center", va="top", fontsize=7.1, color=C_SLATE)
 
-    ax2.set_xticks([1200, 2400, 3600, 6000, 8000])
-    ax2.set_xticklabels(["1.2k", "2.4k", "3.6k", "6.0k", "8.0k"])
+    ax2.set_xticks([1200, 2400, 3600, 4800, 6000, 7200, 8000])
+    ax2.set_xticklabels(["1.2k", "2.4k", "3.6k", "4.8k", "6.0k", "7.2k", "8.0k"])
     ax2.set_xlim(700, 8450)
     ax2.set_ylim(18, 107)
-    ax2.set_xlabel("Context Token Budget B")
+    ax2.set_xlabel("Context Token Budget B (linear scale)")
     ax2.set_ylabel("All-Gold Question Survival (% of 375)")
     ax2.set_title("(B) LongMemEval_S Gold Survival vs. Budget", loc="left", pad=10)
-    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.3)
+    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.2)
     ax2.grid(linestyle=":", alpha=0.5, zorder=0)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
