@@ -21,7 +21,7 @@ PREV_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "mathtext.fontset": "stixsans",
+    "mathtext.fontset": "dejavusans",
     "font.size": 9.0,
     "axes.titlesize": 9.8,
     "axes.titleweight": "bold",
@@ -196,13 +196,14 @@ def make_f2():
         "Raw (skip-fit)",
         "Equal Quota",
         "Sym. Q-Window",
+        "Sent-BM25",
         "ARVB w/o lex",
         "Full ARVB",
     ]
-    unclipped = np.array([69.30, 74.61, 55.81, 78.62, 91.82, 93.54])
-    id_total  = np.array([71.74, 77.04, 57.39, 88.81, 95.27, 97.13])
+    unclipped = np.array([69.30, 74.61, 55.81, 78.62, 11.91, 91.82, 93.54])
+    id_total  = np.array([71.74, 77.04, 57.39, 88.81, 90.24, 95.27, 97.13])
     clipped_extra = id_total - unclipped
-    sess_cnt  = [2.07, 3.05, 10.00, 3.67, 5.28, 5.20]
+    sess_cnt  = [2.07, 3.05, 10.00, 3.67, 9.60, 5.28, 5.20]
     y_b = np.arange(len(labels_b))
 
     ax2.barh(y_b, unclipped, height=0.54, color=C_NAVY, label="Unclipped gold turns", zorder=3)
@@ -214,7 +215,7 @@ def make_f2():
     ax2.text(132.0, -0.58, "Sessions", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_SLATE)
     for i, (tot, sc) in enumerate(zip(id_total, sess_cnt)):
         ax2.text(tot + 1.8, i, f"{tot:.1f}%", va="center", ha="left", fontsize=7.7,
-                 fontweight="bold" if i >= 4 else "normal", color="#0F172A")
+                 fontweight="bold" if i >= 5 else "normal", color="#0F172A")
         ax2.text(132.0, i, f"{sc:.1f} sess.", va="center", ha="center", fontsize=7.5, color=C_SLATE)
 
     ax2.set_yticks(y_b)
@@ -238,7 +239,6 @@ def make_f2():
 # ==============================================================================
 def make_f3():
     rows = [
-        ("LLMLingua-2 (Default Whole-Prompt)", 34.75, *wilson_ci(139, 400), "ds_dense", C_RED, None),
         ("Raw Packing",                        62.75, *wilson_ci(251, 400), "ds_dense", C_SLATE, None),
         ("Equal Session Quota",                65.25, *wilson_ci(261, 400), "ds_dense", C_SLATE, None),
         ("Uniform Clip (460 chars)",           72.25, *wilson_ci(289, 400), "ds_dense", C_SLATE, None),
@@ -305,21 +305,21 @@ def make_f3():
             ax.scatter([acc], [cur_y], marker=marker, s=34, color=col, zorder=5)
             annot = f"{acc:.2f}% [{lo:.1f}, {hi:.1f}]"
 
-        ax.text(91.5, cur_y, annot, va="center", ha="left", fontsize=7.6,
+        ax.text(90.3, cur_y, annot, va="center", ha="left", fontsize=7.6,
                 fontweight="bold" if ("F3:" in lbl or "Full ARVB" in lbl) else "normal", color="#0F172A")
         cur_y += 1.0
 
     for sy in sep_map.values():
         ax.axhline(sy - 0.35, color="#CBD5E1", linestyle="--", linewidth=0.9, zorder=1)
 
-    ax.text(29.0, -0.85, "Dense BGE-M3 — DeepSeek-Flash (n = 400): Neural, Turn-Level & 4-Arm Factor Split",
+    ax.text(52.5, -0.85, "Dense BGE-M3 — DeepSeek-Flash (n = 400): Neural, Turn-Level & 4-Arm Factor Split",
             fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
-    ax.text(29.0, sep_map["sep_glm"] + 0.28, "Dense BGE-M3 — GLM-4.5-Air (n = 400): Second Reasoning Family",
+    ax.text(52.5, sep_map["sep_glm"] + 0.28, "Dense BGE-M3 — GLM-4.5-Air (n = 400): Second Reasoning Family",
             fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
     if has_q72:
-        ax.text(29.0, sep_map["sep_q72"] + 0.28, "Dense BGE-M3 — Qwen2.5-72B-Instruct (n = 400): Non-Reasoning Family (Cross-Family Judge)",
+        ax.text(52.5, sep_map["sep_q72"] + 0.28, "Dense BGE-M3 — Qwen2.5-72B-Instruct (n = 400): Non-Reasoning Family (Cross-Family Judge)",
                 fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
-    ax.text(29.0, sep_map["sep_bm25"] + 0.28, "Turn-Level Okapi BM25 — DeepSeek-Flash (n = 400)",
+    ax.text(52.5, sep_map["sep_bm25"] + 0.28, "Turn-Level Okapi BM25 — DeepSeek-Flash (n = 400)",
             fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
 
     ax.axvline(75.50, color=C_ORANGE, linestyle=":", linewidth=0.9, alpha=0.55, zorder=1)
@@ -328,10 +328,12 @@ def make_f3():
     ax.set_yticks(y_pos)
     ax.set_yticklabels(y_labels)
     ax.set_ylim(cur_y - 0.2, -1.4)
-    ax.set_xlim(28, 108.5)
-    ax.set_xticks([30, 40, 50, 60, 70, 80, 90])
-    ax.set_xticklabels([f"{x}%" for x in [30, 40, 50, 60, 70, 80, 90]])
+    ax.set_xlim(52, 102.5)
+    ax.set_xticks([55, 60, 65, 70, 75, 80, 85, 90])
+    ax.set_xticklabels([f"{x}%" for x in [55, 60, 65, 70, 75, 80, 85, 90]])
     ax.set_xlabel("LongMemEval_S Accuracy on Retrospective Test Split (n = 400; 95% Wilson CI or 3-Run Mean ± SD)")
+    ax.text(0.0, -0.155, "Note: Unstructured whole-prompt LLMLingua-2 diagnostic sanity check scores 34.75% [30.2, 39.5] (off-scale; Table 5).",
+            transform=ax.transAxes, fontsize=7.3, color=C_SLATE, style="italic")
     ax.grid(axis="x", linestyle=":", alpha=0.45, zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -354,11 +356,11 @@ def make_f4():
     name_map = {
         "abl_pf_no_arvb_lme": "LME: w/o ARVB",
         "abl_pf_no_pres_lme": "LME: w/o Scaffolds (P1–P5)",
-        "abl_pf_no_p1_lme":   "LME: w/o P1 (Date/Recency)",
+        "abl_pf_no_p1_lme":   "LME: w/o P1 (Evolution Filter)",
         "abl_pf_no_p2_lme":   "LME: w/o P2 (Calendar Math)",
         "abl_pf_no_p3_lme":   "LME: w/o P3 (Count Ledger)",
-        "abl_pf_no_p4_lme":   "LME: w/o P4 (Pronoun Guard)",
-        "abl_pf_no_p5_lme":   "LME: w/o P5 (Concise Prompt)",
+        "abl_pf_no_p4_lme":   "LME: w/o P4 (Attribution Guard)",
+        "abl_pf_no_p5_lme":   "LME: w/o P5 (U-Shape Assembly)",
         "abl_v2_no_pres_loco":"LoCoMo: w/o Scaffolds (P1–P5)",
     }
     items = lme_abl + loco_abl[:1]
@@ -517,10 +519,95 @@ def make_f5():
 
     save_fig(fig, "F5_dual_tier_and_clusters")
 
+# ==============================================================================
+# FIGURE 6: Multi-Budget Crossover Curve (Prospective PM2 Dense & LME Survival)
+# ==============================================================================
+def make_f6():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.15), gridspec_kw={"width_ratios": [1.05, 1.0]})
+    plt.subplots_adjust(wspace=0.32)
+
+    # Panel A: Prospective PersonaMem-v2 Dense (n=200 independent personas, exact 4-way MCQ, 0 LLM judge)
+    budgets_a = np.array([1200, 3600, 8000])
+    raw_a  = np.array([35.50, 41.17, 45.00])
+    sym_a  = np.array([40.00, 45.33, 48.00])
+    arvb_a = np.array([45.50, 48.83, 45.50])
+
+    ax1.plot(budgets_a, raw_a,  marker="o", lw=1.9, ms=6, color=C_SLATE, label="Dense Raw")
+    ax1.plot(budgets_a, sym_a,  marker="^", lw=1.9, ms=6, color=C_BLUE,  label="Sym. Q-Window")
+    ax1.plot(budgets_a, arvb_a, marker="s", lw=2.3, ms=6.5, color=C_TEAL, label="Locked ARVB (zero tuning)")
+
+    # Exact 3-run SD error bars at B = 3,600 (3 independent repeats)
+    ax1.errorbar([3600], [41.17], yerr=[0.29], fmt="none", ecolor=C_SLATE, capsize=3.5, lw=1.4, zorder=5)
+    ax1.errorbar([3600], [45.33], yerr=[0.76], fmt="none", ecolor=C_BLUE,  capsize=3.5, lw=1.4, zorder=5)
+    ax1.errorbar([3600], [48.83], yerr=[1.76], fmt="none", ecolor=C_TEAL,  capsize=3.5, lw=1.6, zorder=5)
+
+    # Horizontal token-efficiency reference: ARVB @ 1,200 (45.5%) vs Raw @ 8,000 (45.0%)
+    ax1.axhline(45.50, color=C_TEAL, linestyle=":", lw=1.0, alpha=0.65, zorder=1)
+    ax1.annotate("ARVB @ 1.2k ≈ Raw @ 8.0k\n(6.7× fewer tokens)",
+                 xy=(7900, 45.55), xytext=(6950, 52.3), ha="center", va="center",
+                 fontsize=6.9, color=C_TEAL, style="italic",
+                 bbox=dict(facecolor="white", edgecolor="#CBD5E1", boxstyle="round,pad=0.25", lw=0.7),
+                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.8, ls="--"))
+
+    # Clean non-overlapping callouts
+    ax1.annotate("+10.0 pt\n(p=0.0029)", xy=(1200, 45.7), xytext=(1450, 51.0),
+                 fontsize=7.3, fontweight="bold", color=C_TEAL,
+                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
+    ax1.annotate("+7.67 pt (3-run)\n(p=0.00068)", xy=(3600, 50.7), xytext=(3900, 53.6),
+                 fontsize=7.3, fontweight="bold", color=C_TEAL,
+                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
+    ax1.annotate("+0.50 pt\n(p=1.00, crossover)", xy=(8000, 45.15), xytext=(6150, 38.4),
+                 fontsize=7.2, color=C_ORANGE, fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.9))
+
+    ax1.set_xticks([1200, 3600, 8000])
+    ax1.set_xticklabels(["1,200\n(Tight)", "3,600\n(Standard, 3-run)", "8,000\n(Wide)"])
+    ax1.set_xlim(600, 8750)
+    ax1.set_ylim(32.5, 57.5)
+    ax1.set_xlabel("Context Token Budget B")
+    ax1.set_ylabel("Exact 4-Way MCQ Accuracy (%)")
+    ax1.set_title("(A) Prospective PersonaMem-v2 Dense (n = 200)", loc="left", pad=10)
+    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.4)
+    ax1.grid(linestyle=":", alpha=0.5, zorder=0)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+
+    # Panel B: Retrospective LME CPU Gold-Turn Survival vs Budget (n=400, 375 gold-retrieved questions)
+    budgets_b = np.array([1200, 2400, 3600, 6000, 8000])
+    raw_b  = np.array([26.93, 34.93, 63.20, 80.80, 85.60])
+    sym_b  = np.array([38.40, 73.87, 85.07, 95.73, 97.60])
+    arvb_b = np.array([75.73, 92.00, 96.27, 98.93, 99.20])
+
+    ax2.axvspan(6000, 8450, color="#FEF3C7", alpha=0.45, zorder=0, label="Saturation zone (crossover)")
+    ax2.plot(budgets_b, raw_b,  marker="o", lw=1.9, ms=5.5, color=C_SLATE, label="Dense Raw")
+    ax2.plot(budgets_b, sym_b,  marker="^", lw=1.9, ms=5.5, color=C_BLUE,  label="Sym. Q-Window")
+    ax2.plot(budgets_b, arvb_b, marker="s", lw=2.3, ms=6.0, color=C_TEAL,  label="Locked ARVB")
+
+    for x, y_a in [(1200, 75.73), (3600, 96.27), (8000, 99.20)]:
+        ax2.text(x, y_a + 2.4, f"{y_a:.1f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=C_TEAL)
+    ax2.text(1200, 26.93 - 3.6, "26.9%", ha="center", va="top", fontsize=7.1, color=C_SLATE)
+    ax2.text(3980, 63.20 - 3.4, "63.2%", ha="left",   va="top", fontsize=7.1, color=C_SLATE)
+    ax2.text(8000, 85.60 - 3.8, "85.6%", ha="center", va="top", fontsize=7.1, color=C_SLATE)
+
+    ax2.set_xticks([1200, 2400, 3600, 6000, 8000])
+    ax2.set_xticklabels(["1.2k", "2.4k", "3.6k", "6.0k", "8.0k"])
+    ax2.set_xlim(700, 8450)
+    ax2.set_ylim(18, 107)
+    ax2.set_xlabel("Context Token Budget B")
+    ax2.set_ylabel("All-Gold Question Survival (% of 375)")
+    ax2.set_title("(B) LongMemEval_S Gold Survival vs. Budget", loc="left", pad=10)
+    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.3)
+    ax2.grid(linestyle=":", alpha=0.5, zorder=0)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+
+    save_fig(fig, "F6_budget_crossover")
+
 if __name__ == "__main__":
     make_f1()
     make_f2()
     make_f3()
     make_f4()
     make_f5()
-    print("[ALL_MPL_FIGURES_V51_DONE]")
+    make_f6()
+    print("[ALL_MPL_FIGURES_V52_DONE]")

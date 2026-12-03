@@ -22,9 +22,19 @@ const R1 = path.join(ROOT, 'eval', 'results_r1');
 const PRES = require(path.join(ROOT, 'app', 'lib', 'presentation.js'));
 const DATA_PATH = path.join(ROOT, 'eval', 'data', 'personamem_v2', 'prospective_200_clean.json');
 const CHAT_DIR = path.join(ROOT, 'eval', 'data', 'personamem_v2', 'chats');
+function argVal(flag, defVal) {
+  const i = process.argv.indexOf(flag);
+  return (i >= 0 && i + 1 < process.argv.length) ? process.argv[i + 1] : defVal;
+}
 const IS_NON_REASONING = process.argv.includes('--non-reasoning');
+const BUDGET_TOK = Math.max(400, parseInt(argVal('--budget', '3600'), 10) || 3600);
+const CUSTOM_OUT_TAG = argVal('--out-tag', '');
+const CUSTOM_ARMS = argVal('--arms', '');
 const CACHE_DIR = path.join(R1, '_pm2_dense_bge_m3_cache');
-const OUT_DIR = path.join(R1, IS_NON_REASONING ? 'prospective_personamem_v2_dense_nonreasoning_200' : 'prospective_personamem_v2_dense_200');
+const OUT_DIR = path.join(
+  R1,
+  CUSTOM_OUT_TAG || (IS_NON_REASONING ? 'prospective_personamem_v2_dense_nonreasoning_200' : 'prospective_personamem_v2_dense_200')
+);
 fs.mkdirSync(CACHE_DIR, { recursive: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -315,13 +325,13 @@ async function main() {
     t.topSessions = scored.slice(0, TOP_K);
   }
 
-  const ARMS = ['dense_raw', 'dense_sym_qwindow', 'dense_locked_arvb', 'dense_arvb_no_guard'];
+  const ARMS = CUSTOM_ARMS ? CUSTOM_ARMS.split(',').map(s => s.trim()).filter(Boolean) : ['dense_raw', 'dense_sym_qwindow', 'dense_locked_arvb', 'dense_arvb_no_guard'];
   const survStats = {};
-  console.log(`\n[PersonaMem-v2 Dense BGE-M3 | n=${tasks.length}, topK=${TOP_K} sess] Gold-Snippet Survival:`);
+  console.log(`\n[PersonaMem-v2 Dense BGE-M3 | n=${tasks.length}, topK=${TOP_K} sess, B=${BUDGET_TOK}, out=${path.basename(OUT_DIR)}] Gold-Snippet Survival:`);
   for (const arm of ARMS) {
     let sumTurns = 0, sumUser = 0, goldHit = 0, goldDenom = 0, activeN = 0, top10Recall = 0;
     for (const t of tasks) {
-      const r = assembleStrictDense(t.topSessions, t.roleStats, t.query, arm, 3600);
+      const r = assembleStrictDense(t.topSessions, t.roleStats, t.query, arm, BUDGET_TOK);
       sumTurns += r.packed_turns; sumUser += r.user_turns;
       if (r.arvb_active) activeN++;
       const needle = (t.gold_snippet_head || '').slice(0, 60).replace(/\s+/g, ' ').trim().toLowerCase();
@@ -355,7 +365,7 @@ async function main() {
     console.log(`[PM2-Dense | ${arm}] cached=${existing.size}, todo=${todo.length}`);
     let done = existing.size;
     await runPool(todo, 14, async t => {
-      const p = assembleStrictDense(t.topSessions, t.roleStats, t.query, arm, 3600);
+      const p = assembleStrictDense(t.topSessions, t.roleStats, t.query, arm, BUDGET_TOK);
       const res = await callDS(dsKey, buildMCQPrompt(t, p.ctx));
       if (res.usage) ledger.record(arm, res.usage);
       const pred = parseLetter(res.content);
@@ -386,22 +396,26 @@ async function main() {
     armRes[arm] = { ok, n: tasks.length, acc: +(ok / tasks.length).toFixed(4), ci95: wilsonCI95(ok, tasks.length), by_type: byType };
   }
 
+  const mcnemarOut = {};
+  const pairDefs = [
+    ['raw_vs_sym', 'dense_raw', 'dense_sym_qwindow'],
+    ['raw_vs_locked_arvb', 'dense_raw', 'dense_locked_arvb'],
+    ['raw_vs_arvb_no_guard', 'dense_raw', 'dense_arvb_no_guard'],
+    ['sym_vs_locked_arvb', 'dense_sym_qwindow', 'dense_locked_arvb'],
+    ['sym_vs_arvb_no_guard', 'dense_sym_qwindow', 'dense_arvb_no_guard'],
+    ['locked_arvb_vs_no_guard', 'dense_locked_arvb', 'dense_arvb_no_guard']
+  ];
+  for (const [k, a, b] of pairDefs) if (maps[a] && maps[b]) mcnemarOut[k] = mcnemar(maps[a], maps[b]);
   const summary = {
     benchmark: 'UPenn PersonaMem-v2 Dense BGE-M3 (32k, 200 independent personas, exact 4-way MCQ, 0 LLM judge)',
     hf_sha: data.hf_sha,
     seed: data.seed,
+    budget: BUDGET_TOK,
     n: tasks.length,
     retriever: 'Dense Session RAG (BAAI/bge-m3, 10-turn sessions, topK=10)',
     survival: survStats,
     arms: armRes,
-    mcnemar: {
-      raw_vs_sym: mcnemar(maps.dense_raw, maps.dense_sym_qwindow),
-      raw_vs_locked_arvb: mcnemar(maps.dense_raw, maps.dense_locked_arvb),
-      raw_vs_arvb_no_guard: mcnemar(maps.dense_raw, maps.dense_arvb_no_guard),
-      sym_vs_locked_arvb: mcnemar(maps.dense_sym_qwindow, maps.dense_locked_arvb),
-      sym_vs_arvb_no_guard: mcnemar(maps.dense_sym_qwindow, maps.dense_arvb_no_guard),
-      locked_arvb_vs_no_guard: mcnemar(maps.dense_locked_arvb, maps.dense_arvb_no_guard)
-    },
+    mcnemar: mcnemarOut,
     usage_ledger: ledger.summary()
   };
   fs.writeFileSync(path.join(OUT_DIR, 'summary.json'), JSON.stringify(summary, null, 2), 'utf8');
