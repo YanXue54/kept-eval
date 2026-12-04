@@ -1,0 +1,202 @@
+{
+  "experiment": "E3 + E5: LongMemEval_S D_test Dense Controls (Role-Blind Length Damping, Length-Boost <=550, ARVB+Chronological)",
+  "arms": {
+    "role_blind_length_damping": {
+      "ok": 327,
+      "n": 400,
+      "acc_pct": 81.75,
+      "wilson_ci95_pct": [
+        77.67,
+        85.23
+      ],
+      "by_category": {
+        "single-session-user": {
+          "ok": 52,
+          "n": 56,
+          "acc_pct": 92.86
+        },
+        "multi-session": {
+          "ok": 85,
+          "n": 106,
+          "acc_pct": 80.19
+        },
+        "single-session-preference": {
+          "ok": 15,
+          "n": 24,
+          "acc_pct": 62.5
+        },
+        "temporal-reasoning": {
+          "ok": 95,
+          "n": 107,
+          "acc_pct": 88.79
+        },
+        "knowledge-update": {
+          "ok": 49,
+          "n": 62,
+          "acc_pct": 79.03
+        },
+        "single-session-assistant": {
+          "ok": 31,
+          "n": 45,
+          "acc_pct": 68.89
+        }
+      },
+      "vs_full_arvb": {
+        "gains": 17,
+        "losses": 23,
+        "net": -6,
+        "exact_p": 0.429591
+      },
+      "vs_raw": {
+        "gains": 94,
+        "losses": 18,
+        "net": 76,
+        "exact_p": 0
+      }
+    },
+    "length_boost_550": {
+      "ok": 337,
+      "n": 400,
+      "acc_pct": 84.25,
+      "wilson_ci95_pct": [
+        80.36,
+        87.49
+      ],
+      "by_category": {
+        "single-session-user": {
+          "ok": 54,
+          "n": 56,
+          "acc_pct": 96.43
+        },
+        "multi-session": {
+          "ok": 87,
+          "n": 106,
+          "acc_pct": 82.08
+        },
+        "single-session-preference": {
+          "ok": 16,
+          "n": 24,
+          "acc_pct": 66.67
+        },
+        "temporal-reasoning": {
+          "ok": 93,
+          "n": 107,
+          "acc_pct": 86.92
+        },
+        "knowledge-update": {
+          "ok": 51,
+          "n": 62,
+          "acc_pct": 82.26
+        },
+        "single-session-assistant": {
+          "ok": 36,
+          "n": 45,
+          "acc_pct": 80
+        }
+      },
+      "vs_full_arvb": {
+        "gains": 16,
+        "losses": 12,
+        "net": 4,
+        "exact_p": 0.571588
+      },
+      "vs_raw": {
+        "gains": 100,
+        "losses": 14,
+        "net": 86,
+        "exact_p": 0
+      }
+    },
+    "arvb_chronological": {
+      "ok": 332,
+      "n": 400,
+      "acc_pct": 83,
+      "wilson_ci95_pct": [
+        79.01,
+        86.36
+      ],
+      "by_category": {
+        "single-session-user": {
+          "ok": 53,
+          "n": 56,
+          "acc_pct": 94.64
+        },
+        "multi-session": {
+          "ok": 86,
+          "n": 106,
+          "acc_pct": 81.13
+        },
+        "single-session-preference": {
+          "ok": 15,
+          "n": 24,
+          "acc_pct": 62.5
+        },
+        "temporal-reasoning": {
+          "ok": 92,
+          "n": 107,
+          "acc_pct": 85.98
+        },
+        "knowledge-update": {
+          "ok": 46,
+          "n": 62,
+          "acc_pct": 74.19
+        },
+        "single-session-assistant": {
+          "ok": 40,
+          "n": 45,
+          "acc_pct": 88.89
+        }
+      },
+      "vs_full_arvb": {
+        "gains": 16,
+        "losses": 17,
+        "net": -1,
+        "exact_p": 1
+      },
+      "vs_raw": {
+        "gains": 98,
+        "losses": 17,
+        "net": 81,
+        "exact_p": 0
+      }
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 1200,
+      "cached_input": 895080,
+      "uncached_input": 3090036,
+      "output": 198940,
+      "rmb": 3.9037,
+      "usd": 0.5384,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "role_blind_length_damping": {
+        "calls": 400,
+        "cached_input": 3328,
+        "uncached_input": 1356695,
+        "output": 69495,
+        "rmb": 1.6347,
+        "usd": 0.2255
+      },
+      "length_boost_550": {
+        "calls": 400,
+        "cached_input": 745960,
+        "uncached_input": 578318,
+        "output": 64740,
+        "rmb": 0.8522,
+        "usd": 0.1175
+      },
+      "arvb_chronological": {
+        "calls": 400,
+        "cached_input": 145792,
+        "uncached_input": 1155023,
+        "output": 64705,
+        "rmb": 1.4168,
+        "usd": 0.1954
+      }
+    }
+  }
+}

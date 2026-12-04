@@ -1,0 +1,188 @@
+{
+  "experiment": "E4: Unified Qwen/Qwen2.5-72B-Instruct Re-Judgement of CodeMemo Dense (n=153 x 3 = 459 outputs)",
+  "judge_model": "Qwen/Qwen2.5-72B-Instruct",
+  "n_items": 153,
+  "n_distinct_evidence_sessions": 36,
+  "cross_judge_ds_vs_qwen_dense_459": {
+    "n": 459,
+    "agree_pct": 91.94,
+    "kappa": 0.8331,
+    "tp": 255,
+    "tn": 167,
+    "ds1_qw0": 31,
+    "ds0_qw1": 6
+  },
+  "arms_qwen72b": {
+    "dense_raw": {
+      "ok": 92,
+      "n": 153,
+      "acc_pct": 60.13,
+      "wilson_ci95_pct": [
+        52.22,
+        67.55
+      ],
+      "reverse_skew_p02_p03": {
+        "ok": 48,
+        "n": 103,
+        "acc_pct": 46.6
+      },
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 44,
+          "n": 50,
+          "acc_pct": 88
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 27,
+          "n": 53,
+          "acc_pct": 50.94
+        },
+        "project_03_memory_system": {
+          "ok": 21,
+          "n": 50,
+          "acc_pct": 42
+        }
+      }
+    },
+    "dense_sym_qwindow": {
+      "ok": 88,
+      "n": 153,
+      "acc_pct": 57.52,
+      "wilson_ci95_pct": [
+        49.59,
+        65.07
+      ],
+      "reverse_skew_p02_p03": {
+        "ok": 44,
+        "n": 103,
+        "acc_pct": 42.72
+      },
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 44,
+          "n": 50,
+          "acc_pct": 88
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 24,
+          "n": 53,
+          "acc_pct": 45.28
+        },
+        "project_03_memory_system": {
+          "ok": 20,
+          "n": 50,
+          "acc_pct": 40
+        }
+      }
+    },
+    "dense_forced_arvb": {
+      "ok": 81,
+      "n": 153,
+      "acc_pct": 52.94,
+      "wilson_ci95_pct": [
+        45.06,
+        60.68
+      ],
+      "reverse_skew_p02_p03": {
+        "ok": 37,
+        "n": 103,
+        "acc_pct": 35.92
+      },
+      "by_project": {
+        "project_01_cli_tool": {
+          "ok": 44,
+          "n": 50,
+          "acc_pct": 88
+        },
+        "project_02_multi_repo_tool": {
+          "ok": 20,
+          "n": 53,
+          "acc_pct": 37.74
+        },
+        "project_03_memory_system": {
+          "ok": 17,
+          "n": 50,
+          "acc_pct": 34
+        }
+      }
+    }
+  },
+  "item_mcnemar_qwen72b": {
+    "forced_vs_raw_all153": {
+      "gains": 9,
+      "losses": 20,
+      "net": -11,
+      "exact_p": 0.061428
+    },
+    "sym_vs_raw_all153": {
+      "gains": 9,
+      "losses": 13,
+      "net": -4,
+      "exact_p": 0.523467
+    },
+    "forced_vs_sym_all153": {
+      "gains": 12,
+      "losses": 19,
+      "net": -7,
+      "exact_p": 0.281042
+    },
+    "forced_vs_raw_rev103": {
+      "gains": 7,
+      "losses": 18,
+      "net": -11,
+      "exact_p": 0.043285
+    },
+    "sym_vs_raw_rev103": {
+      "gains": 5,
+      "losses": 9,
+      "net": -4,
+      "exact_p": 0.42395
+    }
+  },
+  "session_cluster_stats_qwen72b": {
+    "forced_vs_raw_all153": {
+      "n": 153,
+      "k_sess": 36,
+      "nz_sess": 10,
+      "delta": -7.19,
+      "ci95": [
+        -13.85,
+        -2.24
+      ],
+      "p_perm": 0.017578
+    },
+    "sym_vs_raw_all153": {
+      "n": 153,
+      "k_sess": 36,
+      "nz_sess": 15,
+      "delta": -2.61,
+      "ci95": [
+        -8.05,
+        2.96
+      ],
+      "p_perm": 0.485046
+    },
+    "forced_vs_sym_all153": {
+      "n": 153,
+      "k_sess": 36,
+      "nz_sess": 16,
+      "delta": -4.58,
+      "ci95": [
+        -10.64,
+        0.69
+      ],
+      "p_perm": 0.168457
+    },
+    "forced_vs_raw_rev103": {
+      "n": 103,
+      "k_sess": 22,
+      "nz_sess": 8,
+      "delta": -10.68,
+      "ci95": [
+        -20.48,
+        -4.03
+      ],
+      "p_perm": 0.007812
+    }
+  }
+}

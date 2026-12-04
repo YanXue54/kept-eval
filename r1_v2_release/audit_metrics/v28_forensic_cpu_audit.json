@@ -1,0 +1,267 @@
+{
+  "corpus_skew": {
+    "lme_500": {
+      "pooled_uAvg": 251,
+      "pooled_aAvg": 1720.6,
+      "pooled_ratio": 6.86,
+      "per_hist_min": 3.1,
+      "per_hist_med": 7.02,
+      "per_hist_max": 9.88
+    },
+    "locomo_10": {
+      "pooled_uAvg": 126.8,
+      "pooled_aAvg": 120.3,
+      "pooled_ratio": 0.95,
+      "per_hist_min": 0.8,
+      "per_hist_med": 0.94,
+      "per_hist_max": 1.14
+    },
+    "personamem_200": {
+      "pooled_uAvg": 224.7,
+      "pooled_aAvg": 1107.1,
+      "pooled_ratio": 4.93,
+      "macro_uAvg": 225.1,
+      "macro_aAvg": 1122.6,
+      "per_hist_min": 3.17,
+      "per_hist_med": 4.97,
+      "per_hist_max": 8.86
+    },
+    "codememo_3": {
+      "pooled_uAvg": 579.5,
+      "pooled_aAvg": 251,
+      "pooled_ratio": 0.43,
+      "by_project": {
+        "project_01_cli_tool": {
+          "js_exact": {
+            "uN": 167,
+            "aN": 154,
+            "uAvg": 146.2,
+            "aAvg": 446.6,
+            "ratio": 3.05
+          },
+          "bm25_json": {
+            "uN": 167,
+            "aN": 154,
+            "uAvg": 146,
+            "aAvg": 447,
+            "ratio": 3.05,
+            "isAsym": false
+          },
+          "dense_json": {
+            "uN": 167,
+            "aN": 154,
+            "uAvg": 146,
+            "aAvg": 448,
+            "ratio": 3.07,
+            "isAsym": false,
+            "chunks": 38
+          }
+        },
+        "project_02_multi_repo_tool": {
+          "js_exact": {
+            "uN": 6045,
+            "aN": 8322,
+            "uAvg": 568.6,
+            "aAvg": 192.6,
+            "ratio": 0.34
+          },
+          "bm25_json": {
+            "uN": 6045,
+            "aN": 8322,
+            "uAvg": 569,
+            "aAvg": 193,
+            "ratio": 0.34,
+            "isAsym": false
+          },
+          "dense_json": {
+            "uN": 6045,
+            "aN": 8322,
+            "uAvg": 569,
+            "aAvg": 195,
+            "ratio": 0.34,
+            "isAsym": false,
+            "chunks": 1461
+          }
+        },
+        "project_03_memory_system": {
+          "js_exact": {
+            "uN": 21403,
+            "aN": 30970,
+            "uAvg": 586,
+            "aAvg": 265.7,
+            "ratio": 0.45
+          },
+          "bm25_json": {
+            "uN": 21403,
+            "aN": 30970,
+            "uAvg": 586,
+            "aAvg": 266,
+            "ratio": 0.45,
+            "isAsym": false
+          },
+          "dense_json": {
+            "uN": 21403,
+            "aN": 30970,
+            "uAvg": 586,
+            "aAvg": 268,
+            "ratio": 0.46,
+            "isAsym": false,
+            "chunks": 5241
+          }
+        }
+      }
+    }
+  },
+  "table3_and_latency": {
+    "table3_modes": [
+      {
+        "label": "Dense Raw (break)",
+        "packed_turns": 16.4,
+        "distinct_sess": 2.07,
+        "user_share_pct": 52.6,
+        "micro_id_pct": 71.74,
+        "micro_unclip_pct": 69.3,
+        "all_gold_q": "237/375",
+        "all_gold_pct": 63.2
+      },
+      {
+        "label": "Dense Raw (skip-to-fit)",
+        "packed_turns": 19.5,
+        "distinct_sess": 3.05,
+        "user_share_pct": 59.6,
+        "micro_id_pct": 77.04,
+        "micro_unclip_pct": 74.61,
+        "all_gold_q": "265/375",
+        "all_gold_pct": 70.67
+      },
+      {
+        "label": "Sym. Focused Window",
+        "packed_turns": 36.1,
+        "distinct_sess": 3.67,
+        "user_share_pct": 50.7,
+        "micro_id_pct": 88.81,
+        "micro_unclip_pct": 78.62,
+        "all_gold_q": "319/375",
+        "all_gold_pct": 85.07
+      },
+      {
+        "label": "Role-Blind Length Damping",
+        "packed_turns": 54.7,
+        "distinct_sess": 9.84,
+        "user_share_pct": 91.3,
+        "micro_id_pct": 96.99,
+        "micro_unclip_pct": 88.09,
+        "all_gold_q": "354/375",
+        "all_gold_pct": 94.4
+      },
+      {
+        "label": "Length-Boost (<=550)",
+        "packed_turns": 37.9,
+        "distinct_sess": 5.49,
+        "user_share_pct": 65.6,
+        "micro_id_pct": 97.13,
+        "micro_unclip_pct": 92.25,
+        "all_gold_q": "361/375",
+        "all_gold_pct": 96.27
+      },
+      {
+        "label": "Full ARVB (break)",
+        "packed_turns": 35.5,
+        "distinct_sess": 5.2,
+        "user_share_pct": 67.5,
+        "micro_id_pct": 97.13,
+        "micro_unclip_pct": 93.54,
+        "all_gold_q": "361/375",
+        "all_gold_pct": 96.27
+      },
+      {
+        "label": "Full ARVB (skip-to-fit)",
+        "packed_turns": 37.6,
+        "distinct_sess": 6.07,
+        "user_share_pct": 68.8,
+        "micro_id_pct": 97.42,
+        "micro_unclip_pct": 93.83,
+        "all_gold_q": "363/375",
+        "all_gold_pct": 96.8
+      },
+      {
+        "label": "Full ARVB + Chronological",
+        "packed_turns": 35.5,
+        "distinct_sess": 5.2,
+        "user_share_pct": 67.5,
+        "micro_id_pct": 97.13,
+        "micro_unclip_pct": 93.54,
+        "all_gold_q": "361/375",
+        "all_gold_pct": 96.27
+      }
+    ],
+    "latency_clean_pass1_vs_warm": {
+      "pass1_unwarmed_400": {
+        "q0_ms": 3.64,
+        "p50_ms": 1.98,
+        "mean_ms": 1.92,
+        "p95_ms": 3.52
+      },
+      "warm_3x400": {
+        "p50_ms": 1.88,
+        "mean_ms": 1.83,
+        "p90_ms": 2.94,
+        "p95_ms": 3.25,
+        "p99_ms": 4.19
+      },
+      "arvb_chrono_warm_p50_ms": 1.91
+    }
+  },
+  "kept_inventory": {
+    "kept_dirs_found": {
+      "abl_pf_no_arvb_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "abl_pf_no_p1_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "abl_pf_no_p2_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "abl_pf_no_p3_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "abl_pf_no_p4_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "abl_pf_no_p5_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "abl_pf_no_pres_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "abl_pf_r1_no_arvb_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "dev_v2b_r1_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "dev_v2_postfix_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "dev_v2_postfix_r1_lme": {
+        "hasBundles": true,
+        "hasSummary": true
+      },
+      "test_v2_r1_lme_run1": {
+        "hasBundles": true,
+        "hasSummary": true
+      }
+    }
+  }
+}

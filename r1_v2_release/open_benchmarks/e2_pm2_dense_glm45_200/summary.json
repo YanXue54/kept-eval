@@ -1,0 +1,269 @@
+{
+  "experiment": "E2: Prospective PersonaMem-v2 Dense (n=200, B=3,600) Second Reasoning Reader Family (zai-org/GLM-4.5-Air)",
+  "reader_model": "zai-org/GLM-4.5-Air",
+  "arms": {
+    "dense_raw": {
+      "ok": 85,
+      "n": 200,
+      "acc_pct": 42.5,
+      "wilson_ci95_pct": [
+        35.85,
+        49.43
+      ],
+      "empties": 0
+    },
+    "dense_sym_qwindow": {
+      "ok": 90,
+      "n": 200,
+      "acc_pct": 45,
+      "wilson_ci95_pct": [
+        38.26,
+        51.92
+      ],
+      "empties": 0
+    },
+    "dense_locked_arvb": {
+      "ok": 91,
+      "n": 200,
+      "acc_pct": 45.5,
+      "wilson_ci95_pct": [
+        38.75,
+        52.42
+      ],
+      "empties": 0
+    },
+    "dense_arvb_no_guard": {
+      "ok": 83,
+      "n": 200,
+      "acc_pct": 41.5,
+      "wilson_ci95_pct": [
+        34.89,
+        48.43
+      ],
+      "empties": 0
+    }
+  },
+  "mcnemar_exact": {
+    "locked_arvb_vs_raw": {
+      "gains": 27,
+      "losses": 21,
+      "net": 6,
+      "exact_p": 0.470879
+    },
+    "arvb_noguard_vs_raw": {
+      "gains": 25,
+      "losses": 27,
+      "net": -2,
+      "exact_p": 0.889884
+    },
+    "sym_vs_raw": {
+      "gains": 20,
+      "losses": 15,
+      "net": 5,
+      "exact_p": 0.49956
+    },
+    "locked_arvb_vs_sym": {
+      "gains": 21,
+      "losses": 20,
+      "net": 1,
+      "exact_p": 1
+    },
+    "arvb_noguard_vs_sym": {
+      "gains": 20,
+      "losses": 27,
+      "net": -7,
+      "exact_p": 0.381693
+    },
+    "arvb_noguard_vs_locked": {
+      "gains": 12,
+      "losses": 20,
+      "net": -8,
+      "exact_p": 0.215327
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 570,
+      "cached_input": 75584,
+      "uncached_input": 1785305,
+      "output": 366628,
+      "rmb": 4.0607,
+      "usd": 0.5601,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "dense_sym_qwindow": {
+        "calls": 170,
+        "cached_input": 14080,
+        "uncached_input": 547549,
+        "output": 106400,
+        "rmb": 1.2,
+        "usd": 0.1655
+      },
+      "dense_locked_arvb": {
+        "calls": 200,
+        "cached_input": 35744,
+        "uncached_input": 611168,
+        "output": 128795,
+        "rmb": 1.4197,
+        "usd": 0.1958
+      },
+      "dense_arvb_no_guard": {
+        "calls": 200,
+        "cached_input": 25760,
+        "uncached_input": 626588,
+        "output": 131433,
+        "rmb": 1.4409,
+        "usd": 0.1988
+      }
+    }
+  },
+  "subgroups": {
+    "static_prefs_150": {
+      "n": 150,
+      "acc_pct": {
+        "dense_raw": 40.0,
+        "dense_sym_qwindow": 43.33,
+        "dense_locked_arvb": 48.0,
+        "dense_arvb_no_guard": 44.0
+      },
+      "ok": {
+        "dense_raw": 60,
+        "dense_sym_qwindow": 65,
+        "dense_locked_arvb": 72,
+        "dense_arvb_no_guard": 66
+      },
+      "locked_vs_raw": {
+        "gains": 25,
+        "losses": 13,
+        "net": 12,
+        "exact_p": 0.072951
+      },
+      "noguard_vs_raw": {
+        "gains": 23,
+        "losses": 17,
+        "net": 6,
+        "exact_p": 0.429591
+      },
+      "locked_vs_sym": {
+        "gains": 19,
+        "losses": 12,
+        "net": 7,
+        "exact_p": 0.281042
+      }
+    },
+    "ask_to_forget_50": {
+      "n": 50,
+      "acc_pct": {
+        "dense_raw": 50.0,
+        "dense_sym_qwindow": 50.0,
+        "dense_locked_arvb": 38.0,
+        "dense_arvb_no_guard": 34.0
+      },
+      "ok": {
+        "dense_raw": 25,
+        "dense_sym_qwindow": 25,
+        "dense_locked_arvb": 19,
+        "dense_arvb_no_guard": 17
+      },
+      "locked_vs_raw": {
+        "gains": 2,
+        "losses": 8,
+        "net": -6,
+        "exact_p": 0.109375
+      },
+      "noguard_vs_raw": {
+        "gains": 2,
+        "losses": 10,
+        "net": -8,
+        "exact_p": 0.038574
+      },
+      "locked_vs_sym": {
+        "gains": 2,
+        "losses": 8,
+        "net": -6,
+        "exact_p": 0.109375
+      }
+    },
+    "gate_active_144": {
+      "n": 144,
+      "acc_pct": {
+        "dense_raw": 43.06,
+        "dense_sym_qwindow": 45.83,
+        "dense_locked_arvb": 47.22,
+        "dense_arvb_no_guard": 43.06
+      },
+      "ok": {
+        "dense_raw": 62,
+        "dense_sym_qwindow": 66,
+        "dense_locked_arvb": 68,
+        "dense_arvb_no_guard": 62
+      },
+      "locked_vs_raw": {
+        "gains": 22,
+        "losses": 16,
+        "net": 6,
+        "exact_p": 0.417692
+      },
+      "noguard_vs_raw": {
+        "gains": 21,
+        "losses": 21,
+        "net": 0,
+        "exact_p": 1.0
+      },
+      "locked_vs_sym": {
+        "gains": 18,
+        "losses": 16,
+        "net": 2,
+        "exact_p": 0.864166
+      }
+    },
+    "gate_bypassed_56": {
+      "n": 56,
+      "acc_pct": {
+        "dense_raw": 41.07,
+        "dense_sym_qwindow": 42.86,
+        "dense_locked_arvb": 41.07,
+        "dense_arvb_no_guard": 37.5
+      },
+      "ok": {
+        "dense_raw": 23,
+        "dense_sym_qwindow": 24,
+        "dense_locked_arvb": 23,
+        "dense_arvb_no_guard": 21
+      },
+      "locked_vs_raw": {
+        "gains": 5,
+        "losses": 5,
+        "net": 0,
+        "exact_p": 1.0
+      },
+      "noguard_vs_raw": {
+        "gains": 4,
+        "losses": 6,
+        "net": -2,
+        "exact_p": 0.753906
+      },
+      "locked_vs_sym": {
+        "gains": 3,
+        "losses": 4,
+        "net": -1,
+        "exact_p": 1.0
+      }
+    }
+  },
+  "byte_identical_stability": {
+    "active_144_locked_vs_noguard_same_pred": 111,
+    "active_144_pct": 77.08,
+    "bypassed_56_raw_vs_locked_same_pred": 40,
+    "bypassed_56_pct": 71.43
+  },
+  "all_800_finish_reason_stop": true,
+  "mean_completion_tokens": {
+    "dense_raw": 585.0,
+    "dense_sym_qwindow": 622.5,
+    "dense_locked_arvb": 644.0,
+    "dense_arvb_no_guard": 657.2
+  }
+}

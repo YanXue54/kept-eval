@@ -114,7 +114,7 @@ def make_f1():
     box(43.6, 28.8, 21.6, 14.6, "3. ARVB Transform",
         r"Role boost $\alpha = 1.15$" + "\n" +
         r"Asst. Q-Window $L = 460$" + "\n" +
-        r"CPU $p_{50} = 2.53\ \mathrm{ms}$", fc="#ECFDF5", ec=C_BD_A)
+        r"CPU $p_{50} = 1.91\ \mathrm{ms}$", fc="#ECFDF5", ec=C_BD_A)
     box(67.7, 28.8, 14.5, 14.6, "4. Budget Cap",
         r"$B_{\mathrm{hdr}} + B_{\mathrm{fmt}} + B_{L0} \leq B$" + "\n" +
         "Hard w.r.t. " + r"$\tau$" + "\n" +
@@ -141,7 +141,7 @@ def make_f1():
             fontsize=8.0, fontweight="bold", color="#334155", ha="left", va="center", zorder=4)
 
     box(2.8, 3.6, 22.8, 13.0, "Pre-Extracted Local Store",
-        "Zero-server JSONL / SQLite\n2.1–4.2 MB; 7.7–10.6 ms CPU\n(Regime 2: structured facts)", fc="white", ec=C_BD_B)
+        "Zero-server JSONL / SQLite\n510 stores (~301 facts/hist)\n(Regime 2: structured facts)", fc="white", ec=C_BD_B)
     box(28.2, 3.6, 25.0, 13.0, "Dual-Tier Retrieval Policy",
         r"Kept R1: $\leq 900$ tok, 0-step" + "\n" +
         r"Kept R1+: $\leq 6{,}000$ tok, $\leq 3$ steps" + "\n" +
@@ -167,17 +167,17 @@ def make_f2():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.05), gridspec_kw={"width_ratios": [1.02, 1.32]})
     plt.subplots_adjust(wspace=0.40)
 
-    # Panel A
+    # Panel A (unified per-history / per-repo median skew ratio across all 4 corpora)
     labels_a = [
-        "LongMemEval_S\n(400 histories)",
+        "LongMemEval_S\n(500 histories)",
         "PersonaMem-v2\n(200 personas)",
-        "CodeMemo P1\n(CLI tool)",
+        "CodeMemo P1\n(CLI repo)",
         "LoCoMo\n(10 convs.)",
-        "CodeMemo P3\n(memory sys.)",
+        "CodeMemo P3\n(memory repo)",
         "CodeMemo P2\n(multi-repo)",
     ]
-    rhos = [7.02, 3.16, 3.05, 0.94, 0.45, 0.34]
-    statuses = ["ON", "ON", "OFF; μ=447", "OFF", "OFF", "OFF"]
+    rhos = [7.02, 4.97, 3.05, 0.94, 0.45, 0.34]
+    statuses = ["ON", "ON, 99.5%", "OFF; μ=447", "OFF", "OFF", "OFF"]
     colors_a = [C_TEAL, C_TEAL, C_AMBER, C_MUTED, C_ORANGE, C_ORANGE]
     y_a = np.arange(len(labels_a))
 
@@ -187,13 +187,13 @@ def make_f2():
 
     for i, (val, st) in enumerate(zip(rhos, statuses)):
         ax1.text(val + 0.16, i, f"{val:.2f}× ({st})", va="center", ha="left", fontsize=7.6,
-                 color="#0F172A", fontweight="bold" if st == "ON" else "normal")
+                 color="#0F172A", fontweight="bold" if st.startswith("ON") else "normal")
 
     ax1.set_yticks(y_a)
     ax1.set_yticklabels(labels_a)
     ax1.invert_yaxis()
-    ax1.set_xlim(0, 10.2)
-    ax1.set_xlabel(r"Assistant / User Mean Length Ratio ($\rho = \mu_{\mathrm{asst}} / \mu_{\mathrm{user}}$)")
+    ax1.set_xlim(0, 10.6)
+    ax1.set_xlabel(r"Per-History / Per-Repo Median Skew ($\rho = \mu_{\mathrm{asst}} / \mu_{\mathrm{user}}$)")
     ax1.set_title("(A) Corpus Role-Length Skew & Gate", loc="left", pad=10)
     ax1.text(0.0, -0.24, r"Locked gate: $n_{\mathrm{asst}}, n_{\mathrm{user}} \geq 8,\ \mu_{\mathrm{asst}} \geq 550\ \mathrm{chars},\ \rho \geq 2.0$.",
              transform=ax1.transAxes, fontsize=7.3, color=C_SLATE)
@@ -256,11 +256,14 @@ def make_f3():
         ("LLMLingua-2 (Structured / Header)",  75.50, *wilson_ci(302, 400), "ds_dense", C_ORANGE, None),
         ("Sym. Q-Window (3-run mean±SD)",      76.17, 76.17 - 1.13, 76.17 + 1.13, "ds_dense", C_BLUE, [76.25, 75.00, 77.25]),
         ("Sent-BM25 Extractive",               78.50, *wilson_ci(314, 400), "ds_dense", C_BLUE, None),
+        ("Role-Blind Length Damping (E3a)",    81.75, *wilson_ci(327, 400), "ds_dense", C_AMBER, None),
         ("F1: Asst.-Recall Guard only",        76.00, *wilson_ci(304, 400), "ds_dense", C_AMBER, None),
         ("F2: User Non-Trunc. only",           74.75, *wilson_ci(299, 400), "ds_dense", C_AMBER, None),
         ("F3: Role Boost only (α=1.15)",       83.25, *wilson_ci(333, 400), "ds_dense", C_TEAL, None),
         ("F4: Role Boost + User Protect",      83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
-        ("Full ARVB (Session, 2.53 ms CPU)",   83.25, *wilson_ci(333, 400), "ds_dense", C_NAVY, None),
+        ("Full ARVB (Session, 1.91 ms CPU)",   83.25, *wilson_ci(333, 400), "ds_dense", C_NAVY, None),
+        ("Full ARVB + Chronological (E5)",     83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
+        ("Length-Boost (|u|≤550, E3b)",        84.25, *wilson_ci(337, 400), "ds_dense", "#0D9488", None),
         ("ARVB + Formatting Scaffolds",        85.50, *wilson_ci(342, 400), "ds_dense", C_NAVY, None),
         ("Turn-Level Dense Raw (11× index)",   84.75, *wilson_ci(339, 400), "ds_dense", "#4F46E5", None),
         ("Turn-Level Dense + ARVB",            85.25, *wilson_ci(341, 400), "ds_dense", "#312E81", None),
@@ -288,7 +291,7 @@ def make_f3():
         ("BM25 (DeepSeek): ARVB + Scaff.",     82.75, *wilson_ci(331, 400), "ds_bm25", C_NAVY, None),
     ])
 
-    fig, ax = plt.subplots(figsize=(9.8, 8.2 if has_q72 else 7.6))
+    fig, ax = plt.subplots(figsize=(9.8, 9.0 if has_q72 else 8.4))
     y_pos = []
     y_labels = []
     cur_y = 0.0
@@ -333,8 +336,10 @@ def make_f3():
     ax.text(52.5, sep_map["sep_bm25"] + 0.28, "Turn-Level Okapi BM25 — DeepSeek-Flash (n = 400)",
             fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
 
-    ax.axvline(75.50, color=C_ORANGE, linestyle=":", linewidth=0.9, alpha=0.55, zorder=1)
-    ax.axvline(83.25, color=C_TEAL, linestyle=":", linewidth=0.95, alpha=0.65, zorder=1)
+    # Confine DeepSeek-Flash Dense reference lines strictly to the top panel (do not bleed into GLM / BM25!)
+    top_end = sep_map["sep_glm"] - 0.50
+    ax.plot([75.50, 75.50], [-0.45, top_end], color=C_ORANGE, linestyle=":", linewidth=0.95, alpha=0.60, zorder=1)
+    ax.plot([83.25, 83.25], [-0.45, top_end], color=C_TEAL, linestyle=":", linewidth=1.00, alpha=0.70, zorder=1)
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels(y_labels)
@@ -555,10 +560,10 @@ def make_f6():
              bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.85))
 
     # Clean non-overlapping callouts (three distinct non-overlapping horizontal columns!)
-    ax1.annotate("+6.67 pt\n(p=0.0063)", xy=(1200, 45.35), xytext=(1050, 50.4),
+    ax1.annotate("+6.67 pt\n(p=0.0062)", xy=(1200, 45.35), xytext=(1050, 50.4),
                  fontsize=7.0, fontweight="bold", color=C_TEAL,
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
-    ax1.annotate("+7.67 pt\n(p=0.00068;\npool44=0.0231)", xy=(3600, 50.85), xytext=(2850, 54.4),
+    ax1.annotate("+7.67 pt\n(p=0.00066;\npool43=0.0225)", xy=(3600, 50.85), xytext=(2850, 54.4),
                  fontsize=6.9, fontweight="bold", color=C_TEAL,
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
     ax1.annotate("+4.50 vs Raw (n.s. Holm)\n+0.83 vs Sym (converged)", xy=(8000, 51.45), xytext=(6650, 56.2),

@@ -1,0 +1,146 @@
+{
+  "experiment": "E1: PersonaMem-v2 Dense (B=3,600, n=200, max_tokens=8192) Clean 2x2 Factorial (Role x Lexical Tie-Breaker)",
+  "max_tokens": 8192,
+  "cpu_survival": {
+    "sym_qwindow_mt8192": {
+      "mean_turns": 42.3,
+      "user_share_pct": 50.8,
+      "gold_in_ctx": 77,
+      "gold_denom": 200,
+      "gold_in_ctx_pct": 38.5
+    },
+    "sym_qwindow_lex_mt8192": {
+      "mean_turns": 35.9,
+      "user_share_pct": 39.4,
+      "gold_in_ctx": 75,
+      "gold_denom": 200,
+      "gold_in_ctx_pct": 37.5
+    },
+    "arvb_noguard_nolex_mt8192": {
+      "mean_turns": 47.7,
+      "user_share_pct": 86,
+      "gold_in_ctx": 116,
+      "gold_denom": 200,
+      "gold_in_ctx_pct": 58
+    },
+    "arvb_noguard_mt8192": {
+      "mean_turns": 40.2,
+      "user_share_pct": 74.8,
+      "gold_in_ctx": 112,
+      "gold_denom": 200,
+      "gold_in_ctx_pct": 56
+    }
+  },
+  "arms": {
+    "sym_qwindow_mt8192": {
+      "runs_pct": [
+        46.5,
+        46,
+        47.5
+      ],
+      "mean_pct": 46.67,
+      "sd_pct": 0.76,
+      "empties_of_600": 3,
+      "length_trunc_of_600": 3
+    },
+    "sym_qwindow_lex_mt8192": {
+      "runs_pct": [
+        51.5,
+        53,
+        50.5
+      ],
+      "mean_pct": 51.67,
+      "sd_pct": 1.26,
+      "empties_of_600": 3,
+      "length_trunc_of_600": 3
+    },
+    "arvb_noguard_nolex_mt8192": {
+      "runs_pct": [
+        47.5,
+        48,
+        46.5
+      ],
+      "mean_pct": 47.33,
+      "sd_pct": 0.76,
+      "empties_of_600": 0,
+      "length_trunc_of_600": 0
+    },
+    "arvb_noguard_mt8192": {
+      "runs_pct": [
+        49,
+        49,
+        51
+      ],
+      "mean_pct": 49.67,
+      "sd_pct": 1.15,
+      "empties_of_600": 1,
+      "length_trunc_of_600": 1
+    }
+  },
+  "contrasts_exact_dp": {
+    "sym_lex_vs_sym": {
+      "delta_pt": 5,
+      "items_higher": 35,
+      "items_lower": 20,
+      "exact_dp_p": 0.034539
+    },
+    "arvb_nolex_vs_sym": {
+      "delta_pt": 0.67,
+      "items_higher": 24,
+      "items_lower": 26,
+      "exact_dp_p": 0.809168
+    },
+    "arvb_full_vs_sym": {
+      "delta_pt": 3,
+      "items_higher": 34,
+      "items_lower": 23,
+      "exact_dp_p": 0.223676
+    },
+    "arvb_full_vs_sym_lex": {
+      "delta_pt": -2,
+      "items_higher": 23,
+      "items_lower": 30,
+      "exact_dp_p": 0.432333
+    },
+    "arvb_full_vs_arvb_nolex": {
+      "delta_pt": 2.33,
+      "items_higher": 27,
+      "items_lower": 17,
+      "exact_dp_p": 0.284696
+    },
+    "role_x_lex_interaction": {
+      "delta_pt": -2.67,
+      "exact_dp_p": 0.379282
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 289,
+      "cached_input": 899946,
+      "uncached_input": 56437,
+      "output": 123853,
+      "rmb": 0.5698,
+      "usd": 0.0786,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "arvb_noguard_mt8192_r2": {
+        "calls": 89,
+        "cached_input": 276732,
+        "uncached_input": 17415,
+        "output": 42095,
+        "rmb": 0.1913,
+        "usd": 0.0264
+      },
+      "arvb_noguard_mt8192_r3": {
+        "calls": 200,
+        "cached_input": 623214,
+        "uncached_input": 39022,
+        "output": 81758,
+        "rmb": 0.3785,
+        "usd": 0.0522
+      }
+    }
+  }
+}
