@@ -1,5 +1,5 @@
 {
-  "version": "v2.8",
+  "version": "v2.9",
   "personamem_dense_3x3": {
     "B1200": {
       "arms": {
@@ -1292,7 +1292,7 @@
     ]
   },
   "exploratory_diagnostics": {
-    "note": "Unadjusted sensitivity, subgroup, and diagnostic analyses reported outside the m=44 primary/comparative Holm registry.",
+    "note": "Unadjusted sensitivity, subgroup, and diagnostic analyses reported outside the m=43 primary/comparative Holm registry.",
     "exact_dp_signflip_checks": {
       "PM2_B3600_Raw_to_ARVB": {
         "delta_pt": 7.67,
@@ -1458,7 +1458,7 @@
               6,
               7
             ],
-            "gold_in_ctx_pct": 54.0,
+            "gold_in_ctx_pct": 56.0,
             "mean_turns": 40.3,
             "user_share_pct": 74.8,
             "locked_active144_pct": 50.46,
@@ -4197,7 +4197,71 @@
           "p_perm": 0.007812
         }
       }
+    },
+    "v29_strict_table3_sweeps": {
+      "protocol": "Exact strict-contract dense BGE-M3 top-10 pools on LongMemEval_S D_test (n=400, 375 retrievable, 697 gold turns, B=3600, break)",
+      "window_sweep_L": {
+        "200": {
+          "turns": 45.7,
+          "user_pct": 67.5,
+          "id_pct": 98.85,
+          "unclipped_pct": 94.69,
+          "all_q_pct": 98.4
+        },
+        "300": {
+          "turns": 41.0,
+          "user_pct": 67.6,
+          "id_pct": 98.28,
+          "unclipped_pct": 94.26,
+          "all_q_pct": 97.6
+        },
+        "460": {
+          "turns": 35.5,
+          "user_pct": 67.5,
+          "id_pct": 97.13,
+          "unclipped_pct": 93.54,
+          "all_q_pct": 96.27
+        },
+        "600": {
+          "turns": 31.9,
+          "user_pct": 68.0,
+          "id_pct": 96.41,
+          "unclipped_pct": 93.11,
+          "all_q_pct": 95.47
+        },
+        "800": {
+          "turns": 28.0,
+          "user_pct": 67.8,
+          "id_pct": 95.7,
+          "unclipped_pct": 92.54,
+          "all_q_pct": 95.2
+        }
+      },
+      "alpha_plateau_110_140": {
+        "1.10": {
+          "turns": 34.3,
+          "user_pct": 61.5,
+          "id_pct": 96.27,
+          "unclipped_pct": 92.68,
+          "all_q_pct": 94.93
+        },
+        "1.15": {
+          "turns": 35.5,
+          "user_pct": 67.5,
+          "id_pct": 97.13,
+          "unclipped_pct": 93.54,
+          "all_q_pct": 96.27
+        },
+        "1.40": {
+          "turns": 39.5,
+          "user_pct": 84.0,
+          "id_pct": 98.57,
+          "unclipped_pct": 95.12,
+          "all_q_pct": 97.87
+        }
+      }
     }
   },
-  "pooled_m": 43
+  "pooled_m": 43,
+  "release_tag": "v2.9"
 }

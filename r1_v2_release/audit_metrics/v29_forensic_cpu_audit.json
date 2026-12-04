@@ -263,5 +263,111 @@
         "hasSummary": true
       }
     }
+  },
+  "version": "v2.9",
+  "latency": {
+    "hardware": "Intel Core i9-13900HX, 16 GB RAM, Node.js v26.14.0, fresh process, single thread, batch=1, n=400 LME D_test 3600-tok prompts",
+    "arvb_only": {
+      "pass1_unwarmed_400": {
+        "q0_ms": 3.32,
+        "p50_ms": 1.97,
+        "mean_ms": 1.92,
+        "p90_ms": 3.07,
+        "p95_ms": 3.51,
+        "p99_ms": 4.25
+      },
+      "warm_3x400": {
+        "q0_ms": 0.98,
+        "p50_ms": 1.91,
+        "mean_ms": 1.88,
+        "p90_ms": 2.96,
+        "p95_ms": 3.42,
+        "p99_ms": 4.36,
+        "cpu_mean_ms": 1.86
+      },
+      "arvb_chronological_warm_p50_ms": 1.94
+    },
+    "full_layer_a": {
+      "pass1_unwarmed_400": {
+        "q0_ms": 2.98,
+        "p50_ms": 3.7,
+        "mean_ms": 3.91,
+        "p90_ms": 6.94,
+        "p95_ms": 8.12,
+        "p99_ms": 11.02
+      },
+      "warm_3x400": {
+        "q0_ms": 1.05,
+        "p50_ms": 3.63,
+        "mean_ms": 3.82,
+        "p90_ms": 6.79,
+        "p95_ms": 7.81,
+        "p99_ms": 10.55,
+        "cpu_mean_ms": 3.83
+      }
+    }
+  },
+  "strict_table3_sweeps": {
+    "protocol": "Exact strict-contract dense BGE-M3 top-10 pools on LongMemEval_S D_test (n=400, 375 retrievable, 697 gold turns, B=3600, break)",
+    "window_sweep_L": {
+      "200": {
+        "turns": 45.7,
+        "user_pct": 67.5,
+        "id_pct": 98.85,
+        "unclipped_pct": 94.69,
+        "all_q_pct": 98.4
+      },
+      "300": {
+        "turns": 41.0,
+        "user_pct": 67.6,
+        "id_pct": 98.28,
+        "unclipped_pct": 94.26,
+        "all_q_pct": 97.6
+      },
+      "460": {
+        "turns": 35.5,
+        "user_pct": 67.5,
+        "id_pct": 97.13,
+        "unclipped_pct": 93.54,
+        "all_q_pct": 96.27
+      },
+      "600": {
+        "turns": 31.9,
+        "user_pct": 68.0,
+        "id_pct": 96.41,
+        "unclipped_pct": 93.11,
+        "all_q_pct": 95.47
+      },
+      "800": {
+        "turns": 28.0,
+        "user_pct": 67.8,
+        "id_pct": 95.7,
+        "unclipped_pct": 92.54,
+        "all_q_pct": 95.2
+      }
+    },
+    "alpha_plateau_110_140": {
+      "1.10": {
+        "turns": 34.3,
+        "user_pct": 61.5,
+        "id_pct": 96.27,
+        "unclipped_pct": 92.68,
+        "all_q_pct": 94.93
+      },
+      "1.15": {
+        "turns": 35.5,
+        "user_pct": 67.5,
+        "id_pct": 97.13,
+        "unclipped_pct": 93.54,
+        "all_q_pct": 96.27
+      },
+      "1.40": {
+        "turns": 39.5,
+        "user_pct": 84.0,
+        "id_pct": 98.57,
+        "unclipped_pct": 95.12,
+        "all_q_pct": 97.87
+      }
+    }
   }
 }

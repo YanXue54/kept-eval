@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "runs"
+RES = ROOT / "audit_metrics"
 FIG_DIR = ROOT / "manuscript" / "figures_v2"
 PREV_DIR = ROOT / "manuscript" / "figures_v2" / "_previews"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -177,26 +177,27 @@ def make_f2():
         "CodeMemo P2\n(multi-repo)",
     ]
     rhos = [7.02, 4.97, 3.05, 0.94, 0.45, 0.34]
-    statuses = ["ON", "ON, 99.5%", "OFF; μ=447", "OFF", "OFF", "OFF"]
+    statuses = ["ON, 100%", "ON, 99.5%", "OFF; μ=447", "OFF", "OFF", "OFF"]
     colors_a = [C_TEAL, C_TEAL, C_AMBER, C_MUTED, C_ORANGE, C_ORANGE]
     y_a = np.arange(len(labels_a))
 
     ax1.barh(y_a, rhos, height=0.56, color=colors_a, edgecolor="#1E293B", linewidth=0.5, zorder=3)
     ax1.axvline(2.0, color="#DC2626", linestyle="--", linewidth=1.1, zorder=4)
-    ax1.text(2.18, 5.36, r"Gate $\rho_0 = 2.0$", color="#DC2626", fontsize=7.5, fontweight="bold", va="center")
+    ax1.text(2.18, 5.42, r"Gate $\rho_0 = 2.0$", color="#DC2626", fontsize=7.5, fontweight="bold", va="center", zorder=6)
 
     for i, (val, st) in enumerate(zip(rhos, statuses)):
         ax1.text(val + 0.16, i, f"{val:.2f}× ({st})", va="center", ha="left", fontsize=7.6,
-                 color="#0F172A", fontweight="bold" if st.startswith("ON") else "normal")
+                 color="#0F172A", fontweight="bold" if st.startswith("ON") else "normal",
+                 zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.8, alpha=0.95))
 
     ax1.set_yticks(y_a)
     ax1.set_yticklabels(labels_a)
     ax1.invert_yaxis()
-    ax1.set_xlim(0, 10.6)
+    ax1.set_xlim(0, 11.4)
     ax1.set_xlabel(r"Per-History / Per-Repo Median Skew ($\rho = \mu_{\mathrm{asst}} / \mu_{\mathrm{user}}$)")
-    ax1.set_title("(A) Corpus Role-Length Skew & Gate", loc="left", pad=10)
-    ax1.text(0.0, -0.24, r"Locked gate: $n_{\mathrm{asst}}, n_{\mathrm{user}} \geq 8,\ \mu_{\mathrm{asst}} \geq 550\ \mathrm{chars},\ \rho \geq 2.0$.",
-             transform=ax1.transAxes, fontsize=7.3, color=C_SLATE)
+    ax1.set_title("(A) Corpus Role-Length Skew & Gate", loc="left", pad=14)
+    ax1.text(0.0, -0.24, r"Locked gate: $n_{\mathrm{asst}}, n_{\mathrm{user}} \geq 8,\ \mu_{\mathrm{asst}} \geq 550\ \mathrm{chars},\ \rho \geq 2.0$. Pre-guard rates shown (Table 4).",
+             transform=ax1.transAxes, fontsize=7.0, color=C_SLATE)
     ax1.grid(axis="x", linestyle=":", alpha=0.55, zorder=0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
@@ -223,7 +224,7 @@ def make_f2():
 
     # Subtle vertical divider separating bar area from Sessions column
     ax2.axvline(118.0, color="#E2E8F0", linestyle="-", linewidth=0.9, zorder=1)
-    ax2.text(132.0, -0.58, "Sessions", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_SLATE)
+    ax2.text(132.0, -0.52, "Sessions", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_SLATE)
     for i, (tot, sc) in enumerate(zip(id_total, sess_cnt)):
         ax2.text(tot + 1.8, i, f"{tot:.1f}%", va="center", ha="left", fontsize=7.7,
                  fontweight="bold" if i >= 5 else "normal", color="#0F172A")
@@ -236,7 +237,7 @@ def make_f2():
     ax2.set_xticks([0, 25, 50, 75, 100])
     ax2.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax2.set_xlabel("Retrieved Gold-Turn Survival (697 gold turns in top-10 sessions)")
-    ax2.set_title("(B) Gold-Turn Survival under B = 3,600 Token Cap", loc="left", pad=10)
+    ax2.set_title("(B) Gold-Turn Survival under B = 3,600 Token Cap", loc="left", pad=14)
     ax2.legend(loc="upper center", bbox_to_anchor=(0.42, -0.18), ncol=2, frameon=True,
                facecolor="white", edgecolor="#CBD5E1", fontsize=7.6)
     ax2.grid(axis="x", linestyle=":", alpha=0.55, zorder=0)
@@ -255,43 +256,30 @@ def make_f3():
         ("Uniform Clip (460 chars)",           72.25, *wilson_ci(289, 400), "ds_dense", C_SLATE, None),
         ("LLMLingua-2 (Structured / Header)",  75.50, *wilson_ci(302, 400), "ds_dense", C_ORANGE, None),
         ("Sym. Q-Window (3-run mean±SD)",      76.17, 76.17 - 1.13, 76.17 + 1.13, "ds_dense", C_BLUE, [76.25, 75.00, 77.25]),
-        ("Sent-BM25 Extractive",               78.50, *wilson_ci(314, 400), "ds_dense", C_BLUE, None),
-        ("Role-Blind Length Damping (E3a)",    81.75, *wilson_ci(327, 400), "ds_dense", C_AMBER, None),
-        ("F1: Asst.-Recall Guard only",        76.00, *wilson_ci(304, 400), "ds_dense", C_AMBER, None),
-        ("F2: User Non-Trunc. only",           74.75, *wilson_ci(299, 400), "ds_dense", C_AMBER, None),
-        ("F3: Role Boost only (α=1.15)",       83.25, *wilson_ci(333, 400), "ds_dense", C_TEAL, None),
-        ("F4: Role Boost + User Protect",      83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
-        ("Full ARVB (Session, 1.91 ms CPU)",   83.25, *wilson_ci(333, 400), "ds_dense", C_NAVY, None),
-        ("Full ARVB + Chronological (E5)",     83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
-        ("Length-Boost (|u|≤550, E3b)",        84.25, *wilson_ci(337, 400), "ds_dense", "#0D9488", None),
-        ("ARVB + Formatting Scaffolds",        85.50, *wilson_ci(342, 400), "ds_dense", C_NAVY, None),
-        ("Turn-Level Dense Raw (11× index)",   84.75, *wilson_ci(339, 400), "ds_dense", "#4F46E5", None),
-        ("Turn-Level Dense + ARVB",            85.25, *wilson_ci(341, 400), "ds_dense", "#312E81", None),
+        ("Sent-BM25 Extractive",                 78.50, *wilson_ci(314, 400), "ds_dense", C_BLUE, None),
+        ("Role-Blind Length Damping (post-hoc)", 81.75, *wilson_ci(327, 400), "ds_dense", C_AMBER, None),
+        ("F1: Asst.-Recall Guard only",          76.00, *wilson_ci(304, 400), "ds_dense", C_AMBER, None),
+        ("F2: User Non-Trunc. only",             74.75, *wilson_ci(299, 400), "ds_dense", C_AMBER, None),
+        ("F3: Role Boost only (α=1.15)",         83.25, *wilson_ci(333, 400), "ds_dense", C_TEAL, None),
+        ("F4: Role Boost + User Protect",        83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
+        ("Full ARVB (Session, 1.91 ms CPU)",     83.25, *wilson_ci(333, 400), "ds_dense", C_NAVY, None),
+        ("Full ARVB + Chronological (post-hoc)", 83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
+        ("Length-Boost (|u|≤550, post-hoc)",     84.25, *wilson_ci(337, 400), "ds_dense", "#0D9488", None),
+        ("ARVB + Formatting Scaffolds",          85.50, *wilson_ci(342, 400), "ds_dense", C_NAVY, None),
+        ("Turn-Level Dense Raw (11× index)",     84.75, *wilson_ci(339, 400), "ds_dense", "#4F46E5", None),
+        ("Turn-Level Dense + ARVB",              85.25, *wilson_ci(341, 400), "ds_dense", "#312E81", None),
         (None, 0, 0, 0, "sep_glm", "", None),
-        ("GLM-4.5-Air: Raw Packing",           58.00, *wilson_ci(232, 400), "glm_dense", C_SLATE, None),
-        ("GLM-4.5-Air: Uniform Clip",          63.50, *wilson_ci(254, 400), "glm_dense", C_SLATE, None),
-        ("GLM-4.5-Air: Full ARVB",             75.00, *wilson_ci(300, 400), "glm_dense", C_TEAL, None),
-        ("GLM-4.5-Air: ARVB + Scaffolds",      75.75, *wilson_ci(303, 400), "glm_dense", C_NAVY, None),
-    ]
-    q72_sum = RES / "open_dense_bge_m3_qwen72b_test_lme" / "summary.json"
-    has_q72 = q72_sum.exists()
-    if has_q72:
-        qj = json.loads(q72_sum.read_text(encoding="utf-8"))
-        qr = qj["arms"]["dense_raw"]
-        qa = qj["arms"]["dense_arvb"]
-        rows.extend([
-            (None, 0, 0, 0, "sep_q72", "", None),
-            ("Qwen2.5-72B: Raw Packing",       round(qr["acc"]*100, 2), *wilson_ci(qr["ok"], qr["n"]), "q72_dense", C_SLATE, None),
-            ("Qwen2.5-72B: Full ARVB",         round(qa["acc"]*100, 2), *wilson_ci(qa["ok"], qa["n"]), "q72_dense", C_TEAL, None),
-        ])
-    rows.extend([
+        ("GLM-4.5-Air: Raw Packing",             58.00, *wilson_ci(232, 400), "glm_dense", C_SLATE, None),
+        ("GLM-4.5-Air: Uniform Clip",            63.50, *wilson_ci(254, 400), "glm_dense", C_SLATE, None),
+        ("GLM-4.5-Air: Full ARVB",               75.00, *wilson_ci(300, 400), "glm_dense", C_TEAL, None),
+        ("GLM-4.5-Air: ARVB + Scaffolds",        75.75, *wilson_ci(303, 400), "glm_dense", C_NAVY, None),
         (None, 0, 0, 0, "sep_bm25", "", None),
-        ("BM25 (DeepSeek): Raw",               77.00, *wilson_ci(308, 400), "ds_bm25", C_SLATE, None),
-        ("BM25 (DeepSeek): Full ARVB",         81.50, *wilson_ci(326, 400), "ds_bm25", C_TEAL, None),
-        ("BM25 (DeepSeek): ARVB + Scaff.",     82.75, *wilson_ci(331, 400), "ds_bm25", C_NAVY, None),
-    ])
+        ("BM25 (DeepSeek): Raw",                 77.00, *wilson_ci(308, 400), "ds_bm25", C_SLATE, None),
+        ("BM25 (DeepSeek): Full ARVB",           81.50, *wilson_ci(326, 400), "ds_bm25", C_TEAL, None),
+        ("BM25 (DeepSeek): ARVB + Scaff.",       82.75, *wilson_ci(331, 400), "ds_bm25", C_NAVY, None),
+    ]
 
-    fig, ax = plt.subplots(figsize=(9.8, 9.0 if has_q72 else 8.4))
+    fig, ax = plt.subplots(figsize=(9.8, 8.4))
     y_pos = []
     y_labels = []
     cur_y = 0.0
@@ -308,6 +296,7 @@ def make_f3():
         ax.plot([lo, hi], [cur_y, cur_y], color=col, linewidth=1.7, zorder=3)
         ax.plot([lo, lo], [cur_y - 0.14, cur_y + 0.14], color=col, linewidth=1.1, zorder=3)
         ax.plot([hi, hi], [cur_y - 0.14, cur_y + 0.14], color=col, linewidth=1.1, zorder=3)
+        is_primary_arvb = ("F3:" in lbl or ("Full ARVB" in lbl and "Chronological" not in lbl))
         if pts is not None:
             ax.scatter([acc], [cur_y], marker="D", s=40, color=col, zorder=5)
             for p_val, dy in zip(pts, [-0.28, 0.28, 0.0]):
@@ -315,12 +304,12 @@ def make_f3():
                            edgecolors=col, linewidths=1.0, zorder=6)
             annot = f"{acc:.2f}% ± 1.13%"
         else:
-            marker = "s" if ("F3:" in lbl or "Full ARVB" in lbl) else "o"
+            marker = "s" if is_primary_arvb else "o"
             ax.scatter([acc], [cur_y], marker=marker, s=34, color=col, zorder=5)
             annot = f"{acc:.2f}% [{fmt1(lo)}, {fmt1(hi)}]"
 
         ax.text(90.3, cur_y, annot, va="center", ha="left", fontsize=7.6,
-                fontweight="bold" if ("F3:" in lbl or "Full ARVB" in lbl) else "normal", color="#0F172A")
+                fontweight="bold" if is_primary_arvb else "normal", color="#0F172A")
         cur_y += 1.0
 
     for sy in sep_map.values():
@@ -330,9 +319,6 @@ def make_f3():
             fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
     ax.text(52.5, sep_map["sep_glm"] + 0.28, "Dense BGE-M3 — GLM-4.5-Air (n = 400): Second Reasoning Family",
             fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
-    if has_q72:
-        ax.text(52.5, sep_map["sep_q72"] + 0.28, "Dense BGE-M3 — Qwen2.5-72B-Instruct (n = 400): Non-Reasoning Family (Cross-Family Judge)",
-                fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
     ax.text(52.5, sep_map["sep_bm25"] + 0.28, "Turn-Level Okapi BM25 — DeepSeek-Flash (n = 400)",
             fontsize=8.2, fontweight="bold", color=C_NAVY, va="center")
 
@@ -355,11 +341,12 @@ def make_f3():
     ax.spines["right"].set_visible(False)
 
     h_pt = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markersize=6, label="Single run (95% Wilson CI)")
+    h_sq = plt.Line2D([0], [0], marker="s", color="w", markerfacecolor=C_TEAL, markersize=6, label="Primary ARVB / F3")
     h_mean = plt.Line2D([0], [0], marker="D", color="w", markerfacecolor=C_BLUE, markersize=6, label="3-run mean ± SD")
     h_rep = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor=C_BLUE, markersize=5, label="Individual repeat (jittered)")
     h_ll2 = plt.Line2D([0], [0], color=C_ORANGE, linestyle=":", lw=1.2, label="Struct. LLMLingua-2 (75.50%)")
     h_arvb = plt.Line2D([0], [0], color=C_TEAL, linestyle=":", lw=1.2, label="Full ARVB / F3 (83.25%)")
-    ax.legend(handles=[h_pt, h_mean, h_rep, h_ll2, h_arvb], loc="upper center", bbox_to_anchor=(0.45, -0.085), ncol=3,
+    ax.legend(handles=[h_pt, h_sq, h_mean, h_rep, h_ll2, h_arvb], loc="upper center", bbox_to_anchor=(0.45, -0.085), ncol=3,
               frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.3)
 
     save_fig(fig, "F3_open_retriever_transfer")
@@ -398,7 +385,8 @@ def make_f4():
         ax.plot([lo, lo], [i - 0.14, i + 0.14], color=C_NAVY, linewidth=1.0, zorder=3)
         ax.plot([hi, hi], [i - 0.14, i + 0.14], color=C_NAVY, linewidth=1.0, zorder=3)
         ax.scatter([diff], [i], color=C_NAVY, s=36, zorder=4)
-        ax.text(6.3, i, f"{diff:+d} pt  (+{g}/-{l}, p={p:.3f})", va="center", ha="left", fontsize=7.8, color="#1E293B")
+        diff_str = f"{diff:+d}" if diff != 0 else "0"
+        ax.text(6.3, i, f"{diff_str} pt  (+{g}/-{l}, p={p:.3f})", va="center", ha="left", fontsize=7.8, color="#1E293B")
 
     ax.axhline(6.5, color="#CBD5E1", linestyle=":", linewidth=0.9)
     ax.set_yticks(ys)
@@ -578,6 +566,8 @@ def make_f6():
     ax1.set_xlabel("Context Token Budget B (linear scale)")
     ax1.set_ylabel("Exact 4-Way MCQ Accuracy (%)")
     ax1.set_title("(A) Prospective PersonaMem-v2 Dense (3×3, n = 200)", loc="left", pad=10)
+    ax1.text(0.0, -0.24, "3×3 grid uses max_tokens=2,048; at max_tokens=8,192 (Table 6), Sym+lex 51.67% > NoGuard 49.67%.",
+             transform=ax1.transAxes, fontsize=6.7, color=C_SLATE, style="italic")
     ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.0)
     ax1.grid(linestyle=":", alpha=0.5, zorder=0)
     ax1.spines["top"].set_visible(False)

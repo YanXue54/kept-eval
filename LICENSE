@@ -1,12 +1,12 @@
-# Dual License Notice (MIT Open-Source Code + CC BY-NC 4.0 Data/Docs)
+# Dual License Notice (MIT Open-Source Code + CC BY-NC 4.0 Preprint & Research Data)
 
 Copyright (c) 2026 Guangjin Zhang (`yxue96753@gmail.com`)
 
-This repository separates **Layer A open-source budgeting code** (OSI-approved MIT License) from **archived evaluation datasets, logs, and manuscripts** (CC BY-NC 4.0), while excluding the proprietary Layer B desktop core.
+This repository separates **Layer A open-source budgeting and verification code** (OSI-approved MIT License) from **the submitted preprint version (`Kept_R1_Technical_Paper.pdf` v2.9) and archived non-commercial evaluation datasets, logs, and documentation** (CC BY-NC 4.0), while excluding the proprietary Layer B desktop core.
 
 ---
 
-## 1. Layer A Source Code (`r1_v2_release/presentation.js`, `r1_v2_release/layer_a_scripts/`, `editions/`, and verification scripts) — **MIT License**
+## 1. Layer A Source Code (`r1_v2_release/presentation.js`, `r1_v2_release/toy_verify_presentation.js`, `r1_v2_release/layer_a_scripts/`, `editions/`, `r1_v2_release/open_benchmarks/prospective_personamem_v2_dense_200/reconstruct_personamem_v2_200.py`, and `r1_v2_release/preregistration/compute_dual_human_kappa.py`) — **MIT License**
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -16,16 +16,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 
-## 2. Manuscripts, Figures, Split Indices, and Evaluation Logs (`r1_v2_release/manuscript/`, `r1_v2_release/open_benchmarks/`, `r1_v2_release/d_test_runs/`, `r1_v2_release/runs/`, `r1_v2_release/audit_metrics/`, `predictions/`, `results/`, `*.pdf`, `*.tex`, `*.bib`) — **CC BY-NC 4.0**
+## 2. Submitted Preprint Version (`v2.9`) and Non-Commercial Research Datasets, Logs, & Docs (`r1_v2_release/manuscript/`, `r1_v2_release/open_benchmarks/` data/manifests/logs, `r1_v2_release/preregistration/` protocols/worksheets, `r1_v2_release/d_test_runs/`, `r1_v2_release/d_dev_ablations_v2_postfix/`, `r1_v2_release/runs/`, `r1_v2_release/audit_metrics/`, `r1_v2_release/disjoint_split_seed20261202.json`, `figures/`, `predictions/`, `results/`, `preregistration_r1_v1/`, `docs/`, `Kept_4.0_Technical_Paper.pdf`, `*.pdf`, `*.tex`, `*.bib`) — **CC BY-NC 4.0**
 
 Licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**.
 Full license terms: https://creativecommons.org/licenses/by-nc/4.0/
 
+- Scope: Applies solely to the submitted preprint version (`v2.9`) and non-commercial research datasets, evaluation logs, figures, and documentation archived here (not to any subsequent publisher-typeset journal Version of Record).
 - Permitted: Sharing, auditing, and non-commercial academic reuse with attribution.
-- Prohibited: Commercial redistribution or commercial exploitation without written permission.
+- Prohibited: Commercial redistribution or commercial exploitation of the archived datasets, logs, or preprint materials without written permission. (Layer A source code in Section 1 is governed exclusively by the MIT License above, which permits both academic and commercial use.)
 
 ---
 
 ## 3. Excluded Proprietary Components (Layer B)
 
-The commercial `Kept` desktop storage/index core and multi-step controller (`git commit 163c5b7`, bundle `SHA-256 = 83b8d9be...`) are **not** included in this repository and remain all-rights-reserved proprietary software of the author.
+The commercial `Kept` desktop storage/index core and multi-step controller (logged provenance metadata: `git commit 163c5b7`, timestamp `2026-12-02 12:13:53 +0800`, 16-file bundle `SHA-256 = 83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed`) are **not** included in this repository and remain all-rights-reserved proprietary software of the author.

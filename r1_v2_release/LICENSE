@@ -1,33 +1,32 @@
-Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-Non-Commercial Academic Research & Reproduction License
+# Dual License Notice (MIT Open-Source Code + CC BY-NC 4.0 Preprint & Research Data)
 
-Copyright (c) 2026 Guangjin Zhang (yxue96753@gmail.com)
+Copyright (c) 2026 Guangjin Zhang (`yxue96753@gmail.com`)
 
-All Layer A source code, evaluation harnesses, experiment logs, split manifests,
-figures, and manuscript artifacts in this repository are licensed under the
-Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
-Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+This release bundle (`r1_v2_release/`, tag `v2.9`) mirrors the root repository dual license: **Layer A source code and verification scripts** are open-source under the OSI-approved **MIT License**, while **the submitted preprint version (`Kept_R1_Technical_Paper.pdf` v2.9) and archived non-commercial evaluation datasets, logs, and protocols** are licensed under **CC BY-NC 4.0**. The proprietary Layer B desktop core is excluded.
 
-YOU ARE FREE TO (FOR NON-COMMERCIAL PURPOSES ONLY):
-  - Share: copy and redistribute the material in any medium or format for
-    academic research, peer review, teaching, and independent reproduction.
-  - Adapt: remix, transform, and build upon the material for non-commercial
-    research and academic benchmarking.
+---
 
-UNDER THE FOLLOWING TERMS:
-  1. Attribution: You must give appropriate credit to Guangjin Zhang, cite the
-     associated manuscript ("Role-Aware Post-Retrieval Budgeting for Asymmetric
-     Dialogue Logs"), provide a link to the license, and indicate if changes
-     were made.
-  2. NonCommercial (STRICTLY PROHIBITED FOR COMMERCIAL USE / 严禁商用):
-     You may NOT use the code, algorithms, prompts, or data artifacts in this
-     repository for commercial purposes, commercial products, paid SaaS/API
-     services, or proprietary enterprise deployments without prior explicit
-     written authorization and a separate commercial license from the author.
+## 1. Layer A Source Code (`presentation.js`, `toy_verify_presentation.js`, `layer_a_scripts/`, `open_benchmarks/prospective_personamem_v2_dense_200/reconstruct_personamem_v2_200.py`, and `preregistration/compute_dual_human_kappa.py`) — **MIT License**
 
-DISCLAIMER:
-THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-For commercial licensing inquiries, contact: yxue96753@gmail.com
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
+## 2. Submitted Preprint Version (`v2.9`) and Non-Commercial Research Datasets, Logs, & Protocols (`manuscript/`, `open_benchmarks/` data/manifests/logs, `preregistration/` protocols/worksheets, `d_test_runs/`, `d_dev_ablations_v2_postfix/`, `runs/`, `audit_metrics/`, `disjoint_split_seed20261202.json`) — **CC BY-NC 4.0**
+
+Licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**.
+Full license terms: https://creativecommons.org/licenses/by-nc/4.0/
+
+- Scope: Applies solely to the submitted preprint version (`v2.9`) and non-commercial research datasets, evaluation logs, figures, and documentation archived here (not to any subsequent publisher-typeset journal Version of Record).
+- Permitted: Sharing, auditing, and non-commercial academic reuse with attribution.
+- Prohibited: Commercial redistribution or commercial exploitation of the archived datasets, logs, or preprint materials without written permission. (Layer A source code in Section 1 is governed exclusively by the MIT License above, which permits both academic and commercial use.)
+
+---
+
+## 3. Excluded Proprietary Components (Layer B)
+
+The commercial `Kept` desktop storage/index core and multi-step controller (logged provenance metadata: `git commit 163c5b7`, timestamp `2026-12-02 12:13:53 +0800`, 16-file bundle `SHA-256 = 83b8d9beafdd5daed64c7ddf650c2385c81ef8f28cffb97c2969886266331eed`) are **not** included in this release and remain all-rights-reserved proprietary software of the author.
