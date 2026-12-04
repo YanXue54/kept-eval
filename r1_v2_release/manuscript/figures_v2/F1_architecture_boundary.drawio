@@ -16,12 +16,12 @@
         </mxCell>
 
         <!-- Layer A Step 2 -->
-        <mxCell id="a2" value="&lt;b&gt;2. Corpus Skew Gate&lt;/b&gt;&lt;br&gt;&lt;br&gt;n_asst, n_user &amp;ge; 8&lt;br&gt;&amp;mu;_asst &amp;ge; 550, &amp;rho; &amp;ge; 2.0&lt;br&gt;Bypass if inactive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#15803D;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+        <mxCell id="a2" value="&lt;b&gt;2. Corpus Skew Gate&lt;/b&gt;&lt;br&gt;&lt;br&gt;n_asst, n_user &amp;ge; 8, &amp;mu;_asst &amp;ge; 550&lt;br&gt;&amp;rho; &amp;ge; 2.0 &amp;and; &amp;not;IsAsstRecall(q)&lt;br&gt;Bypass if inactive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#15803D;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10.5;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="226" y="64" width="176" height="142" as="geometry" />
         </mxCell>
 
         <!-- Layer A Step 3 -->
-        <mxCell id="a3" value="&lt;b&gt;3. ARVB Transform&lt;/b&gt;&lt;br&gt;&lt;br&gt;Role boost &amp;alpha; = 1.15&lt;br&gt;Asst. Q-Window L = 460&lt;br&gt;CPU p50 = 2.53 ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#15803D;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+        <mxCell id="a3" value="&lt;b&gt;3. ARVB Transform&lt;/b&gt;&lt;br&gt;&lt;br&gt;Role boost &amp;alpha; = 1.15, lex &amp;gamma; = 0.03&lt;br&gt;Asst. Q-Window L = 460&lt;br&gt;CPU p50 = 1.91 ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#15803D;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10.5;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="430" y="64" width="194" height="142" as="geometry" />
         </mxCell>
 
@@ -41,7 +41,7 @@
         </mxCell>
 
         <!-- Layer B Step 1 -->
-        <mxCell id="b1" value="&lt;b&gt;Pre-Extracted Local Store&lt;/b&gt;&lt;br&gt;&lt;br&gt;Zero-server JSONL / SQLite&lt;br&gt;2.1&amp;ndash;4.2 MB; 7.7&amp;ndash;10.6 ms CPU&lt;br&gt;(Regime 2: structured facts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+        <mxCell id="b1" value="&lt;b&gt;Pre-Extracted Local Store&lt;/b&gt;&lt;br&gt;&lt;br&gt;Zero-server JSONL / SQLite&lt;br&gt;510 stores (~301 facts/hist)&lt;br&gt;(Regime 2: structured facts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="38" y="300" width="218" height="122" as="geometry" />
         </mxCell>
 

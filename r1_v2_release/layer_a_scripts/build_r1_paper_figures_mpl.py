@@ -108,13 +108,13 @@ def make_f1():
     box(2.8, 28.8, 17.0, 14.6, "1. Upstream\nRetriever",
         "BM25 (turn-level)\nor Dense BGE-M3\n(top-10 sessions)", fc="white", ec=C_SLATE)
     box(22.3, 28.8, 18.8, 14.6, "2. Corpus Skew Gate",
-        r"$n_{\mathrm{asst}}, n_{\mathrm{user}} \geq 8$" + "\n" +
-        r"$\mu_{\mathrm{asst}} \geq 550,\ \rho \geq 2.0$" + "\n" +
-        "Bypass if inactive", fc="#ECFDF5", ec=C_BD_A)
+        r"$n_{\mathrm{asst}}, n_{\mathrm{user}} \geq 8,\ \mu_{\mathrm{asst}} \geq 550$" + "\n" +
+        r"$\rho \geq 2.0 \wedge \neg\mathrm{IsAsstRecall}(q)$" + "\n" +
+        "Bypass if inactive", fc="#ECFDF5", ec=C_BD_A, sub_size=6.8)
     box(43.6, 28.8, 21.6, 14.6, "3. ARVB Transform",
-        r"Role boost $\alpha = 1.15$" + "\n" +
+        r"Role boost $\alpha = 1.15$, lex $\gamma = 0.03$" + "\n" +
         r"Asst. Q-Window $L = 460$" + "\n" +
-        r"CPU $p_{50} = 1.91\ \mathrm{ms}$", fc="#ECFDF5", ec=C_BD_A)
+        r"CPU $p_{50} = 1.91\ \mathrm{ms}$", fc="#ECFDF5", ec=C_BD_A, sub_size=7.0)
     box(67.7, 28.8, 14.5, 14.6, "4. Budget Cap",
         r"$B_{\mathrm{hdr}} + B_{\mathrm{fmt}} + B_{L0} \leq B$" + "\n" +
         "Hard w.r.t. " + r"$\tau$" + "\n" +
@@ -251,18 +251,20 @@ def make_f2():
 # ==============================================================================
 def make_f3():
     rows = [
-        ("Raw Packing",                        62.75, *wilson_ci(251, 400), "ds_dense", C_SLATE, None),
-        ("Equal Session Quota",                65.25, *wilson_ci(261, 400), "ds_dense", C_SLATE, None),
-        ("Uniform Clip (460 chars)",           72.25, *wilson_ci(289, 400), "ds_dense", C_SLATE, None),
-        ("LLMLingua-2 (Structured / Header)",  75.50, *wilson_ci(302, 400), "ds_dense", C_ORANGE, None),
-        ("Sym. Q-Window (3-run mean±SD)",      76.17, 76.17 - 1.13, 76.17 + 1.13, "ds_dense", C_BLUE, [76.25, 75.00, 77.25]),
+        ("Raw Packing (break)",                  62.75, *wilson_ci(251, 400), "ds_dense", C_SLATE, None),
+        ("Raw Packing (skip-to-fit, post-hoc)",  67.75, *wilson_ci(271, 400), "ds_dense", C_SLATE, None),
+        ("Equal Session Quota",                  65.25, *wilson_ci(261, 400), "ds_dense", C_SLATE, None),
+        ("Uniform Clip (460 chars)",             72.25, *wilson_ci(289, 400), "ds_dense", C_SLATE, None),
+        ("LLMLingua-2 (Structured / Header)",    75.50, *wilson_ci(302, 400), "ds_dense", C_ORANGE, None),
+        ("Sym. Q-Window (3-run mean±SD)",        76.17, 76.17 - 1.13, 76.17 + 1.13, "ds_dense", C_BLUE, [76.25, 75.00, 77.25]),
         ("Sent-BM25 Extractive",                 78.50, *wilson_ci(314, 400), "ds_dense", C_BLUE, None),
         ("Role-Blind Length Damping (post-hoc)", 81.75, *wilson_ci(327, 400), "ds_dense", C_AMBER, None),
         ("F1: Asst.-Recall Guard only",          76.00, *wilson_ci(304, 400), "ds_dense", C_AMBER, None),
         ("F2: User Non-Trunc. only",             74.75, *wilson_ci(299, 400), "ds_dense", C_AMBER, None),
         ("F3: Role Boost only (α=1.15)",         83.25, *wilson_ci(333, 400), "ds_dense", C_TEAL, None),
         ("F4: Role Boost + User Protect",        83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
-        ("Full ARVB (Session, 1.91 ms CPU)",     83.25, *wilson_ci(333, 400), "ds_dense", C_NAVY, None),
+        ("Full ARVB (Run 1 ref., 1.91 ms CPU)",  83.25, *wilson_ci(333, 400), "ds_dense", C_NAVY, None),
+        ("Full ARVB (3-run mean±SD, post-hoc)",  84.50, 84.50 - 1.25, 84.50 + 1.25, "ds_dense", C_NAVY, [83.25, 85.75, 84.50]),
         ("Full ARVB + Chronological (post-hoc)", 83.00, *wilson_ci(332, 400), "ds_dense", C_TEAL, None),
         ("Length-Boost (|u|≤550, post-hoc)",     84.25, *wilson_ci(337, 400), "ds_dense", "#0D9488", None),
         ("ARVB + Formatting Scaffolds",          85.50, *wilson_ci(342, 400), "ds_dense", C_NAVY, None),
@@ -279,7 +281,7 @@ def make_f3():
         ("BM25 (DeepSeek): ARVB + Scaff.",       82.75, *wilson_ci(331, 400), "ds_bm25", C_NAVY, None),
     ]
 
-    fig, ax = plt.subplots(figsize=(9.8, 8.4))
+    fig, ax = plt.subplots(figsize=(9.8, 8.9))
     y_pos = []
     y_labels = []
     cur_y = 0.0
@@ -302,7 +304,8 @@ def make_f3():
             for p_val, dy in zip(pts, [-0.28, 0.28, 0.0]):
                 ax.scatter([p_val], [cur_y + dy], marker="o", s=20, facecolors="white",
                            edgecolors=col, linewidths=1.0, zorder=6)
-            annot = f"{acc:.2f}% ± 1.13%"
+            sd_val = (hi - lo) / 2.0
+            annot = f"{acc:.2f}% ± {sd_val:.2f}%"
         else:
             marker = "s" if is_primary_arvb else "o"
             ax.scatter([acc], [cur_y], marker=marker, s=34, color=col, zorder=5)
@@ -334,8 +337,8 @@ def make_f3():
     ax.set_xticks([55, 60, 65, 70, 75, 80, 85, 90])
     ax.set_xticklabels([f"{x}%" for x in [55, 60, 65, 70, 75, 80, 85, 90]])
     ax.set_xlabel("LongMemEval_S Accuracy on Retrospective Test Split (n = 400; 95% Wilson CI or 3-Run Mean ± SD)")
-    ax.text(0.0, -0.18, "Note: Unstructured whole-prompt LLMLingua-2 diagnostic sanity check scores 34.75% [30.2, 39.5] (off-scale; Table 5).",
-            transform=ax.transAxes, fontsize=7.3, color=C_SLATE, style="italic")
+    ax.text(0.0, -0.19, "Note: Unstructured whole-prompt LLMLingua-2 diagnostic sanity check scores 34.75% [30.2, 39.5] (off-scale; Table 5).",
+            transform=ax.transAxes, fontsize=8.0, color=C_SLATE, style="italic")
     ax.grid(axis="x", linestyle=":", alpha=0.45, zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -402,7 +405,7 @@ def make_f4():
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    save_fig(fig, "F4_same_sha_ablation_forest")
+    save_fig(fig, "F5_same_sha_ablation_forest")
 
 # ==============================================================================
 # FIGURE 5: Dual-Panel Layer B Results (Clean legends below, generous y-headroom)
@@ -523,7 +526,7 @@ def make_f5():
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    save_fig(fig, "F5_dual_tier_and_clusters")
+    save_fig(fig, "F6_dual_tier_and_clusters")
 
 # ==============================================================================
 # FIGURE 6: 3x3 Multi-Budget Curve (Prospective PM2 Dense & LME Survival)
@@ -538,23 +541,24 @@ def make_f6():
     sym_m  = np.array([40.33, 45.33, 47.67]); sym_sd  = np.array([0.29, 0.76, 0.58])
     arvb_m = np.array([42.67, 48.83, 48.50]); arvb_sd = np.array([2.47, 1.76, 2.78])
 
-    ax1.errorbar(budgets_a, raw_m,  yerr=raw_sd,  marker="o", lw=1.9, ms=5.8, capsize=3.2, color=C_SLATE, label="Dense Raw (3-run mean ± SD)")
-    ax1.errorbar(budgets_a, sym_m,  yerr=sym_sd,  marker="^", lw=1.9, ms=5.8, capsize=3.2, color=C_BLUE,  label="Sym. Q-Window (3-run mean ± SD)")
-    ax1.errorbar(budgets_a, arvb_m, yerr=arvb_sd, marker="s", lw=2.3, ms=6.2, capsize=3.5, color=C_TEAL,  label="Locked ARVB (3-run mean ± SD)")
+    dodge = 135.0
+    ax1.errorbar(budgets_a - dodge, raw_m,  yerr=raw_sd,  marker="o", lw=1.9, ms=5.8, capsize=3.2, color=C_SLATE, label="Dense Raw (3-run mean ± SD)")
+    ax1.errorbar(budgets_a,         sym_m,  yerr=sym_sd,  marker="^", lw=1.9, ms=5.8, capsize=3.2, color=C_BLUE,  label="Sym. Q-Window (3-run mean ± SD)")
+    ax1.errorbar(budgets_a + dodge, arvb_m, yerr=arvb_sd, marker="s", lw=2.3, ms=6.2, capsize=3.5, color=C_TEAL,  label="Locked ARVB (3-run mean ± SD)")
 
     # Reference line: B=8.0k Raw (44.0%) vs B=1.2k ARVB (42.7%)
     ax1.axhline(44.00, color=C_SLATE, linestyle=":", lw=0.95, alpha=0.55, zorder=1)
-    ax1.text(5550, 44.30, "Raw @ 8.0k (44.0%)", fontsize=6.6, color=C_SLATE, ha="center", va="bottom", style="italic",
+    ax1.text(5550, 44.30, "Raw @ 8.0k (44.0%)", fontsize=7.0, color=C_SLATE, ha="center", va="bottom", style="italic",
              bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.85))
 
     # Clean non-overlapping callouts (three distinct non-overlapping horizontal columns!)
-    ax1.annotate("+6.67 pt\n(p=0.0062)", xy=(1200, 45.35), xytext=(1050, 50.4),
+    ax1.annotate("+6.67 pt\n(p=0.0062)", xy=(1200 + dodge, 45.35), xytext=(1050, 50.4),
                  fontsize=7.0, fontweight="bold", color=C_TEAL,
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
-    ax1.annotate("+7.67 pt\n(p=0.00066;\npool43=0.0225)", xy=(3600, 50.85), xytext=(2850, 54.4),
+    ax1.annotate("+7.67 pt\n(p=0.00066;\npool43=0.0225)", xy=(3600 + dodge, 50.85), xytext=(2850, 54.4),
                  fontsize=6.9, fontweight="bold", color=C_TEAL,
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.9))
-    ax1.annotate("+4.50 vs Raw (n.s. Holm)\n+0.83 vs Sym (converged)", xy=(8000, 51.45), xytext=(6650, 56.2),
+    ax1.annotate("+4.50 vs Raw (n.s. Holm)\n+0.83 vs Sym (converged)", xy=(8000 + dodge, 51.45), xytext=(6650, 56.2),
                  ha="center", va="center", fontsize=6.6, color=C_ORANGE, fontweight="bold",
                  bbox=dict(facecolor="white", edgecolor="#FED7AA", boxstyle="round,pad=0.22", lw=0.7),
                  arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.85))
@@ -563,11 +567,11 @@ def make_f6():
     ax1.set_xticklabels(["1.2k", "2.4k", "3.6k", "4.8k", "6.0k", "7.2k", "8.0k"])
     ax1.set_xlim(650, 8750)
     ax1.set_ylim(32.5, 59.5)
-    ax1.set_xlabel("Context Token Budget B (linear scale)")
+    ax1.set_xlabel("Context Token Budget B (linear scale; slight x-dodge for clarity)")
     ax1.set_ylabel("Exact 4-Way MCQ Accuracy (%)")
     ax1.set_title("(A) Prospective PersonaMem-v2 Dense (3×3, n = 200)", loc="left", pad=10)
-    ax1.text(0.0, -0.24, "3×3 grid uses max_tokens=2,048; at max_tokens=8,192 (Table 6), Sym+lex 51.67% > NoGuard 49.67%.",
-             transform=ax1.transAxes, fontsize=6.7, color=C_SLATE, style="italic")
+    ax1.text(0.0, -0.25, "Note: 3×3 grid uses max_tokens=2,048; at max_tokens=8,192 (Table 6), Raw 43.00%, Locked ARVB 48.50% (+5.50 pt, p=0.0223), Sym+lex 51.67%.",
+             transform=ax1.transAxes, fontsize=7.5, color=C_SLATE, style="italic")
     ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.0)
     ax1.grid(linestyle=":", alpha=0.5, zorder=0)
     ax1.spines["top"].set_visible(False)
@@ -602,7 +606,7 @@ def make_f6():
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    save_fig(fig, "F6_budget_crossover")
+    save_fig(fig, "F4_budget_crossover")
 
 if __name__ == "__main__":
     make_f1()

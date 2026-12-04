@@ -264,7 +264,7 @@
       }
     }
   },
-  "version": "v2.9",
+  "version": "v3.0",
   "latency": {
     "hardware": "Intel Core i9-13900HX, 16 GB RAM, Node.js v26.14.0, fresh process, single thread, batch=1, n=400 LME D_test 3600-tok prompts",
     "arvb_only": {

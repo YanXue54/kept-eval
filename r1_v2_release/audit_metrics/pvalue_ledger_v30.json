@@ -1,5 +1,5 @@
 {
-  "version": "v2.9",
+  "version": "v3.0",
   "personamem_dense_3x3": {
     "B1200": {
       "arms": {
@@ -570,7 +570,7 @@
     "Table 5 (Retrospective Open-Retriever LME)": 19,
     "Table 6 (Prospective Unseen Benchmarks)": 10,
     "Table 7 Primary (Layer B Self-Case)": 8,
-    "Table 7 Diagnostic (LoCoMo 2x2)": 6
+    "Table 7 Diagnostic (LoCoMo Sequential 3-Config)": 6
   },
   "ledger": [
     {
@@ -1191,7 +1191,7 @@
     },
     {
       "id": "T7D-01",
-      "family": "Table 7 Diagnostic (LoCoMo 2x2)",
+      "family": "Table 7 Diagnostic (LoCoMo Sequential 3-Config)",
       "comp": "LoCoMo All Width (900/0 -> 6k/0)",
       "n": 1886,
       "p_raw": 0.0078125,
@@ -1201,7 +1201,7 @@
     },
     {
       "id": "T7D-02",
-      "family": "Table 7 Diagnostic (LoCoMo 2x2)",
+      "family": "Table 7 Diagnostic (LoCoMo Sequential 3-Config)",
       "comp": "LoCoMo All Ctrl (6k/0 -> 6k/<=3)",
       "n": 1886,
       "p_raw": 0.1484375,
@@ -1211,7 +1211,7 @@
     },
     {
       "id": "T7D-03",
-      "family": "Table 7 Diagnostic (LoCoMo 2x2)",
+      "family": "Table 7 Diagnostic (LoCoMo Sequential 3-Config)",
       "comp": "LoCoMo Cat 1-4 Width (900/0 -> 6k/0)",
       "n": 1463,
       "p_raw": 0.001953125,
@@ -1221,7 +1221,7 @@
     },
     {
       "id": "T7D-04",
-      "family": "Table 7 Diagnostic (LoCoMo 2x2)",
+      "family": "Table 7 Diagnostic (LoCoMo Sequential 3-Config)",
       "comp": "LoCoMo Cat 1-4 Ctrl (6k/0 -> 6k/<=3)",
       "n": 1463,
       "p_raw": 0.0390625,
@@ -1231,7 +1231,7 @@
     },
     {
       "id": "T7D-05",
-      "family": "Table 7 Diagnostic (LoCoMo 2x2)",
+      "family": "Table 7 Diagnostic (LoCoMo Sequential 3-Config)",
       "comp": "LoCoMo Cat 5 Width (900/0 -> 6k/0)",
       "n": 423,
       "p_raw": 0.0859375,
@@ -1241,7 +1241,7 @@
     },
     {
       "id": "T7D-06",
-      "family": "Table 7 Diagnostic (LoCoMo 2x2)",
+      "family": "Table 7 Diagnostic (LoCoMo Sequential 3-Config)",
       "comp": "LoCoMo Cat 5 Ctrl (6k/0 -> 6k/<=3)",
       "n": 423,
       "p_raw": 0.078125,
@@ -1251,9 +1251,9 @@
     }
   ],
   "line_endings": "LF",
-  "scope_note": "v2.8 unified exact-DP ledger (m=43 formal primary/comparative tests across Tables 5-7). Destructive unstructured LLMLingua-2 sanity check T5-09 (34.75%, p=4.0e-46) moved to exploratory_diagnostics so extreme weak baselines do not consume Holm step-down ranks. All PersonaMem-v2 3-run permutation p-values (T6-01..T6-05) use exact dynamic programming (0 Monte Carlo approximation). Even under worst-case conservative Bonferroni (m=43), primary prospective T6-01 clears alpha=0.05 (0.000662*43=0.0285).",
+  "scope_note": "v3.0 unified exact-DP ledger (m=43 formal primary/comparative tests across Tables 5-7). Destructive unstructured LLMLingua-2 sanity check T5-09 (34.75%, p=4.0e-46) moved to exploratory_diagnostics so extreme weak baselines do not consume Holm step-down ranks. All PersonaMem-v2 3-run permutation p-values (T6-01..T6-05) use exact dynamic programming (0 Monte Carlo approximation). Even under worst-case conservative Bonferroni (m=43), primary prospective T6-01 clears alpha=0.05 (0.000662*43=0.0285).",
   "api_model_provenance_probes": {
-    "executed_window": "2026-12-02 to 2026-12-03",
+    "executed_window": "2026-12-02 to 2026-12-04",
     "deepseek_endpoint": "https://api.deepseek.com/chat/completions",
     "siliconflow_endpoint": "https://api.siliconflow.cn/v1",
     "deepseek_live_routing_verification": [
@@ -3007,7 +3007,7 @@
       "p_holm_pooled_all": 1.761946727887707e-44
     },
     "v28_codememo_session_cluster_stats": {
-      "note": "Clustered by primary evidence session (project::session_id) across 36 distinct evidence sessions (29 in reverse-skew P02+P03). Because k=3 repositories cannot support formal repo-level generalization, both item-level McNemar and session-clustered checks are reported as exploratory diagnostics.",
+      "note": "Clustered by primary evidence session (project::session_id) across 36 distinct evidence sessions (22 in reverse-skew P02+P03). Because k=3 repositories cannot support formal repo-level generalization, both item-level McNemar and session-clustered checks are reported as exploratory diagnostics.",
       "bm25_qwen72b": {
         "forced_vs_raw_all153": {
           "n_items": 153,
@@ -4260,8 +4260,493 @@
           "all_q_pct": 97.87
         }
       }
+    },
+    "v30_exp_s1_pm2_raw_arvb_mt8192": {
+      "experiment": "Exp-S1: PersonaMem-v2 Dense (B=3,600, max_tokens=8,192, 3-run) Raw vs. Locked ARVB Truncation-Free Check",
+      "budget": 3600,
+      "max_tokens": 8192,
+      "n": 200,
+      "runs": 3,
+      "cpu_survival": {
+        "dense_raw_mt8192": {
+          "mean_turns": 26.9,
+          "user_share_pct": 51.4,
+          "gate_active": 0,
+          "gold_in_ctx": 62,
+          "gold_denom": 200,
+          "gold_in_ctx_pct": 31
+        },
+        "dense_locked_arvb_mt8192": {
+          "mean_turns": 36.8,
+          "user_share_pct": 69.9,
+          "gate_active": 144,
+          "gold_in_ctx": 101,
+          "gold_denom": 200,
+          "gold_in_ctx_pct": 50.5
+        }
+      },
+      "arms": {
+        "dense_raw_mt8192": {
+          "runs_pct": [
+            42,
+            45,
+            42
+          ],
+          "mean_pct": 43,
+          "sd_pct": 1.73,
+          "maj23_ok": 86,
+          "maj23_pct": 43,
+          "empties_of_600": 2,
+          "length_trunc_of_600": 2
+        },
+        "dense_locked_arvb_mt8192": {
+          "runs_pct": [
+            48.5,
+            48,
+            49
+          ],
+          "mean_pct": 48.5,
+          "sd_pct": 0.5,
+          "maj23_ok": 96,
+          "maj23_pct": 48,
+          "empties_of_600": 0,
+          "length_trunc_of_600": 0
+        }
+      },
+      "contrasts": {
+        "locked_arvb_vs_raw_all200": {
+          "n": 200,
+          "delta_pt": 5.5,
+          "boot_ci95_pt": [
+            1,
+            10.17
+          ],
+          "exact_dp_p": 0.022267,
+          "maj23_delta_pt": 5,
+          "maj23_gains": 19,
+          "maj23_losses": 9,
+          "maj23_mcnemar_p": 0.087159
+        },
+        "locked_arvb_vs_sym_all200": {
+          "n": 200,
+          "delta_pt": 1.83,
+          "boot_ci95_pt": [
+            -2.67,
+            6.17
+          ],
+          "exact_dp_p": 0.467054,
+          "maj23_delta_pt": 1.5,
+          "maj23_gains": 17,
+          "maj23_losses": 14,
+          "maj23_mcnemar_p": 0.7201
+        },
+        "sym_vs_raw_all200": {
+          "n": 200,
+          "delta_pt": 3.67,
+          "boot_ci95_pt": [
+            0,
+            7.33
+          ],
+          "exact_dp_p": 0.064784,
+          "maj23_delta_pt": 3.5,
+          "maj23_gains": 15,
+          "maj23_losses": 8,
+          "maj23_mcnemar_p": 0.21004
+        },
+        "sym_lex_vs_raw_all200": {
+          "n": 200,
+          "delta_pt": 8.67,
+          "boot_ci95_pt": [
+            4.17,
+            13.33
+          ],
+          "exact_dp_p": 0.000385,
+          "maj23_delta_pt": 8,
+          "maj23_gains": 24,
+          "maj23_losses": 8,
+          "maj23_mcnemar_p": 0.007
+        },
+        "noguard_vs_raw_all200": {
+          "n": 200,
+          "delta_pt": 6.67,
+          "boot_ci95_pt": [
+            2,
+            11.67
+          ],
+          "exact_dp_p": 0.009667,
+          "maj23_delta_pt": 6,
+          "maj23_gains": 22,
+          "maj23_losses": 10,
+          "maj23_mcnemar_p": 0.050102
+        },
+        "locked_arvb_vs_raw_gate144": {
+          "n": 144,
+          "delta_pt": 8.33,
+          "boot_ci95_pt": [
+            2.55,
+            14.35
+          ],
+          "exact_dp_p": 0.008094,
+          "maj23_delta_pt": 9.03,
+          "maj23_gains": 19,
+          "maj23_losses": 6,
+          "maj23_mcnemar_p": 0.014633
+        },
+        "locked_arvb_vs_raw_bypass56": {
+          "n": 56,
+          "delta_pt": -1.79,
+          "boot_ci95_pt": [
+            -7.14,
+            2.98
+          ],
+          "exact_dp_p": 0.671875,
+          "maj23_delta_pt": -5.36,
+          "maj23_gains": 0,
+          "maj23_losses": 3,
+          "maj23_mcnemar_p": 0.25
+        },
+        "locked_arvb_vs_raw_static150": {
+          "n": 150,
+          "delta_pt": 8.22,
+          "boot_ci95_pt": [
+            2.67,
+            14
+          ],
+          "exact_dp_p": 0.005864,
+          "maj23_delta_pt": 8.67,
+          "maj23_gains": 18,
+          "maj23_losses": 5,
+          "maj23_mcnemar_p": 0.010622
+        },
+        "locked_arvb_vs_raw_forget50": {
+          "n": 50,
+          "delta_pt": -2.67,
+          "boot_ci95_pt": [
+            -8.67,
+            3.33
+          ],
+          "exact_dp_p": 0.533203,
+          "maj23_delta_pt": -6,
+          "maj23_gains": 1,
+          "maj23_losses": 4,
+          "maj23_mcnemar_p": 0.375
+        }
+      },
+      "usage_ledger_offpeak_ref": {
+        "rmb_per_usd": 7.25,
+        "total": {
+          "calls": 1200,
+          "cached_input": 3671289,
+          "uncached_input": 232857,
+          "output": 506680,
+          "rmb": 2.333,
+          "usd": 0.3218,
+          "usd_per_question": null
+        },
+        "by_stage": {
+          "dense_raw_mt8192_r1": {
+            "calls": 200,
+            "cached_input": 606315,
+            "uncached_input": 38726,
+            "output": 108181,
+            "rmb": 0.4836,
+            "usd": 0.0667
+          },
+          "dense_raw_mt8192_r2": {
+            "calls": 200,
+            "cached_input": 606315,
+            "uncached_input": 38726,
+            "output": 81974,
+            "rmb": 0.3787,
+            "usd": 0.0522
+          },
+          "dense_raw_mt8192_r3": {
+            "calls": 200,
+            "cached_input": 606315,
+            "uncached_input": 38726,
+            "output": 88955,
+            "rmb": 0.4067,
+            "usd": 0.0561
+          },
+          "dense_locked_arvb_mt8192_r1": {
+            "calls": 200,
+            "cached_input": 617448,
+            "uncached_input": 38893,
+            "output": 80502,
+            "rmb": 0.3732,
+            "usd": 0.0515
+          },
+          "dense_locked_arvb_mt8192_r2": {
+            "calls": 200,
+            "cached_input": 617448,
+            "uncached_input": 38893,
+            "output": 73963,
+            "rmb": 0.3471,
+            "usd": 0.0479
+          },
+          "dense_locked_arvb_mt8192_r3": {
+            "calls": 200,
+            "cached_input": 617448,
+            "uncached_input": 38893,
+            "output": 73105,
+            "rmb": 0.3437,
+            "usd": 0.0474
+          }
+        }
+      }
+    },
+    "v30_exp_s2_s3_lme_arvb3_skipfit": {
+      "experiment": "Exp-S2 (LME Full ARVB 3-run) + Exp-S3 (LME Dense Raw skip-to-fit)",
+      "arms": {
+        "dense_arvb_run2": {
+          "ok": 343,
+          "n": 400,
+          "acc_pct": 85.75,
+          "wilson_ci95_pct": [
+            81.98,
+            88.84
+          ],
+          "by_category": {
+            "single-session-user": {
+              "ok": 54,
+              "n": 56,
+              "acc_pct": 96.43
+            },
+            "multi-session": {
+              "ok": 85,
+              "n": 106,
+              "acc_pct": 80.19
+            },
+            "single-session-preference": {
+              "ok": 18,
+              "n": 24,
+              "acc_pct": 75
+            },
+            "temporal-reasoning": {
+              "ok": 95,
+              "n": 107,
+              "acc_pct": 88.79
+            },
+            "knowledge-update": {
+              "ok": 51,
+              "n": 62,
+              "acc_pct": 82.26
+            },
+            "single-session-assistant": {
+              "ok": 40,
+              "n": 45,
+              "acc_pct": 88.89
+            }
+          },
+          "vs_arvb_r1": {
+            "gains": 15,
+            "losses": 5,
+            "net": 10,
+            "exact_p": 0.04138946533203125
+          },
+          "vs_raw_break": {
+            "gains": 100,
+            "losses": 8,
+            "net": 92,
+            "exact_p": 2.3538835344558564e-21
+          }
+        },
+        "dense_arvb_run3": {
+          "ok": 338,
+          "n": 400,
+          "acc_pct": 84.5,
+          "wilson_ci95_pct": [
+            80.63,
+            87.72
+          ],
+          "by_category": {
+            "single-session-user": {
+              "ok": 52,
+              "n": 56,
+              "acc_pct": 92.86
+            },
+            "multi-session": {
+              "ok": 89,
+              "n": 106,
+              "acc_pct": 83.96
+            },
+            "single-session-preference": {
+              "ok": 16,
+              "n": 24,
+              "acc_pct": 66.67
+            },
+            "temporal-reasoning": {
+              "ok": 93,
+              "n": 107,
+              "acc_pct": 86.92
+            },
+            "knowledge-update": {
+              "ok": 50,
+              "n": 62,
+              "acc_pct": 80.65
+            },
+            "single-session-assistant": {
+              "ok": 38,
+              "n": 45,
+              "acc_pct": 84.44
+            }
+          },
+          "vs_arvb_r1": {
+            "gains": 15,
+            "losses": 10,
+            "net": 5,
+            "exact_p": 0.42435622215270996
+          },
+          "vs_raw_break": {
+            "gains": 101,
+            "losses": 14,
+            "net": 87,
+            "exact_p": 1.982659948466344e-17
+          }
+        },
+        "dense_raw_skip_to_fit": {
+          "ok": 271,
+          "n": 400,
+          "acc_pct": 67.75,
+          "wilson_ci95_pct": [
+            63.02,
+            72.14
+          ],
+          "by_category": {
+            "single-session-user": {
+              "ok": 47,
+              "n": 56,
+              "acc_pct": 83.93
+            },
+            "multi-session": {
+              "ok": 52,
+              "n": 106,
+              "acc_pct": 49.06
+            },
+            "single-session-preference": {
+              "ok": 13,
+              "n": 24,
+              "acc_pct": 54.17
+            },
+            "temporal-reasoning": {
+              "ok": 76,
+              "n": 107,
+              "acc_pct": 71.03
+            },
+            "knowledge-update": {
+              "ok": 42,
+              "n": 62,
+              "acc_pct": 67.74
+            },
+            "single-session-assistant": {
+              "ok": 41,
+              "n": 45,
+              "acc_pct": 91.11
+            }
+          },
+          "vs_arvb_r1": {
+            "gains": 15,
+            "losses": 77,
+            "net": -62,
+            "exact_p": 3.262400923439496e-11
+          },
+          "vs_raw_break": {
+            "gains": 29,
+            "losses": 9,
+            "net": 20,
+            "exact_p": 0.0016580525261815637
+          }
+        }
+      },
+      "full_arvb_3run": {
+        "runs_pct": [
+          83.25,
+          85.75,
+          84.5
+        ],
+        "mean_pct": 84.5,
+        "sd_pct": 1.25,
+        "maj23_ok": 342,
+        "maj23_pct": 85.5,
+        "vs_sym_3run_symmetric_exact_dp": {
+          "delta_pt": 8.33,
+          "boot_ci95_pt": [
+            5.25,
+            11.5
+          ],
+          "exact_dp_p": 2.593419870910974e-07,
+          "maj23_vs_sym_maj23": {
+            "gains": 43,
+            "losses": 11,
+            "net": 32,
+            "exact_p": 1.4013057456185862e-05
+          }
+        },
+        "maj23_vs_raw_break": {
+          "gains": 100,
+          "losses": 9,
+          "net": 91,
+          "exact_p": 1.4406802659742465e-20
+        },
+        "maj23_vs_raw_skip_to_fit": {
+          "gains": 82,
+          "losses": 11,
+          "net": 71,
+          "exact_p": 1.4159872634786435e-14
+        },
+        "maj23_vs_turn_dense_raw": {
+          "gains": 18,
+          "losses": 15,
+          "net": 3,
+          "exact_p": 0.7283324808813632
+        },
+        "consistency_counts": {
+          "pass_3_of_3": 319,
+          "pass_2_of_3": 23,
+          "pass_1_of_3": 11,
+          "pass_0_of_3": 47
+        }
+      },
+      "usage_ledger_offpeak_ref": {
+        "rmb_per_usd": 7.25,
+        "total": {
+          "calls": 1200,
+          "cached_input": 3602349,
+          "uncached_input": 315737,
+          "output": 198196,
+          "rmb": 1.1806,
+          "usd": 0.1628,
+          "usd_per_question": null
+        },
+        "by_stage": {
+          "dense_arvb_run2": {
+            "calls": 400,
+            "cached_input": 1215580,
+            "uncached_input": 85235,
+            "output": 66106,
+            "rmb": 0.374,
+            "usd": 0.0516
+          },
+          "dense_arvb_run3": {
+            "calls": 400,
+            "cached_input": 1224017,
+            "uncached_input": 76798,
+            "output": 70668,
+            "rmb": 0.384,
+            "usd": 0.053
+          },
+          "dense_raw_skip_to_fit": {
+            "calls": 400,
+            "cached_input": 1162752,
+            "uncached_input": 153704,
+            "output": 61422,
+            "rmb": 0.4226,
+            "usd": 0.0583
+          }
+        }
+      }
     }
   },
   "pooled_m": 43,
-  "release_tag": "v2.9"
+  "release_tag": "v3.0"
 }
