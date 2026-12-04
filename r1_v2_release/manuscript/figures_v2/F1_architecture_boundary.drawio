@@ -31,7 +31,7 @@
         </mxCell>
 
         <!-- Shared LLM Reader & Audit -->
-        <mxCell id="reader" value="&lt;b&gt;LLM Reader&lt;br&gt;&amp;amp; Audit&lt;/b&gt;&lt;br&gt;&lt;br&gt;DeepSeek /&lt;br&gt;GLM-4.5 /&lt;br&gt;Qwen2.5&lt;br&gt;&lt;br&gt;Archived&lt;br&gt;JSONL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A5F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+        <mxCell id="reader" value="&lt;b&gt;LLM Reader&lt;br&gt;&amp;amp; Audit&lt;/b&gt;&lt;br&gt;&lt;br&gt;DeepSeek /&lt;br&gt;GLM-4.5 /&lt;br&gt;Qwen2.5 &amp;amp;&lt;br&gt;Qwen3&lt;br&gt;&lt;br&gt;Archived&lt;br&gt;JSONL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A5F;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="832" y="64" width="110" height="284" as="geometry" />
         </mxCell>
 
@@ -46,7 +46,7 @@
         </mxCell>
 
         <!-- Layer B Step 2 -->
-        <mxCell id="b2" value="&lt;b&gt;Dual-Tier Retrieval Policy&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kept R1: &amp;le; 900 tok, 0-step&lt;br&gt;Kept R1+: &amp;le; 6,000 tok, &amp;le; 3 steps&lt;br&gt;Pinned SHA (83b8d9be)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+        <mxCell id="b2" value="&lt;b&gt;Three-Config Retrieval Policy&lt;/b&gt;&lt;br&gt;&lt;br&gt;R1: &amp;le; 900 tok; R1-Wide: &amp;le; 6k, 0-step&lt;br&gt;R1+: &amp;le; 6k tok, &amp;le; 3 steps&lt;br&gt;Pinned SHA (83b8d9be)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.1;fontFamily=Helvetica;fontSize=10.5;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="284" y="300" width="234" height="122" as="geometry" />
         </mxCell>
 

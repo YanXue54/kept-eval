@@ -1,5 +1,5 @@
 {
-  "version": "v3.0",
+  "version": "v3.1",
   "personamem_dense_3x3": {
     "B1200": {
       "arms": {
@@ -1251,9 +1251,9 @@
     }
   ],
   "line_endings": "LF",
-  "scope_note": "v3.0 unified exact-DP ledger (m=43 formal primary/comparative tests across Tables 5-7). Destructive unstructured LLMLingua-2 sanity check T5-09 (34.75%, p=4.0e-46) moved to exploratory_diagnostics so extreme weak baselines do not consume Holm step-down ranks. All PersonaMem-v2 3-run permutation p-values (T6-01..T6-05) use exact dynamic programming (0 Monte Carlo approximation). Even under worst-case conservative Bonferroni (m=43), primary prospective T6-01 clears alpha=0.05 (0.000662*43=0.0285).",
+  "scope_note": "v3.1 unified exact-DP ledger (m=43 formal primary/comparative tests across Tables 5-7). Destructive unstructured LLMLingua-2 sanity check T5-09 (34.75%, p=4.0e-46) moved to exploratory_diagnostics so extreme weak baselines do not consume Holm step-down ranks. All PersonaMem-v2 3-run permutation p-values (T6-01..T6-05) use exact dynamic programming (0 Monte Carlo approximation). Even under worst-case conservative Bonferroni (m=43), primary prospective T6-01 clears alpha=0.05 (0.000662*43=0.0285).",
   "api_model_provenance_probes": {
-    "executed_window": "2026-12-02 to 2026-12-04",
+    "executed_window": "2026-12-02 to 2026-12-05",
     "deepseek_endpoint": "https://api.deepseek.com/chat/completions",
     "siliconflow_endpoint": "https://api.siliconflow.cn/v1",
     "deepseek_live_routing_verification": [
@@ -1289,7 +1289,11 @@
         "completion_tokens": 1,
         "reasoning_tokens": 0
       }
-    ]
+    ],
+    "siliconflow_thinking_caps": {
+      "zai-org/GLM-4.5-Air": "enable_thinking=true, temperature=0.0, max_tokens=2048 (retry 4096), 0/1600 empties",
+      "Qwen/Qwen3-14B": "enable_thinking=true, temperature=0.0, max_tokens=4096 (retry 6144), 0/800 empties"
+    }
   },
   "exploratory_diagnostics": {
     "note": "Unadjusted sensitivity, subgroup, and diagnostic analyses reported outside the m=43 primary/comparative Holm registry.",
@@ -4745,8 +4749,633 @@
           }
         }
       }
+    },
+    "v31_exp_s4a_pm2_qwen3_14b": {
+      "experiment": "Exp-S4a: Third Independent Reasoning Model Family (Qwen/Qwen3-14B Thinking) on PersonaMem-v2 Dense (n=200, B=3,600)",
+      "reader_model": "Qwen/Qwen3-14B",
+      "enable_thinking": true,
+      "budget": 3600,
+      "n": 200,
+      "total_empties": 0,
+      "arms": {
+        "dense_raw": {
+          "ok": 72,
+          "n": 200,
+          "acc_pct": 36.0,
+          "wilson_ci95_pct": [
+            29.67,
+            42.86
+          ],
+          "empties": 0,
+          "static150_ok": 42,
+          "static150_pct": 28.0,
+          "forget50_ok": 30,
+          "forget50_pct": 60.0,
+          "gate144_ok": 53,
+          "gate144_pct": 36.81,
+          "bypass56_ok": 19,
+          "bypass56_pct": 33.93
+        },
+        "dense_sym_qwindow": {
+          "ok": 77,
+          "n": 200,
+          "acc_pct": 38.5,
+          "wilson_ci95_pct": [
+            32.03,
+            45.4
+          ],
+          "empties": 0,
+          "static150_ok": 49,
+          "static150_pct": 32.67,
+          "forget50_ok": 28,
+          "forget50_pct": 56.0,
+          "gate144_ok": 57,
+          "gate144_pct": 39.58,
+          "bypass56_ok": 20,
+          "bypass56_pct": 35.71
+        },
+        "dense_locked_arvb": {
+          "ok": 73,
+          "n": 200,
+          "acc_pct": 36.5,
+          "wilson_ci95_pct": [
+            30.14,
+            43.37
+          ],
+          "empties": 0,
+          "static150_ok": 50,
+          "static150_pct": 33.33,
+          "forget50_ok": 23,
+          "forget50_pct": 46.0,
+          "gate144_ok": 56,
+          "gate144_pct": 38.89,
+          "bypass56_ok": 17,
+          "bypass56_pct": 30.36
+        },
+        "dense_sym_qwindow_lex": {
+          "ok": 73,
+          "n": 200,
+          "acc_pct": 36.5,
+          "wilson_ci95_pct": [
+            30.14,
+            43.37
+          ],
+          "empties": 0,
+          "static150_ok": 48,
+          "static150_pct": 32.0,
+          "forget50_ok": 25,
+          "forget50_pct": 50.0,
+          "gate144_ok": 48,
+          "gate144_pct": 33.33,
+          "bypass56_ok": 25,
+          "bypass56_pct": 44.64
+        }
+      },
+      "mcnemar_exact": {
+        "locked_arvb_vs_raw_all200": {
+          "n": 200,
+          "gains": 16,
+          "losses": 15,
+          "net": 1,
+          "delta_pt": 0.5,
+          "exact_p": 1.0
+        },
+        "locked_arvb_vs_raw_gate144": {
+          "n": 144,
+          "gains": 13,
+          "losses": 10,
+          "net": 3,
+          "delta_pt": 2.08,
+          "exact_p": 0.6776394844055176
+        },
+        "locked_arvb_vs_raw_bypass56": {
+          "n": 56,
+          "gains": 3,
+          "losses": 5,
+          "net": -2,
+          "delta_pt": -3.57,
+          "exact_p": 0.7265625
+        },
+        "locked_arvb_vs_raw_static150": {
+          "n": 150,
+          "gains": 13,
+          "losses": 5,
+          "net": 8,
+          "delta_pt": 5.33,
+          "exact_p": 0.09625244140625
+        },
+        "locked_arvb_vs_raw_forget50": {
+          "n": 50,
+          "gains": 3,
+          "losses": 10,
+          "net": -7,
+          "delta_pt": -14.0,
+          "exact_p": 0.09228515625
+        },
+        "sym_vs_raw_all200": {
+          "n": 200,
+          "gains": 20,
+          "losses": 15,
+          "net": 5,
+          "delta_pt": 2.5,
+          "exact_p": 0.49955983320251107
+        },
+        "sym_vs_raw_gate144": {
+          "n": 144,
+          "gains": 14,
+          "losses": 10,
+          "net": 4,
+          "delta_pt": 2.78,
+          "exact_p": 0.5412561893463135
+        },
+        "sym_vs_raw_bypass56": {
+          "n": 56,
+          "gains": 6,
+          "losses": 5,
+          "net": 1,
+          "delta_pt": 1.79,
+          "exact_p": 1.0
+        },
+        "sym_vs_raw_static150": {
+          "n": 150,
+          "gains": 15,
+          "losses": 8,
+          "net": 7,
+          "delta_pt": 4.67,
+          "exact_p": 0.21003961563110352
+        },
+        "sym_vs_raw_forget50": {
+          "n": 50,
+          "gains": 5,
+          "losses": 7,
+          "net": -2,
+          "delta_pt": -4.0,
+          "exact_p": 0.7744140625
+        },
+        "sym_lex_vs_raw_all200": {
+          "n": 200,
+          "gains": 18,
+          "losses": 17,
+          "net": 1,
+          "delta_pt": 0.5,
+          "exact_p": 1.0
+        },
+        "sym_lex_vs_raw_gate144": {
+          "n": 144,
+          "gains": 10,
+          "losses": 15,
+          "net": -5,
+          "delta_pt": -3.47,
+          "exact_p": 0.42435622215270996
+        },
+        "sym_lex_vs_raw_bypass56": {
+          "n": 56,
+          "gains": 8,
+          "losses": 2,
+          "net": 6,
+          "delta_pt": 10.71,
+          "exact_p": 0.109375
+        },
+        "sym_lex_vs_raw_static150": {
+          "n": 150,
+          "gains": 17,
+          "losses": 11,
+          "net": 6,
+          "delta_pt": 4.0,
+          "exact_p": 0.34492845088243484
+        },
+        "sym_lex_vs_raw_forget50": {
+          "n": 50,
+          "gains": 1,
+          "losses": 6,
+          "net": -5,
+          "delta_pt": -10.0,
+          "exact_p": 0.125
+        },
+        "locked_arvb_vs_sym_all200": {
+          "n": 200,
+          "gains": 16,
+          "losses": 20,
+          "net": -4,
+          "delta_pt": -2.0,
+          "exact_p": 0.617719317029696
+        },
+        "locked_arvb_vs_sym_gate144": {
+          "n": 144,
+          "gains": 14,
+          "losses": 15,
+          "net": -1,
+          "delta_pt": -0.69,
+          "exact_p": 1.0
+        },
+        "locked_arvb_vs_sym_bypass56": {
+          "n": 56,
+          "gains": 2,
+          "losses": 5,
+          "net": -3,
+          "delta_pt": -5.36,
+          "exact_p": 0.453125
+        },
+        "locked_arvb_vs_sym_static150": {
+          "n": 150,
+          "gains": 13,
+          "losses": 12,
+          "net": 1,
+          "delta_pt": 0.67,
+          "exact_p": 1.0
+        },
+        "locked_arvb_vs_sym_forget50": {
+          "n": 50,
+          "gains": 3,
+          "losses": 8,
+          "net": -5,
+          "delta_pt": -10.0,
+          "exact_p": 0.2265625
+        },
+        "sym_lex_vs_sym_all200": {
+          "n": 200,
+          "gains": 18,
+          "losses": 22,
+          "net": -4,
+          "delta_pt": -2.0,
+          "exact_p": 0.6358280026288412
+        },
+        "sym_lex_vs_sym_gate144": {
+          "n": 144,
+          "gains": 9,
+          "losses": 18,
+          "net": -9,
+          "delta_pt": -6.25,
+          "exact_p": 0.12207812070846558
+        },
+        "sym_lex_vs_sym_bypass56": {
+          "n": 56,
+          "gains": 9,
+          "losses": 4,
+          "net": 5,
+          "delta_pt": 8.93,
+          "exact_p": 0.266845703125
+        },
+        "sym_lex_vs_sym_static150": {
+          "n": 150,
+          "gains": 13,
+          "losses": 14,
+          "net": -1,
+          "delta_pt": -0.67,
+          "exact_p": 1.0
+        },
+        "sym_lex_vs_sym_forget50": {
+          "n": 50,
+          "gains": 5,
+          "losses": 8,
+          "net": -3,
+          "delta_pt": -6.0,
+          "exact_p": 0.5810546875
+        },
+        "sym_lex_vs_locked_all200": {
+          "n": 200,
+          "gains": 16,
+          "losses": 16,
+          "net": 0,
+          "delta_pt": 0.0,
+          "exact_p": 1.0
+        },
+        "sym_lex_vs_locked_gate144": {
+          "n": 144,
+          "gains": 5,
+          "losses": 13,
+          "net": -8,
+          "delta_pt": -5.56,
+          "exact_p": 0.09625244140625
+        },
+        "sym_lex_vs_locked_bypass56": {
+          "n": 56,
+          "gains": 11,
+          "losses": 3,
+          "net": 8,
+          "delta_pt": 14.29,
+          "exact_p": 0.057373046875
+        },
+        "sym_lex_vs_locked_static150": {
+          "n": 150,
+          "gains": 10,
+          "losses": 12,
+          "net": -2,
+          "delta_pt": -1.33,
+          "exact_p": 0.8318119049072266
+        },
+        "sym_lex_vs_locked_forget50": {
+          "n": 50,
+          "gains": 6,
+          "losses": 4,
+          "net": 2,
+          "delta_pt": 4.0,
+          "exact_p": 0.75390625
+        }
+      },
+      "usage_ledger": {
+        "rmb_per_usd": 7.25,
+        "total": {
+          "calls": 800,
+          "cached_input": 125664,
+          "uncached_input": 2517199,
+          "output": 903776,
+          "rmb": 4.3806,
+          "usd": 0.6042,
+          "usd_per_question": null
+        },
+        "by_stage": {
+          "dense_raw": {
+            "calls": 200,
+            "cached_input": 37472,
+            "uncached_input": 608771,
+            "output": 208776,
+            "rmb": 1.0369,
+            "usd": 0.143
+          },
+          "dense_sym_qwindow": {
+            "calls": 200,
+            "cached_input": 31840,
+            "uncached_input": 642151,
+            "output": 221995,
+            "rmb": 1.0934,
+            "usd": 0.1508
+          },
+          "dense_locked_arvb": {
+            "calls": 200,
+            "cached_input": 30336,
+            "uncached_input": 629220,
+            "output": 245934,
+            "rmb": 1.1503,
+            "usd": 0.1587
+          },
+          "dense_sym_qwindow_lex": {
+            "calls": 200,
+            "cached_input": 26016,
+            "uncached_input": 637057,
+            "output": 227071,
+            "rmb": 1.0999,
+            "usd": 0.1517
+          }
+        }
+      }
+    },
+    "v31_exp_s4b_pm2_glm45_3run": {
+      "experiment": "Exp-S4b: Zhipu GLM-4.5-Air 3-Run Stability Expansion on PersonaMem-v2 Dense (n=200, B=3,600)",
+      "reader_model": "zai-org/GLM-4.5-Air",
+      "enable_thinking": true,
+      "runs": 3,
+      "budget": 3600,
+      "n": 200,
+      "total_empties": 0,
+      "subgroups": {
+        "all200": {
+          "n": 200,
+          "raw_runs_pct": [
+            42.5,
+            41.5,
+            35.0
+          ],
+          "raw_mean_pct": 39.67,
+          "raw_sd_pct": 4.07,
+          "raw_maj23_ok": 81,
+          "raw_maj23_pct": 40.5,
+          "arvb_runs_pct": [
+            45.5,
+            39.5,
+            39.0
+          ],
+          "arvb_mean_pct": 41.33,
+          "arvb_sd_pct": 3.62,
+          "arvb_maj23_ok": 82,
+          "arvb_maj23_pct": 41.0,
+          "delta_pt": 1.67,
+          "boot_ci95_pt": [
+            -3.17,
+            6.33
+          ],
+          "exact_dp_p": 0.5460521892740873,
+          "maj23_delta_pt": 0.5,
+          "maj23_gains": 20,
+          "maj23_losses": 19,
+          "maj23_mcnemar_p": 1.0
+        },
+        "gate144": {
+          "n": 144,
+          "raw_runs_pct": [
+            43.06,
+            43.06,
+            35.42
+          ],
+          "raw_mean_pct": 40.51,
+          "raw_sd_pct": 4.41,
+          "raw_maj23_ok": 59,
+          "raw_maj23_pct": 40.97,
+          "arvb_runs_pct": [
+            47.22,
+            36.81,
+            39.58
+          ],
+          "arvb_mean_pct": 41.2,
+          "arvb_sd_pct": 5.39,
+          "arvb_maj23_ok": 58,
+          "arvb_maj23_pct": 40.28,
+          "delta_pt": 0.69,
+          "boot_ci95_pt": [
+            -6.02,
+            7.18
+          ],
+          "exact_dp_p": 0.890158596107858,
+          "maj23_delta_pt": -0.69,
+          "maj23_gains": 17,
+          "maj23_losses": 18,
+          "maj23_mcnemar_p": 1.0
+        },
+        "bypass56": {
+          "n": 56,
+          "raw_runs_pct": [
+            41.07,
+            37.5,
+            33.93
+          ],
+          "raw_mean_pct": 37.5,
+          "raw_sd_pct": 3.57,
+          "raw_maj23_ok": 22,
+          "raw_maj23_pct": 39.29,
+          "arvb_runs_pct": [
+            41.07,
+            46.43,
+            37.5
+          ],
+          "arvb_mean_pct": 41.67,
+          "arvb_sd_pct": 4.49,
+          "arvb_maj23_ok": 24,
+          "arvb_maj23_pct": 42.86,
+          "delta_pt": 4.17,
+          "boot_ci95_pt": [
+            0.6,
+            8.33
+          ],
+          "exact_dp_p": 0.091796875,
+          "maj23_delta_pt": 3.57,
+          "maj23_gains": 3,
+          "maj23_losses": 1,
+          "maj23_mcnemar_p": 0.625
+        },
+        "static150": {
+          "n": 150,
+          "raw_runs_pct": [
+            40.0,
+            38.67,
+            32.67
+          ],
+          "raw_mean_pct": 37.11,
+          "raw_sd_pct": 3.91,
+          "raw_maj23_ok": 55,
+          "raw_maj23_pct": 36.67,
+          "arvb_runs_pct": [
+            48.0,
+            42.67,
+            42.0
+          ],
+          "arvb_mean_pct": 44.22,
+          "arvb_sd_pct": 3.29,
+          "arvb_maj23_ok": 66,
+          "arvb_maj23_pct": 44.0,
+          "delta_pt": 7.11,
+          "boot_ci95_pt": [
+            1.56,
+            12.44
+          ],
+          "exact_dp_p": 0.013228350908498498,
+          "maj23_delta_pt": 7.33,
+          "maj23_gains": 19,
+          "maj23_losses": 8,
+          "maj23_mcnemar_p": 0.052238985896110535
+        },
+        "forget50": {
+          "n": 50,
+          "raw_runs_pct": [
+            50.0,
+            50.0,
+            42.0
+          ],
+          "raw_mean_pct": 47.33,
+          "raw_sd_pct": 4.62,
+          "raw_maj23_ok": 26,
+          "raw_maj23_pct": 52.0,
+          "arvb_runs_pct": [
+            38.0,
+            30.0,
+            30.0
+          ],
+          "arvb_mean_pct": 32.67,
+          "arvb_sd_pct": 4.62,
+          "arvb_maj23_ok": 16,
+          "arvb_maj23_pct": 32.0,
+          "delta_pt": -14.67,
+          "boot_ci95_pt": [
+            -24.67,
+            -6.0
+          ],
+          "exact_dp_p": 0.00440216064453125,
+          "maj23_delta_pt": -20.0,
+          "maj23_gains": 1,
+          "maj23_losses": 11,
+          "maj23_mcnemar_p": 0.00634765625
+        }
+      },
+      "usage_ledger_r23": {
+        "rmb_per_usd": 7.25,
+        "total": {
+          "calls": 800,
+          "cached_input": 98400,
+          "uncached_input": 2470384,
+          "output": 495251,
+          "rmb": 5.5403,
+          "usd": 0.7642,
+          "usd_per_question": null
+        },
+        "by_stage": {
+          "dense_raw_r2": {
+            "calls": 200,
+            "cached_input": 16448,
+            "uncached_input": 621032,
+            "output": 116764,
+            "rmb": 1.3381,
+            "usd": 0.1846
+          },
+          "dense_raw_r3": {
+            "calls": 200,
+            "cached_input": 37504,
+            "uncached_input": 599976,
+            "output": 120084,
+            "rmb": 1.358,
+            "usd": 0.1873
+          },
+          "dense_locked_arvb_r2": {
+            "calls": 200,
+            "cached_input": 22240,
+            "uncached_input": 624672,
+            "output": 129601,
+            "rmb": 1.4245,
+            "usd": 0.1965
+          },
+          "dense_locked_arvb_r3": {
+            "calls": 200,
+            "cached_input": 22208,
+            "uncached_input": 624704,
+            "output": 128802,
+            "rmb": 1.4197,
+            "usd": 0.1958
+          }
+        }
+      }
+    },
+    "v31_cross_family_static_vs_forget_interaction": {
+      "method": "unadjusted_post_hoc_two_sample_monte_carlo_permutation",
+      "draws": 100000,
+      "rng_lcg_seed": 20261205,
+      "scope": "exploratory_outside_m43_holm_family",
+      "deepseek_mt8192_3run_all200": {
+        "static_delta_pt": 8.22,
+        "forget_delta_pt": -2.67,
+        "gap_pt": 10.89,
+        "perm_p": 0.04661
+      },
+      "glm45_air_3run_all200": {
+        "static_delta_pt": 7.11,
+        "forget_delta_pt": -14.67,
+        "gap_pt": 21.78,
+        "perm_p": 0.0002
+      },
+      "qwen3_14b_1run_all200": {
+        "static_delta_pt": 5.33,
+        "forget_delta_pt": -14.0,
+        "gap_pt": 19.33,
+        "perm_p": 0.00326
+      },
+      "deepseek_mt8192_3run_gate144": {
+        "static_delta_pt": 12.18,
+        "forget_delta_pt": -1.67,
+        "gap_pt": 13.85,
+        "perm_p": 0.04963
+      },
+      "glm45_air_3run_gate144": {
+        "static_delta_pt": 8.33,
+        "forget_delta_pt": -19.17,
+        "gap_pt": 27.5,
+        "perm_p": 0.0002
+      },
+      "qwen3_14b_1run_gate144": {
+        "static_delta_pt": 6.73,
+        "forget_delta_pt": -10.0,
+        "gap_pt": 16.73,
+        "perm_p": 0.03503
+      }
     }
   },
   "pooled_m": 43,
-  "release_tag": "v3.0"
+  "release_tag": "v3.1",
+  "notes_v31": "Preserves all 43 formal primary/comparative Holm tests identically from v3.0. Adds Exp-S4a (third independent reasoning model family: Alibaba Qwen/Qwen3-14B Thinking, 4 arms, n=200, 0/800 empties) and Exp-S4b (second reasoning family Zhipu GLM-4.5-Air 3-run stability expansion, n=200, 0/1200 empties), plus static150-vs-forget50 subgroup interaction permutation tests across all three reasoning families."
 }

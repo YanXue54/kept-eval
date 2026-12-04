@@ -264,7 +264,7 @@
       }
     }
   },
-  "version": "v3.0",
+  "version": "v3.1",
   "latency": {
     "hardware": "Intel Core i9-13900HX, 16 GB RAM, Node.js v26.14.0, fresh process, single thread, batch=1, n=400 LME D_test 3600-tok prompts",
     "arvb_only": {
@@ -367,6 +367,75 @@
         "id_pct": 98.57,
         "unclipped_pct": 95.12,
         "all_q_pct": 97.87
+      }
+    }
+  },
+  "release_tag": "v3.1",
+  "exp_s4_external_validity": {
+    "exp_s4a_model": "Qwen/Qwen3-14B",
+    "exp_s4a_calls": 800,
+    "exp_s4a_empties": 0,
+    "exp_s4a_raw_pct": 36.0,
+    "exp_s4a_sym_pct": 38.5,
+    "exp_s4a_arvb_pct": 36.5,
+    "exp_s4a_sym_lex_pct": 36.5,
+    "exp_s4a_static_delta_pt": 5.33,
+    "exp_s4a_forget_delta_pt": -14.0,
+    "exp_s4b_model": "zai-org/GLM-4.5-Air",
+    "exp_s4b_runs": 3,
+    "exp_s4b_empties": 0,
+    "exp_s4b_raw_mean_sd": [
+      39.67,
+      4.07
+    ],
+    "exp_s4b_arvb_mean_sd": [
+      41.33,
+      3.62
+    ],
+    "exp_s4b_static_delta_pt": 7.11,
+    "exp_s4b_static_dp_p": 0.013228350908498498,
+    "exp_s4b_forget_delta_pt": -14.67,
+    "exp_s4b_forget_dp_p": 0.00440216064453125,
+    "cross_family_interaction_perm_p": {
+      "method": "unadjusted_post_hoc_two_sample_monte_carlo_permutation",
+      "draws": 100000,
+      "rng_lcg_seed": 20261205,
+      "scope": "exploratory_outside_m43_holm_family",
+      "deepseek_mt8192_3run_all200": {
+        "static_delta_pt": 8.22,
+        "forget_delta_pt": -2.67,
+        "gap_pt": 10.89,
+        "perm_p": 0.04661
+      },
+      "glm45_air_3run_all200": {
+        "static_delta_pt": 7.11,
+        "forget_delta_pt": -14.67,
+        "gap_pt": 21.78,
+        "perm_p": 0.0002
+      },
+      "qwen3_14b_1run_all200": {
+        "static_delta_pt": 5.33,
+        "forget_delta_pt": -14.0,
+        "gap_pt": 19.33,
+        "perm_p": 0.00326
+      },
+      "deepseek_mt8192_3run_gate144": {
+        "static_delta_pt": 12.18,
+        "forget_delta_pt": -1.67,
+        "gap_pt": 13.85,
+        "perm_p": 0.04963
+      },
+      "glm45_air_3run_gate144": {
+        "static_delta_pt": 8.33,
+        "forget_delta_pt": -19.17,
+        "gap_pt": 27.5,
+        "perm_p": 0.0002
+      },
+      "qwen3_14b_1run_gate144": {
+        "static_delta_pt": 6.73,
+        "forget_delta_pt": -10.0,
+        "gap_pt": 16.73,
+        "perm_p": 0.03503
       }
     }
   }

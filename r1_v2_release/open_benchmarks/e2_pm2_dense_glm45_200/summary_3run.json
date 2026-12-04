@@ -1,0 +1,143 @@
+{
+  "experiment": "Exp-S4b: Zhipu GLM-4.5-Air 3-Run Stability Expansion on PersonaMem-v2 Dense (n=200, B=3,600)",
+  "reader_model": "zai-org/GLM-4.5-Air",
+  "runs": 3,
+  "n": 200,
+  "arms": {
+    "dense_raw": {
+      "runs_pct": [
+        42.5,
+        41.5,
+        35
+      ],
+      "mean_pct": 39.67,
+      "sd_pct": 4.07,
+      "maj23_ok": 81,
+      "maj23_pct": 40.5
+    },
+    "dense_locked_arvb": {
+      "runs_pct": [
+        45.5,
+        39.5,
+        39
+      ],
+      "mean_pct": 41.33,
+      "sd_pct": 3.62,
+      "maj23_ok": 82,
+      "maj23_pct": 41
+    }
+  },
+  "contrasts": {
+    "locked_arvb_vs_raw_all200": {
+      "n": 200,
+      "delta_pt": 1.67,
+      "boot_ci95_pt": [
+        -3.17,
+        6.33
+      ],
+      "exact_dp_p": 0.546052,
+      "maj23_delta_pt": 0.5,
+      "maj23_gains": 20,
+      "maj23_losses": 19,
+      "maj23_mcnemar_p": 1
+    },
+    "locked_arvb_vs_raw_gate144": {
+      "n": 144,
+      "delta_pt": 0.69,
+      "boot_ci95_pt": [
+        -6.02,
+        7.18
+      ],
+      "exact_dp_p": 0.890159,
+      "maj23_delta_pt": -0.69,
+      "maj23_gains": 17,
+      "maj23_losses": 18,
+      "maj23_mcnemar_p": 1
+    },
+    "locked_arvb_vs_raw_bypass56": {
+      "n": 56,
+      "delta_pt": 4.17,
+      "boot_ci95_pt": [
+        0.6,
+        8.33
+      ],
+      "exact_dp_p": 0.091797,
+      "maj23_delta_pt": 3.57,
+      "maj23_gains": 3,
+      "maj23_losses": 1,
+      "maj23_mcnemar_p": 0.625
+    },
+    "locked_arvb_vs_raw_static150": {
+      "n": 150,
+      "delta_pt": 7.11,
+      "boot_ci95_pt": [
+        1.56,
+        12.44
+      ],
+      "exact_dp_p": 0.013228,
+      "maj23_delta_pt": 7.33,
+      "maj23_gains": 19,
+      "maj23_losses": 8,
+      "maj23_mcnemar_p": 0.052239
+    },
+    "locked_arvb_vs_raw_forget50": {
+      "n": 50,
+      "delta_pt": -14.67,
+      "boot_ci95_pt": [
+        -24.67,
+        -6
+      ],
+      "exact_dp_p": 0.004402,
+      "maj23_delta_pt": -20,
+      "maj23_gains": 1,
+      "maj23_losses": 11,
+      "maj23_mcnemar_p": 0.006348
+    }
+  },
+  "usage_ledger_r23": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 800,
+      "cached_input": 98400,
+      "uncached_input": 2470384,
+      "output": 495251,
+      "rmb": 5.5403,
+      "usd": 0.7642,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "dense_raw_r2": {
+        "calls": 200,
+        "cached_input": 16448,
+        "uncached_input": 621032,
+        "output": 116764,
+        "rmb": 1.3381,
+        "usd": 0.1846
+      },
+      "dense_raw_r3": {
+        "calls": 200,
+        "cached_input": 37504,
+        "uncached_input": 599976,
+        "output": 120084,
+        "rmb": 1.358,
+        "usd": 0.1873
+      },
+      "dense_locked_arvb_r2": {
+        "calls": 200,
+        "cached_input": 22240,
+        "uncached_input": 624672,
+        "output": 129601,
+        "rmb": 1.4245,
+        "usd": 0.1965
+      },
+      "dense_locked_arvb_r3": {
+        "calls": 200,
+        "cached_input": 22208,
+        "uncached_input": 624704,
+        "output": 128802,
+        "rmb": 1.4197,
+        "usd": 0.1958
+      }
+    }
+  }
+}

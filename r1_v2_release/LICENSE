@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Guangjin Zhang (`yxue96753@gmail.com`)
 
-This release bundle (`r1_v2_release/`, tag `v3.0`) mirrors the root repository dual license: **Layer A source code and verification scripts** are open-source under the OSI-approved **MIT License**, while **the submitted preprint version (`Kept_R1_Technical_Paper.pdf` v3.0) and archived non-commercial evaluation datasets, logs, and protocols** are licensed under **CC BY-NC 4.0**. The proprietary Layer B desktop core is excluded.
+This release bundle (`r1_v2_release/`, tag `v3.1`) mirrors the root repository dual license: **Layer A source code and verification scripts** are open-source under the OSI-approved **MIT License**, while **the submitted preprint version (`Kept_R1_Technical_Paper.pdf` v3.1) and archived non-commercial evaluation datasets, logs, and protocols** are licensed under **CC BY-NC 4.0**. The proprietary Layer B desktop core is excluded.
 
 ---
 
@@ -16,12 +16,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 
-## 2. Submitted Preprint Version (`v3.0`) and Non-Commercial Research Datasets, Logs, & Protocols (`manuscript/`, `open_benchmarks/` data/manifests/logs, `preregistration/` protocols/worksheets, `d_test_runs/`, `d_dev_ablations_v2_postfix/`, `runs/`, `audit_metrics/`, `disjoint_split_seed20261202.json`) — **CC BY-NC 4.0**
+## 2. Submitted Preprint Version (`v3.1`) and Non-Commercial Research Datasets, Logs, & Protocols (`manuscript/`, `open_benchmarks/` data/manifests/logs, `preregistration/` protocols/worksheets, `d_test_runs/`, `d_dev_ablations_v2_postfix/`, `runs/`, `audit_metrics/`, `disjoint_split_seed20261202.json`) — **CC BY-NC 4.0**
 
 Licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**.
 Full license terms: https://creativecommons.org/licenses/by-nc/4.0/
 
-- Scope: Applies solely to the submitted preprint version (`v3.0`) and non-commercial research datasets, evaluation logs, figures, and documentation archived here (not to any subsequent publisher-typeset journal Version of Record).
+- Scope: Applies solely to the submitted preprint version (`v3.1`) and non-commercial research datasets, evaluation logs, figures, and documentation archived here (not to any subsequent publisher-typeset journal Version of Record).
 - Permitted: Sharing, auditing, and non-commercial academic reuse with attribution.
 - Prohibited: Commercial redistribution or commercial exploitation of the archived datasets, logs, or preprint materials without written permission. (Layer A source code in Section 1 is governed exclusively by the MIT License above, which permits both academic and commercial use.)
 

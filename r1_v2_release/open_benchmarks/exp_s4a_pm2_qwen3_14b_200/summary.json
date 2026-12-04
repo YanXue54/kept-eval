@@ -1,0 +1,225 @@
+{
+  "experiment": "Exp-S4a: Third Independent Reasoning Model Family (Qwen/Qwen3-14B Thinking) on PersonaMem-v2 Dense (n=200, B=3,600)",
+  "reader_model": "Qwen/Qwen3-14B",
+  "enable_thinking": true,
+  "budget": 3600,
+  "n": 200,
+  "arms": {
+    "dense_raw": {
+      "ok": 72,
+      "n": 200,
+      "acc_pct": 36,
+      "wilson_ci95_pct": [
+        29.67,
+        42.86
+      ],
+      "empties": 0,
+      "static150_ok": 42,
+      "static150_pct": 28,
+      "forget50_ok": 30,
+      "forget50_pct": 60,
+      "gate144_ok": 53,
+      "gate144_pct": 36.81,
+      "bypass56_ok": 19,
+      "bypass56_pct": 33.93
+    },
+    "dense_sym_qwindow": {
+      "ok": 77,
+      "n": 200,
+      "acc_pct": 38.5,
+      "wilson_ci95_pct": [
+        32.03,
+        45.4
+      ],
+      "empties": 0,
+      "static150_ok": 49,
+      "static150_pct": 32.67,
+      "forget50_ok": 28,
+      "forget50_pct": 56,
+      "gate144_ok": 57,
+      "gate144_pct": 39.58,
+      "bypass56_ok": 20,
+      "bypass56_pct": 35.71
+    },
+    "dense_locked_arvb": {
+      "ok": 73,
+      "n": 200,
+      "acc_pct": 36.5,
+      "wilson_ci95_pct": [
+        30.14,
+        43.37
+      ],
+      "empties": 0,
+      "static150_ok": 50,
+      "static150_pct": 33.33,
+      "forget50_ok": 23,
+      "forget50_pct": 46,
+      "gate144_ok": 56,
+      "gate144_pct": 38.89,
+      "bypass56_ok": 17,
+      "bypass56_pct": 30.36
+    },
+    "dense_sym_qwindow_lex": {
+      "ok": 73,
+      "n": 200,
+      "acc_pct": 36.5,
+      "wilson_ci95_pct": [
+        30.14,
+        43.37
+      ],
+      "empties": 0,
+      "static150_ok": 48,
+      "static150_pct": 32,
+      "forget50_ok": 25,
+      "forget50_pct": 50,
+      "gate144_ok": 48,
+      "gate144_pct": 33.33,
+      "bypass56_ok": 25,
+      "bypass56_pct": 44.64
+    }
+  },
+  "mcnemar_exact": {
+    "locked_arvb_vs_raw_all200": {
+      "n": 200,
+      "gains": 16,
+      "losses": 15,
+      "net": 1,
+      "delta_pt": 0.5,
+      "exact_p": 1
+    },
+    "sym_vs_raw_all200": {
+      "n": 200,
+      "gains": 20,
+      "losses": 15,
+      "net": 5,
+      "delta_pt": 2.5,
+      "exact_p": 0.49955983
+    },
+    "sym_lex_vs_raw_all200": {
+      "n": 200,
+      "gains": 18,
+      "losses": 17,
+      "net": 1,
+      "delta_pt": 0.5,
+      "exact_p": 1
+    },
+    "locked_arvb_vs_sym_all200": {
+      "n": 200,
+      "gains": 16,
+      "losses": 20,
+      "net": -4,
+      "delta_pt": -2,
+      "exact_p": 0.61771932
+    },
+    "sym_lex_vs_sym_all200": {
+      "n": 200,
+      "gains": 18,
+      "losses": 22,
+      "net": -4,
+      "delta_pt": -2,
+      "exact_p": 0.635828
+    },
+    "sym_lex_vs_locked_all200": {
+      "n": 200,
+      "gains": 16,
+      "losses": 16,
+      "net": 0,
+      "delta_pt": 0,
+      "exact_p": 1
+    },
+    "locked_arvb_vs_raw_gate144": {
+      "n": 144,
+      "gains": 13,
+      "losses": 10,
+      "net": 3,
+      "delta_pt": 2.08,
+      "exact_p": 0.67763948
+    },
+    "locked_arvb_vs_raw_bypass56": {
+      "n": 56,
+      "gains": 3,
+      "losses": 5,
+      "net": -2,
+      "delta_pt": -3.57,
+      "exact_p": 0.7265625
+    },
+    "locked_arvb_vs_raw_static150": {
+      "n": 150,
+      "gains": 13,
+      "losses": 5,
+      "net": 8,
+      "delta_pt": 5.33,
+      "exact_p": 0.09625244
+    },
+    "locked_arvb_vs_raw_forget50": {
+      "n": 50,
+      "gains": 3,
+      "losses": 10,
+      "net": -7,
+      "delta_pt": -14,
+      "exact_p": 0.09228516
+    },
+    "sym_lex_vs_raw_static150": {
+      "n": 150,
+      "gains": 17,
+      "losses": 11,
+      "net": 6,
+      "delta_pt": 4,
+      "exact_p": 0.34492845
+    },
+    "sym_lex_vs_raw_forget50": {
+      "n": 50,
+      "gains": 1,
+      "losses": 6,
+      "net": -5,
+      "delta_pt": -10,
+      "exact_p": 0.125
+    }
+  },
+  "usage_ledger": {
+    "rmb_per_usd": 7.25,
+    "total": {
+      "calls": 800,
+      "cached_input": 125664,
+      "uncached_input": 2517199,
+      "output": 903776,
+      "rmb": 4.3806,
+      "usd": 0.6042,
+      "usd_per_question": null
+    },
+    "by_stage": {
+      "dense_raw": {
+        "calls": 200,
+        "cached_input": 37472,
+        "uncached_input": 608771,
+        "output": 208776,
+        "rmb": 1.0369,
+        "usd": 0.143
+      },
+      "dense_sym_qwindow": {
+        "calls": 200,
+        "cached_input": 31840,
+        "uncached_input": 642151,
+        "output": 221995,
+        "rmb": 1.0934,
+        "usd": 0.1508
+      },
+      "dense_locked_arvb": {
+        "calls": 200,
+        "cached_input": 30336,
+        "uncached_input": 629220,
+        "output": 245934,
+        "rmb": 1.1503,
+        "usd": 0.1587
+      },
+      "dense_sym_qwindow_lex": {
+        "calls": 200,
+        "cached_input": 26016,
+        "uncached_input": 637057,
+        "output": 227071,
+        "rmb": 1.0999,
+        "usd": 0.1517
+      }
+    }
+  }
+}

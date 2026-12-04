@@ -126,7 +126,7 @@ def make_f1():
     ax.add_patch(ext_lane)
     ax.text(91.8, 46.5, "External API", fontsize=7.6, fontweight="bold", color="#475569", ha="center", va="center", zorder=4)
     box(86.0, 14.2, 11.6, 29.2, "Hosted\nLLM Reader\n&\nAudit",
-        "DeepSeek /\nGLM-4.5 /\nQwen2.5\n\nArchived\nJSONL", fc="#EFF6FF", ec=C_NAVY, lw=1.2)
+        "DeepSeek /\nGLM-4.5 /\nQwen2.5 &\nQwen3\n\nArchived\nJSONL", fc="#EFF6FF", ec=C_NAVY, lw=1.2, sub_size=6.9)
 
     arrow(20.1, 36.1, 22.0, 36.1, C_BD_A)
     arrow(41.4, 36.1, 43.3, 36.1, C_BD_A)
@@ -142,10 +142,10 @@ def make_f1():
 
     box(2.8, 3.6, 22.8, 13.0, "Pre-Extracted Local Store",
         "Zero-server JSONL / SQLite\n510 stores (~301 facts/hist)\n(Regime 2: structured facts)", fc="white", ec=C_BD_B)
-    box(28.2, 3.6, 25.0, 13.0, "Dual-Tier Retrieval Policy",
-        r"Kept R1: $\leq 900$ tok, 0-step" + "\n" +
-        r"Kept R1+: $\leq 6{,}000$ tok, $\leq 3$ steps" + "\n" +
-        "Pinned SHA (83b8d9be)", fc="white", ec=C_BD_B)
+    box(28.2, 3.6, 25.0, 13.0, "Three-Config Retrieval Policy",
+        r"R1: $\leq 900$ tok; R1-Wide: $\leq 6\mathrm{k}$, 0-step" + "\n" +
+        r"R1+: $\leq 6\mathrm{k}$ tok, $\leq 3$ steps" + "\n" +
+        "Pinned SHA (83b8d9be)", fc="white", ec=C_BD_B, sub_size=6.8)
     box(55.8, 3.6, 25.8, 13.0, "Shared Layer A Hook",
         "Applies ARVB + opt. scaffolds\nNull lift on Regime 2 stores\n" + r"($p \geq 0.250$, $n = 100$)", fc="#F1F5F9", ec=C_BD_B)
 
